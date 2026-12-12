@@ -35,6 +35,9 @@ export interface Served {
   match?: { id: string; similarity: number };
 }
 
+/** Chosen on the tuning questions only. docs/DESIGN.md shows what the other choices cost. */
+export const FLOOR = 0.92;
+
 /** Longer questions carry details, and give an attacker room to slip text into an answer others will read. */
 const LONGEST = 300;
 

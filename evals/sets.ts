@@ -1,6 +1,6 @@
 import { appendFileSync } from "node:fs";
 import type { Answer } from "../src/assistant/assistant.ts";
-import type { Logged } from "./make-log.ts";
+import type { Logged } from "./make-sets.ts";
 
 export const SETS = ["tuning", "log"] as const;
 export type SetName = (typeof SETS)[number];

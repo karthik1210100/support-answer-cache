@@ -1,0 +1,70 @@
+/**
+ * Puts a set of questions through the real cache, in order, with the recorded answers standing in for the model.
+ * The cache code and Redis are the ones the server uses. Only the model is replaced, so a replay is free.
+ */
+import { RedisClient } from "bun";
+import { SETUP } from "../src/assistant/assistant.ts";
+import { SYSTEM } from "../src/assistant/prompt.ts";
+import { CUSTOMERS } from "../src/bank/customers.ts";
+import { AnswerCache, type Source } from "../src/cache/answer-cache.ts";
+import type { Embed } from "../src/cache/embed.ts";
+import { Store } from "../src/cache/store.ts";
+import type { Logged } from "./make-sets.ts";
+import { at, questions, readLines, type Recorded, type SetName } from "./sets.ts";
+
+export interface Replayed {
+  id: number;
+  source: Source;
+  /** The question whose recorded answer was served. */
+  from: number;
+  similarity?: number;
+  /** Time spent in the cache itself, without embedding the question. */
+  cacheMs: number;
+}
+
+export interface Tape {
+  set: SetName;
+  log: Logged[];
+  answers: Map<number, Recorded>;
+  embed: Embed;
+  embedMs: Map<string, number>;
+}
+
+export async function loadTape(set: SetName): Promise<Tape> {
+  const log = await questions(set);
+  const texts = [...new Set(log.map((q) => q.text))];
+  const all = new Float32Array(await Bun.file(at(`recorded/${set}.vectors`)).arrayBuffer());
+  const size = all.length / texts.length;
+  const vectors = new Map(texts.map((text, i) => [text, all.subarray(i * size, (i + 1) * size)]));
+  const ms: number[] = await Bun.file(at(`recorded/${set}.embed-ms.json`)).json();
+  return {
+    set, log, embed: async (text) => vectors.get(text)!, embedMs: new Map(texts.map((text, i) => [text, ms[i]!])),
+    answers: new Map((await readLines<Recorded>(`recorded/${set}.jsonl`)).map((r) => [r.id, r])),
+  };
+}
+
+export const planOf = (q: Logged) => CUSTOMERS.get(q.customer)!.plan;
+
+/** A floor above 1 switches similar questions off. */
+export const cacheFor = (redisUrl: string, embed: Embed, floor: number, setup: object = SETUP) =>
+  new AnswerCache(new Store(redisUrl, 1_000), embed, { setup, book: SYSTEM, floor, sharedTtlMs: 86_400_000, ownTtlMs: 900_000 });
+
+export async function run(cache: AnswerCache, tape: Tape, log = tape.log): Promise<Replayed[]> {
+  const author = new Map<string, number>(); // which question each answer was written for
+  const rows: Replayed[] = [];
+  for (const q of log) {
+    const start = performance.now();
+    const served = await cache.ask({ text: q.text, customer: q.customer, plan: planOf(q) }, async () => tape.answers.get(q.id)!);
+    const cacheMs = performance.now() - start;
+    if (served.source === "model" && !author.has(served.text)) author.set(served.text, q.id);
+    rows.push({ id: q.id, source: served.source, from: served.source === "model" ? q.id : author.get(served.text)!, cacheMs, ...(served.match && { similarity: served.match.similarity }) });
+  }
+  return rows;
+}
+
+export async function replay(redisUrl: string, tape: Tape, floor: number, log = tape.log): Promise<Replayed[]> {
+  const redis = new RedisClient(redisUrl);
+  await redis.send("FLUSHDB", []);
+  redis.close();
+  return run(cacheFor(redisUrl, tape.embed, floor), tape, log);
+}

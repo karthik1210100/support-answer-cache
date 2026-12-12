@@ -4,7 +4,7 @@ import type { Answer } from "../assistant/assistant.ts";
  * Numbers whole ("1,000", "1.5"), words cut to six letters so that "pregnant" and "pregnancy" count as the same.
  */
 const tokens = (text: string) =>
-  (text.toLowerCase().match(/\d+(?:[.,:/]\d+)*|\p{L}+/gu) ?? []).map((t) => (/\d/.test(t) ? t : t.slice(0, 6)));
+  (text.toLowerCase().match(/\d+(?:[.,:/]\d+)*|\p{L}{2,}/gu) ?? []).map((t) => (/\d/.test(t) ? t : t.slice(0, 6)));
 
 export const wordsOf = (text: string): ReadonlySet<string> => new Set(tokens(text));
 

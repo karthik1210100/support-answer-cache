@@ -1,6 +1,6 @@
 /**
  * Draws the two sets of questions and saves them in evals/sets/. Run once; both files are committed.
- *   bun evals/make-log.ts
+ *   bun evals/make-sets.ts
  */
 import { CUSTOMERS } from "../src/bank/customers.ts";
 import { cosine, localEmbedder } from "../src/cache/embed.ts";

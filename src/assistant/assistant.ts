@@ -35,8 +35,8 @@ export interface Answer {
   usage: Usage;
 }
 
-export async function answer(model: Model, question: string, customer: Customer): Promise<Answer> {
-  const asked = `Plan: ${customer.plan}\nQuestion: ${question}`;
+export async function answer(model: Model, question: string, customer: Customer, earlier?: string): Promise<Answer> {
+  const asked = `Plan: ${customer.plan}\n${earlier ? `Earlier in this chat:\n${earlier}\n` : ""}Question: ${question}`;
   const first = await model.ask(SYSTEM, asked, SCHEMA);
   let reply = Reply.parse(first.output);
   const usage = [first.usage];

@@ -1,4 +1,5 @@
 import { RedisClient } from "bun";
+import type { Entry } from "../ledger.ts";
 
 export interface Saved {
   text: string;
@@ -10,7 +11,7 @@ export interface Saved {
 
 export interface Neighbour { id: string; similarity: number; needsRecords: boolean }
 
-const EPOCH = "answers:epoch:", SHARED = "answers:shared:", SIMILAR = "answers:similar:", OWN = "answers:own:";
+const EPOCH = "answers:epoch:", SHARED = "answers:shared:", SIMILAR = "answers:similar:", OWN = "answers:own:", LEDGER = "answers:ledger";
 const DAY_MS = 86_400_000;
 
 /**
@@ -94,6 +95,16 @@ export class Store {
 
   async forget(space: string, id: string) {
     await this.#send("VREM", SIMILAR + space, `answer:${id}`);
+  }
+
+  /** The last 10,000 questions, for the dashboard. Emptying the cache does not touch them. */
+  async record(entry: Entry) {
+    await this.#send("LPUSH", LEDGER, JSON.stringify(entry));
+    await this.#send("LTRIM", LEDGER, "0", "9999");
+  }
+
+  async recorded(): Promise<Entry[]> {
+    return (await this.#send("LRANGE", LEDGER, "0", "-1")).map((line: string) => JSON.parse(line));
   }
 
   async clearCustomer(customer: string) {

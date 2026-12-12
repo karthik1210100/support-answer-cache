@@ -4,7 +4,7 @@ import type { Answer } from "../src/assistant/assistant.ts";
 import type { Plan, RecordKind } from "../src/bank/customers.ts";
 import { AnswerCache } from "../src/cache/answer-cache.ts";
 import { Store } from "../src/cache/store.ts";
-import { testRedis } from "./redis.ts";
+import { testRedis } from "../evals/test-redis.ts";
 
 const redis = await testRedis();
 const admin = new RedisClient(redis.url);

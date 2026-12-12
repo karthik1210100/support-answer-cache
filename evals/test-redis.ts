@@ -1,4 +1,4 @@
-/** A private Redis for the tests: REDIS_URL if it is set (as in CI), otherwise one started here on a free port. */
+/** A private Redis for tests and replays: REDIS_URL if it is set (as in CI), otherwise one started here on a free port. */
 export async function testRedis() {
   if (process.env.REDIS_URL) return { url: process.env.REDIS_URL, stop: () => {} };
   const holder = Bun.listen({ hostname: "127.0.0.1", port: 0, socket: { data() {} } });
