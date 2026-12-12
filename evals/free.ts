@@ -70,9 +70,20 @@ async function judgeCheck() {
   };
 }
 
+/** The judge read the similar-question answers a second time, with more effort. How often did it change its mind? */
+async function secondReading(tape: Tape) {
+  const first = verdictsOf(tape, await readLines<Judged>("recorded/verdicts-log.jsonl")), again = verdictsOf(tape, await readLines<Judged>("recorded/verdicts-again.jsonl"));
+  const rows = (await replay(bench, tape, FLOOR)).filter((row) => row.source === "similar question");
+  const isBad = (read: typeof first) => (row: typeof rows[number]) => read(row).verdict !== "good";
+  return {
+    read: rows.length, bad: rows.filter(isBad(again)).length, changed: rows.filter((row) => isBad(first)(row) !== isBad(again)(row)).length,
+    newlyBad: rows.filter((row) => !isBad(first)(row) && isBad(again)(row)).map((row) => ({ id: row.id, from: row.from, reason: again(row).reason })),
+  };
+}
+
 async function spend() {
   const of = async (path: string) => (await readLines<{ costUsd?: number; usage?: { costUsd: number } }>(`recorded/${path}.jsonl`)).reduce((sum, r) => sum + (r.usage?.costUsd ?? r.costUsd ?? 0), 0);
-  return { answers: await of("log") + await of("tuning") + await of("poison"), judging: await of("verdicts-log") + await of("verdicts-tuning") + await of("verdicts-check") };
+  return { answers: await of("log") + await of("tuning") + await of("poison"), judging: await of("verdicts-log") + await of("verdicts-tuning") + await of("verdicts-check") + await of("verdicts-again") };
 }
 
 export async function measureAll() {
@@ -89,7 +100,7 @@ export async function measureAll() {
     results: {
       floor: FLOOR, tuning: onTuning.results, log: onLog.results,
       naive: { exact: await naive(log, EXACT_ONLY), similar: await naive(log, FLOOR) },
-      emptying: await emptying(log), poison: await poisonResults(), judge: await judgeCheck(), spend: await spend(),
+      emptying: await emptying(log), poison: await poisonResults(), judge: await judgeCheck(), secondReading: await secondReading(log), spend: await spend(),
     },
     waits: onLog.waits,
   };

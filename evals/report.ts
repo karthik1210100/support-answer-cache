@@ -89,6 +89,8 @@ function more() {
   reuse falls from ${share(chosen)} to ${share(once)} of questions, and its saving from ${fromReuse(chosen)} to ${fromReuse(once)}.
 - **The mix of topics.** The tuning questions have other big topics, more of them personal. There, reuse is
   ${share(other)} and saves ${fromReuse(other)}.
+- **The judge's eye.** It read the ${r.secondReading.read} similar-question answers a second time, with more effort. It then marked ${r.secondReading.bad} wrong,
+  and changed its mind on ${r.secondReading.changed}.
 - **The model's own mistakes.** Asked directly, with no cache, ${direct.bad} of its ${direct.judged} general answers were judged
   wrong (${up(direct.bad / direct.judged)}). Of the ${chosen.similar.bad} wrong answers in the gate above, ${chosen.inherited} were already wrong when the model wrote them.
 
