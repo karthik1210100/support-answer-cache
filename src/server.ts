@@ -8,7 +8,7 @@ import { claudeCli } from "./assistant/claude-cli.ts";
 import type { Model } from "./assistant/model.ts";
 import { SYSTEM } from "./assistant/prompt.ts";
 import { CUSTOMERS } from "./bank/customers.ts";
-import { AnswerCache, FLOOR } from "./cache/answer-cache.ts";
+import { AnswerCache, FLOOR, OWN_TTL_MS, SHARED_TTL_MS } from "./cache/answer-cache.ts";
 import { type Embed, localEmbedder } from "./cache/embed.ts";
 import { Store } from "./cache/store.ts";
 import { summarise } from "./ledger.ts";
@@ -28,7 +28,7 @@ async function body<T>(request: Request, schema: z.ZodType<T>): Promise<T | unde
 
 export async function serve({ model, redisUrl, embed, port }: { model: Model; redisUrl: string; embed: Embed; port: number }) {
   const store = new Store(redisUrl, 200);
-  const cache = new AnswerCache(store, embed, { setup: SETUP, book: SYSTEM, floor: FLOOR, sharedTtlMs: 24 * 3_600_000, ownTtlMs: 15 * 60_000 });
+  const cache = new AnswerCache(store, embed, { setup: SETUP, book: SYSTEM, floor: FLOOR, sharedTtlMs: SHARED_TTL_MS, ownTtlMs: OWN_TTL_MS });
 
   return Bun.serve({
     port, hostname: "127.0.0.1",

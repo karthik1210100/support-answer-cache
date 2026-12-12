@@ -72,6 +72,15 @@ test("an answer that was being written while the records changed is never served
   expect((await cache.ask(by("ann", "Where is my card?"), async () => says("New.", ["card"]))).text).toBe("New.");
 });
 
+test("a crowd that asks the same new public question at the very same instant costs one model call", async () => {
+  const store = { epoch: async () => "e", getOwn: async () => undefined, getShared: async () => undefined, nearest: async () => [], putShared: async () => {}, remember: async () => {} };
+  const cache = new AnswerCache(store as unknown as Store, embed, { setup: SETUP, book: BOOK, floor: 0.95, sharedTtlMs: 60_000, ownTtlMs: 60_000 });
+  let calls = 0;
+  const crowd = Array.from({ length: 10 }, (_, i) => cache.ask(by(`c${i}`, "How long does delivery take?"), async () => { calls++; await Bun.sleep(5); return says(PUBLIC); }));
+  await Promise.all(crowd);
+  expect(calls).toBe(1);
+});
+
 test("two customers who ask the same personal question at the same moment get their own answers", async () => {
   const cache = make();
   const slow = (text: string) => async () => { await Bun.sleep(30); return says(text, ["card"]); };

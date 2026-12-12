@@ -156,7 +156,8 @@ topics the log also takes 40 questions each from the training split. They were s
 
 **Record once, replay many times.** Every question was answered once by Claude Haiku with no answer cache.
 Replays run the real cache code and a real Redis, and only the model is replaced by its recorded answers. That
-makes every setting free to try, and CI repeats all of it.
+makes every setting free to try, and CI repeats all of it. A replay takes a second where the real log would
+take two hours, so a personal answer older than 15 minutes of log time is counted as expired.
 
 **The judge.** A second Claude Haiku sees a question, a plan, an answer and the policy book, and says `good`,
 `wrong`, `off` (answers another question) or `personal` (somebody had to look at the records). It is not told

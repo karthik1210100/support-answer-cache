@@ -38,6 +38,9 @@ export interface Served {
 /** Chosen on the tuning questions only. docs/DESIGN.md shows what the other choices cost. */
 export const FLOOR = 0.93;
 
+/** Shared answers live a day. Personal ones live minutes, in case word of a changed record never arrives. */
+export const SHARED_TTL_MS = 24 * 3_600_000, OWN_TTL_MS = 15 * 60_000;
+
 /** Longer questions carry details, and give an attacker room to slip text into an answer others will read. */
 const LONGEST = 300;
 
@@ -70,8 +73,9 @@ export class AnswerCache {
     if (similar) return similar;
 
     const moment = `${place.space}:${place.id}`;
-    const running = await this.#running.get(moment);
-    if (running) return { text: running.text, source: "same moment", costUsd: 0, savedUsd: running.usage.costUsd };
+    const running = this.#running.get(moment);
+    const theirs = running && await running; // no await when nobody is asking, or a crowd would slip through together
+    if (theirs) return { text: theirs.text, source: "same moment", costUsd: 0, savedUsd: theirs.usage.costUsd };
     const answer = compute();
     // Anyone who asks the same thing meanwhile waits for this. They get it only if it turns out to be shareable.
     const shared = answer.then((a) => (a.answered && !this.#whyPrivate(question, a) ? a : undefined), () => undefined);

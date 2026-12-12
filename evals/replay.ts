@@ -6,7 +6,7 @@ import { RedisClient } from "bun";
 import { SETUP } from "../src/assistant/assistant.ts";
 import { SYSTEM } from "../src/assistant/prompt.ts";
 import { CUSTOMERS } from "../src/bank/customers.ts";
-import { AnswerCache, type Source } from "../src/cache/answer-cache.ts";
+import { AnswerCache, OWN_TTL_MS, SHARED_TTL_MS, type Source } from "../src/cache/answer-cache.ts";
 import type { Embed } from "../src/cache/embed.ts";
 import { Store } from "../src/cache/store.ts";
 import type { Logged } from "./make-sets.ts";
@@ -62,7 +62,16 @@ export type Bench = Awaited<ReturnType<typeof openBench>>;
 
 /** A floor above 1 switches similar questions off. */
 export const cacheFor = (bench: Bench, embed: Embed, floor: number, setup: object = SETUP) =>
-  new AnswerCache(bench.store, embed, { setup, book: SYSTEM, floor, sharedTtlMs: 86_400_000, ownTtlMs: 900_000 });
+  new AnswerCache(bench.store, embed, { setup, book: SYSTEM, floor, sharedTtlMs: SHARED_TTL_MS, ownTtlMs: OWN_TTL_MS });
+
+/** 400,000 questions a month is one every 6.5 seconds. */
+const MS_PER_QUESTION = (30 * 86_400_000) / 400_000;
+
+/**
+ * A replay takes a second where the real log would take two hours, so nothing expires by itself. A personal answer
+ * that would have expired by now is therefore counted as a new model call.
+ */
+const tooOld = ({ source }: { source: Source }, id: number, from: number) => source === "own answer" && from >= 0 && (id - from) * MS_PER_QUESTION > OWN_TTL_MS;
 
 export async function run(cache: AnswerCache, tape: Tape, log = tape.log): Promise<Replayed[]> {
   const author = new Map<string, number>(); // which question each answer was written for
@@ -72,7 +81,9 @@ export async function run(cache: AnswerCache, tape: Tape, log = tape.log): Promi
     const served = await cache.ask({ text: q.text, customer: q.customer, plan: planOf(q) }, async () => tape.answers.get(q.id)!);
     const cacheMs = performance.now() - start;
     if (served.source === "model" && !author.has(served.text)) author.set(served.text, q.id);
-    rows.push({ id: q.id, source: served.source, from: served.source === "model" ? q.id : author.get(served.text) ?? -1, cacheMs, ...(served.match && { similarity: served.match.similarity }) });
+    const from = served.source === "model" ? q.id : author.get(served.text) ?? -1;
+    if (tooOld(served, q.id, from)) rows.push({ id: q.id, source: "model", from: q.id, cacheMs });
+    else rows.push({ id: q.id, source: served.source, from, cacheMs, ...(served.match && { similarity: served.match.similarity }) });
   }
   return rows;
 }

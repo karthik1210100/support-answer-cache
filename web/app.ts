@@ -16,7 +16,7 @@ const count = (n: number) => n.toLocaleString("en-GB");
 const percent = (part: number, whole: number) => `${whole ? ((100 * part) / whole).toFixed(1) : "0.0"}%`;
 const seconds = (ms: number) => (ms < 100 ? "under a tenth of a second" : `${(ms / 1000).toFixed(1)} seconds`);
 const MONTH = 400_000;
-const monthly = (usd: number, questions: number) => `$${count(Math.round((usd / questions) * MONTH))}`;
+const monthly = (usd: number, questions: number) => `$${count(Math.ceil((usd / questions) * MONTH))}`;
 
 function account({ period, waits }: Live) {
   const { questions, bySource } = period;
