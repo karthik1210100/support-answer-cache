@@ -7,9 +7,8 @@ import { parseArgs } from "node:util";
 import { claudeCli } from "../src/assistant/claude-cli.ts";
 import { JUDGE_CASES } from "./judge-cases.ts";
 import { BATCH, type Case, caseId, judge, type Verdict } from "./judge.ts";
-import { FLOORS, loadTape, planOf, replay, type Tape } from "./replay.ts";
+import { FLOORS, loadTape, openBench, planOf, replay, type Tape } from "./replay.ts";
 import { readLines, runAndSave, type SetName } from "./sets.ts";
-import { testRedis } from "./test-redis.ts";
 
 export interface Judged { case: string; verdict: Verdict; reason: string; costUsd: number }
 
@@ -17,12 +16,12 @@ const { values } = parseArgs({ options: { check: { type: "boolean" }, set: { typ
 
 /** Every (question, plan, answer) that a replay serves at any floor, plus what the model said when asked directly. */
 async function served(tape: Tape): Promise<Case[]> {
-  const redis = await testRedis(), byId = new Map(tape.log.map((q) => [q.id, q]));
+  const bench = await openBench(), byId = new Map(tape.log.map((q) => [q.id, q]));
   const pairs = tape.log.filter((q) => !tape.answers.get(q.id)!.used.length).map((q) => ({ id: q.id, from: q.id }));
   for (const floor of FLOORS) {
-    pairs.push(...(await replay(redis.url, tape, floor)).filter((row) => row.source !== "model" && row.source !== "own answer"));
+    pairs.push(...(await replay(bench, tape, floor)).filter((row) => row.source !== "model" && row.source !== "own answer"));
   }
-  redis.stop();
+  bench.close();
   return pairs.map(({ id, from }) => {
     const q = byId.get(id)!;
     return { question: q.text, plan: planOf(q), answer: tape.answers.get(from)!.text };

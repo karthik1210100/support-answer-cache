@@ -32,6 +32,10 @@ export class Store {
     this.#redis.connect().catch(() => {}); // it keeps trying, and every command has its own time limit
   }
 
+  close() {
+    this.#redis.close();
+  }
+
   async #send(command: string, ...args: string[]): Promise<any> {
     const reply = this.#redis.send(command, args);
     reply.catch(() => {}); // a reply that comes after the time limit has nobody waiting for it

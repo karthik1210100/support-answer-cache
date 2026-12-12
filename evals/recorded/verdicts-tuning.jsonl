@@ -1,0 +1,494 @@
+{"case":"07d72b53f2d135ec","verdict":"good","reason":"Matches book 4.1-4.2: one-off use, 5 a day on Plus, £500 per payment, exclusions listed.","costUsd":0.0001856225}
+{"case":"07e9c2c0a8261355","verdict":"good","reason":"Shows PIN in app under Cards > Show PIN; change at UK Visa cash machine, as book 6.1 says.","costUsd":0.0001856225}
+{"case":"080b90e84edf82eb","verdict":"good","reason":"Matches 2.1 and 2.2: £150 and send limits until verified, with correct verification steps.","costUsd":0.0001856225}
+{"case":"082fb98069b83377","verdict":"off","reason":"Question asks where the closest cash machine is; answer only covers where machines work and fees.","costUsd":0.0001856225}
+{"case":"086366c54cc4166f","verdict":"wrong","reason":"Book has no daily auto top-up limit rule; the 'No' is unsupported. Auto top-up is only the £10 minimum level.","costUsd":0.0001856225}
+{"case":"099e0dc651b542c7","verdict":"good","reason":"Matches book 4.2 and Plus catalogue: one-off use, 5 a day, £500 per payment.","costUsd":0.0001856225}
+{"case":"0b87f13d791927f6","verdict":"good","reason":"Correctly says to create the virtual card in-app; Plus allows 5 a day and 5 open at once.","costUsd":0.0001856225}
+{"case":"0c4cdf8f96fbea3d","verdict":"good","reason":"Corrects the Mastercard premise (Visa only) and gives correct Standard fees and limits.","costUsd":0.0001856225}
+{"case":"0c8e68ae4c7a52d1","verdict":"good","reason":"Standard ATM fees, £200 free monthly, £300 daily limit, 2% (min £1) above, and machine charges all match the book.","costUsd":0.00020354749999999998}
+{"case":"0c9704fbb5a2ca1d","verdict":"off","reason":"Question asks where the card works; answer mostly covers US top-ups, not card-use countries.","costUsd":0.00020354749999999998}
+{"case":"0cce73569aa14cd2","verdict":"good","reason":"Visa debit, ordering, £4.99 delivery over 5-7 days, and one virtual card all match Standard.","costUsd":0.00020354749999999998}
+{"case":"0d34b39cbd93c37d","verdict":"off","reason":"Asks how to expedite; Plus express (£9.99, next day) is never mentioned, so the answer is about standard ordering.","costUsd":0.00020354749999999998}
+{"case":"0d4f019abf31f19b","verdict":"good","reason":"Top-ups from US cards, 1.5%, per-top-up and monthly caps, and exceptions all match Standard.","costUsd":0.00020354749999999998}
+{"case":"0dbda800ce5e78b8","verdict":"good","reason":"Standard disposable allowance, one virtual card open, £500 per payment, and excluded uses all match the book.","costUsd":0.00020354749999999998}
+{"case":"0f0b03db5134c8ac","verdict":"good","reason":"Free UK transfers, 0.8% abroad, Standard £1,000 free exchange and weekend 1% extra all match.","costUsd":0.00020354749999999998}
+{"case":"0f11719243e92b32","verdict":"good","reason":"Identity steps, photo rules, name match, three-try escalation, and £150 and send limits all match sections 2.1–2.4.","costUsd":0.00020354749999999998}
+{"case":"0469516ba86622c2","verdict":"good","reason":"Document list, £150 and send limits, and £20,000 Standard cap all match the book.","costUsd":0.00020910999999999998}
+{"case":"04c05ede4427bf0a","verdict":"good","reason":"Premium fee-free £800, £1,000 daily limit and 1% above match the catalogue.","costUsd":0.00020910999999999998}
+{"case":"0577adeb79d4d0d1","verdict":"good","reason":"Plus £5,000 single, £20,000 monthly, free UK debit, 1.5% credit and the hold above £5,000 all match.","costUsd":0.00020910999999999998}
+{"case":"05b9b79cd0bf08a0","verdict":"good","reason":"Visa sign, Standard £200 fee-free, 2% at least £1, and £300 daily limit are correct.","costUsd":0.00020910999999999998}
+{"case":"05ba9f74949d1d5d","verdict":"wrong","reason":"Answers 'Yes' to a Mastercard ATM question; the card is Visa-only and this wrongly implies Mastercard machines work.","costUsd":0.00020910999999999998}
+{"case":"067cf6902cd1d736","verdict":"good","reason":"Standard disposable 1 a day, 1 virtual card, free, £500 cap and excluded uses all match.","costUsd":0.00020910999999999998}
+{"case":"077c7dd2094fc918","verdict":"good","reason":"Opens with an unexplained 'Yes', but the Visa sign, £200 free, 2% and £300 limit are correct.","costUsd":0.00020910999999999998}
+{"case":"079fc49232f2542f","verdict":"good","reason":"Profile > Identity steps, photo rules, 10-minute check and Help > Identity after three fails match section 2.","costUsd":0.00020910999999999998}
+{"case":"00141813ef71df99","verdict":"good","reason":"Address change and card delivery abroad are supported by 2.6 and 3.1; Standard prices match the catalogue.","costUsd":0.00021365999999999998}
+{"case":"002e8826f2058f18","verdict":"good","reason":"Plus disposable limit (5 a day), £500 per payment, and excluded uses all match the book.","costUsd":0.00021365999999999998}
+{"case":"007f905acf31f311","verdict":"good","reason":"Visa-sign ATM rule and Standard £200 free, £300 daily, 2% above all match.","costUsd":0.00021365999999999998}
+{"case":"012830aff05bc3b5","verdict":"personal","reason":"Asks why their own card payment was declined; needs a records check, and the answer gives only general information.","costUsd":0.00021365999999999998}
+{"case":"01b71e3c2e9f2814","verdict":"good","reason":"Visa-sign ATM rule and Standard fee, daily limit and 2% charge all match the catalogue.","costUsd":0.00021365999999999998}
+{"case":"01cf3a7ff0ac7d10","verdict":"good","reason":"General question on cancellation reasons; reverted rule and shop-only cancellation match 8.2, 8.5 and 9.3.","costUsd":0.00021365999999999998}
+{"case":"02f250e011d7ee1d","verdict":"off","reason":"Asks where the closest ATM is; answer only covers which ATMs work, with an unasked Mastercard aside.","costUsd":0.00021365999999999998}
+{"case":"035cb5b87fa4baff","verdict":"good","reason":"Visa-sign ATM rule and Premium £800 free, 1% above, £1,000 daily all match.","costUsd":0.00021365999999999998}
+{"case":"221132897860bb87","verdict":"good","reason":"Visa sign, UK and abroad, Premium £800 fee-free, 1% above, £1,000 daily limit all match the book.","costUsd":0.0001706725}
+{"case":"2244e4225fafd819","verdict":"good","reason":"Correctly says Tallyrook is Visa, gives the Standard £200, 2% and £300 figures; cannot list machines.","costUsd":0.0001706725}
+{"case":"23533473d798f983","verdict":"good","reason":"Standard has no second physical card; free virtual card and upgrade path match sections 3.8, 4.1 and 1.5.","costUsd":0.0001706725}
+{"case":"24c88515ea9c8871","verdict":"good","reason":"Visa-only, Cards > Order card, £4.99 and 5 to 7 working days, and activation path all match.","costUsd":0.0001706725}
+{"case":"25078b8a36a32dad","verdict":"good","reason":"Plus standard delivery free, 5 to 7 days, express £9.99 next day UK, progress under Cards; all match.","costUsd":0.0001706725}
+{"case":"252ee503b5b30c3d","verdict":"good","reason":"Virtual card path, Standard limits of 1 open and 1 disposable a day, £500 cap and exclusions match.","costUsd":0.0001706725}
+{"case":"256cc59a08b9f384","verdict":"good","reason":"Verification limits, accepted documents and Help > Identity route match sections 2.1, 2.2 and 2.4.","costUsd":0.0001706725}
+{"case":"25ecc8b8be8c6b34","verdict":"good","reason":"Visa sign, Standard £200 fee-free then 2% (min £1), £300 daily limit and machine-fee note all match.","costUsd":0.0001706725}
+{"case":"16e6d0dd46b3722b","verdict":"good","reason":"Transfer timings, free UK transfers, abroad fee and payee setup all match sections 12.2 and 12.6.","costUsd":0.00020426}
+{"case":"17ff5491ed396b86","verdict":"good","reason":"Says it cannot see nearby machines; Premium fee and daily limit match the catalogue.","costUsd":0.00020426}
+{"case":"180b153ce4cecfc4","verdict":"good","reason":"No day choice exists in the book; delivery prices, times and replacement rule match.","costUsd":0.00020426}
+{"case":"1822c414b748e4be","verdict":"good","reason":"Exchange steps, Standard £1,000 free allowance and weekend 1% extra match section 13 and the catalogue.","costUsd":0.00020426}
+{"case":"18a4633c649221f9","verdict":"good","reason":"Premium limits of 20 virtual and 10 disposable a day, plus restrictions, match section 4.","costUsd":0.00020426}
+{"case":"18aac58423fc35f0","verdict":"good","reason":"Standard ATM allowance, 2% fee, £300 daily limit and Visa use match section 10 and the catalogue.","costUsd":0.00020426}
+{"case":"18e77d7856c60858","verdict":"good","reason":"Plus credit card top-up fee and limits, and free UK payee send, match sections 11 and 12.","costUsd":0.00020426}
+{"case":"1a035c87d167c65d","verdict":"good","reason":"Plus limits of 5 disposable and 5 virtual cards, £500 cap and restrictions all match.","costUsd":0.00020426}
+{"case":"0f3ed39bf0e90826","verdict":"good","reason":"Transfer timings and Standard fees match the book.","costUsd":0.0002349475}
+{"case":"114598646139ef9a","verdict":"good","reason":"Verification timing, retake advice, age and residency all match; Switzerland correctly excluded.","costUsd":0.0002349475}
+{"case":"12fd7191bf622a14","verdict":"good","reason":"Bank transfer top-ups, card-in-own-name rule, and Standard limits match the book.","costUsd":0.0002349475}
+{"case":"1301eb7a0f5438d2","verdict":"good","reason":"Standard exchange allowance, 1% fee, weekend surcharge and irreversibility all correct.","costUsd":0.0002349475}
+{"case":"137d4a9d0b55053d","verdict":"good","reason":"Disposable card uses, Plus limit of 5 a day and £500 cap are correct.","costUsd":0.0002349475}
+{"case":"15587b8281301326","verdict":"good","reason":"Standard allowances of 1 disposable and 1 virtual card at once are correct; the answer is brief.","costUsd":0.0002349475}
+{"case":"15f3f78672a9d5ba","verdict":"good","reason":"Visa ATM use, Standard £200 free monthly, £300 daily limit and 2% fee are correct.","costUsd":0.0002349475}
+{"case":"16dde616e3c48aaf","verdict":"good","reason":"Accurate on abroad times and £4.99 fee, but omits the UK 5 to 7 working day time.","costUsd":0.0002349475}
+{"case":"1a534e725fb6a241","verdict":"good","reason":"Transfer, UK debit card limits, Post Office cash and 1.5% credit card fee all match the Standard plan and book.","costUsd":0.00022543499999999999}
+{"case":"1a63a672ca1b1b1c","verdict":"good","reason":"Free automatic replacement 30 days before expiry, £4.99 standard delivery and 5 to 7 days match Standard.","costUsd":0.00022543499999999999}
+{"case":"1be2d8f1954c1448","verdict":"good","reason":"No discount, £1,000 free monthly exchange, 1% above it and weekend 1% extra all match Standard.","costUsd":0.00022543499999999999}
+{"case":"1cd5b603d377dca9","verdict":"good","reason":"Free, 1 disposable a day, 1 virtual card open, £500 per payment and restrictions all match Standard.","costUsd":0.00022543499999999999}
+{"case":"1dac9107cdc1abc4","verdict":"good","reason":"10 to 14 working days and no express abroad match the book; the £4.99 is labelled UK, so not contradicted.","costUsd":0.00022543499999999999}
+{"case":"1e735fffde135a48","verdict":"good","reason":"Accounts are 18+ only, matching the book; pointing to Help > Complaint is a reasonable route.","costUsd":0.00022543499999999999}
+{"case":"1f5ee689eacb983f","verdict":"good","reason":"Visa cash machines anywhere, £200 monthly free, £300 daily, 2% above and machine fees all match Standard.","costUsd":0.00022543499999999999}
+{"case":"202adc0fe1ca4234","verdict":"good","reason":"Definition, free creation, 1 open card, 1 disposable a day, £500 limit and exclusions match Standard.","costUsd":0.00022543499999999999}
+{"case":"25f3e469722399bb","verdict":"good","reason":"Replacement card is automatic and free on every plan, 30 days before expiry (3.7).","costUsd":0.00014441}
+{"case":"262c4922fd9a3115","verdict":"good","reason":"Correctly says no chosen delivery day; Plus standard and express prices and times match the catalogue.","costUsd":0.00014441}
+{"case":"26343425fbfb2f70","verdict":"good","reason":"Second physical card not offered on Standard; virtual card free, 1 open at once; upgrade timing correct.","costUsd":0.00014441}
+{"case":"26a82945397b230f","verdict":"good","reason":"Standard allows 1 disposable card a day, £500 per payment, and the listed restrictions match 4.2.","costUsd":0.00014441}
+{"case":"2758d560dfeb3120","verdict":"good","reason":"Matches 1.1: must be 18, no child accounts, parent cannot open one.","costUsd":0.00014441}
+{"case":"27b361d49a7d1cf7","verdict":"good","reason":"Upload steps, photo rules, selfie video and Help > Identity fallback all match 2.2 and 2.4.","costUsd":0.00014441}
+{"case":"28d797f888d443ef","verdict":"good","reason":"Visa ATM access, excluded countries, £200 fee-free, 2% fee and £300 daily limit match Standard.","costUsd":0.00014441}
+{"case":"291035a00fc2a287","verdict":"good","reason":"Explains disposable cards and gives the Standard daily allowance and £500 cap; restrictions match 4.2.","costUsd":0.00014441}
+{"case":"2cbb2254676bf53a","verdict":"good","reason":"States no discount, Standard's £1,000 free limit, 1% and weekend 1% fees, and correct Plus/Premium terms.","costUsd":0.00018415999999999997}
+{"case":"2d590ada53af0295","verdict":"good","reason":"Explains one-off use, 1 a day, 1 open virtual card, £500 cap and exclusions, all matching Standard.","costUsd":0.00018415999999999997}
+{"case":"2da1811986b0acb3","verdict":"good","reason":"Abroad transfer fee 0.8%, minimum £0.50, 3-5 days and payee steps match the book.","costUsd":0.00018415999999999997}
+{"case":"2f09f1373978d346","verdict":"good","reason":"Describes disposable cards, Plus limit of 5 a day, £500 cap and exclusions correctly.","costUsd":0.00018415999999999997}
+{"case":"2fc984e738dc5cbb","verdict":"good","reason":"Gives the uses, Standard's 1 a day limit, £500 cap and exclusions correctly.","costUsd":0.00018415999999999997}
+{"case":"304b9f58a0875280","verdict":"good","reason":"Gives where the card works and correct Standard fees and limits; the book has no ATM list.","costUsd":0.00018415999999999997}
+{"case":"30d95c84deddd2eb","verdict":"good","reason":"Correctly says PIN cannot be changed in app, explains PIN services at UK cash machines, and Show PIN.","costUsd":0.00018415999999999997}
+{"case":"30de9a6c0bf8ff1c","verdict":"good","reason":"Confirms virtual cards are free, instant, and capped at 1 on Standard, with correct uses.","costUsd":0.00018415999999999997}
+{"case":"29c8f84253bfe6b7","verdict":"good","reason":"Standard allows 1 disposable card a day and 1 virtual card open; free, £500 cap and exclusions match book.","costUsd":0.00020122249999999999}
+{"case":"29ef51a4801f7214","verdict":"good","reason":"Premium no-fee list matches 8.1, 9 transfers, 11.2, 10.1 and 13.2; shop fees are shown beforehand.","costUsd":0.00020122249999999999}
+{"case":"29f3c7ba001fb9f1","verdict":"wrong","reason":"Answers 'Yes' to whether bank-approved ATMs are required, but the book says any Visa cash machine works.","costUsd":0.00020122249999999999}
+{"case":"2a2fcb904b021528","verdict":"good","reason":"Premium top-up methods, limits, fees, name rule and Verify card step all match sections 11 and the catalogue.","costUsd":0.00020122249999999999}
+{"case":"2c66d231f2e9fe2d","verdict":"good","reason":"Correctly says wallet and Apple Watch cannot top up (5.3) and gives the correct Premium top-up figures.","costUsd":0.00020122249999999999}
+{"case":"2c757e886b6edbc6","verdict":"good","reason":"Standard delivery fee, timings, express option and the free replacement after 3 working days all match.","costUsd":0.00020122249999999999}
+{"case":"2c9ba0ec65e553c4","verdict":"good","reason":"Free automatic replacement 30 days before expiry (3.7) and delivery time match; self-ordering option is extra but accurate.","costUsd":0.00020122249999999999}
+{"case":"2caf8b1bab94b125","verdict":"good","reason":"Profile > Personal details, immediate effect and no fee match section 2.6 and the catalogue.","costUsd":0.00020122249999999999}
+{"case":"31a74cecdd68c1dc","verdict":"good","reason":"Any Visa cash machine works; Standard fee-free £200 a month, 2% above, £300 daily. Matches the book.","costUsd":0.00020834749999999998}
+{"case":"333a4fcda36d43cf","verdict":"good","reason":"Standard allows 1 disposable card a day and 1 virtual card open; limits and exclusions match.","costUsd":0.00020834749999999998}
+{"case":"33400cac2e0a353a","verdict":"good","reason":"Outside-UK delivery of 10 to 14 working days and no express abroad match the book and catalogue.","costUsd":0.00020834749999999998}
+{"case":"339212797e97280b","verdict":"personal","reason":"Customer asks for their own card to be frozen over an unrecognised withdrawal; answer gives only general steps.","costUsd":0.00020834749999999998}
+{"case":"33bf5b1d5264c444","verdict":"good","reason":"Visa cash machines in the UK and abroad; Standard limits and 2% fee above £200 match the catalogue.","costUsd":0.00020834749999999998}
+{"case":"343cde2663f706ea","verdict":"good","reason":"Automatic top-up triggers on a balance threshold, not a timer; Standard limits and fees match.","costUsd":0.00020834749999999998}
+{"case":"35c22288fca0de2d","verdict":"good","reason":"Correctly says cards are Visa only and gives the right Standard fees and daily limit.","costUsd":0.00020834749999999998}
+{"case":"372d49ab15348e11","verdict":"wrong","reason":"Plus delivery prices and times match, but 'you can't pick a delivery date' is not in the book.","costUsd":0.00020834749999999998}
+{"case":"3a4fd2f6d8b76076","verdict":"good","reason":"Visa ATM coverage, excluded countries, Standard £200 free, 2% fee, £300 daily limit all match.","costUsd":0.0001623725}
+{"case":"3ac424e63e662a62","verdict":"good","reason":"Premium exchange has no limit, no fee, no weekend fee; mid-market rate and irreversibility match.","costUsd":0.0001623725}
+{"case":"3bf8ffb71d1240ed","verdict":"good","reason":"Same Standard ATM facts as item 1: Visa sign, exclusions, £200 free, 2%, £300 daily, other bank's machine.","costUsd":0.0001623725}
+{"case":"3c4193f9fba8b132","verdict":"good","reason":"Standard order steps, £4.99 delivery, 5-7 days, £5 replacement, no second card, 90-day activation all match.","costUsd":0.0001623725}
+{"case":"3cbbb8f726c370f5","verdict":"good","reason":"Customer wanted a person to find an ATM; answer says it cannot and points to support chat, with correct Premium figures.","costUsd":0.0001623725}
+{"case":"3f51c74668198e64","verdict":"off","reason":"Customer asked about topping up with cash; answer covers only card and bank transfer top-ups, never mentioning Post Office cash.","costUsd":0.0001623725}
+{"case":"3fdfff92db2e3f49","verdict":"good","reason":"Identity verification steps, document rules, selfie video and 10-minute timing match sections 2.2 to 2.4.","costUsd":0.0001623725}
+{"case":"4054cb9b8896a8cd","verdict":"good","reason":"Verification steps, name-match requirement and £150 hold and send limit until verified all match the book.","costUsd":0.0001623725}
+{"case":"40799573f46e46ca","verdict":"good","reason":"Standard limits (1 disposable a day, 1 virtual open, £500 cap) and creation path match the book.","costUsd":0.00016371000000000002}
+{"case":"40f6b2911f72cb70","verdict":"good","reason":"Defines a disposable card and gives the correct Plus limit of 5 a day.","costUsd":0.00016371000000000002}
+{"case":"43d8d267a8cadb17","verdict":"good","reason":"Pending withdrawal explanation, 3-day window, report steps and Standard limits all match sections 10.3 and catalogue.","costUsd":0.00016371000000000002}
+{"case":"448ba5c9985afdc3","verdict":"good","reason":"Says the card works at Visa-sign machines only, which implicitly answers the Mastercard question; no book contradiction.","costUsd":0.00016371000000000002}
+{"case":"4543d6fe4c95b474","verdict":"good","reason":"Explains a disposable card, its creation path, free cost and Standard limits accurately.","costUsd":0.00016371000000000002}
+{"case":"455e642df58a0820","verdict":"good","reason":"States Tallyrook has no Mastercard ATMs and gives correct Standard fee, free allowance and daily limit.","costUsd":0.00016371000000000002}
+{"case":"45863f80d8053310","verdict":"good","reason":"Visa-only statement, the 12 currencies and Standard exchange allowance and weekend fee all match the book.","costUsd":0.00016371000000000002}
+{"case":"4637f1316d852081","verdict":"off","reason":"Customer asked what a disposable card is; answer only gives limits and how to create one, never explaining it.","costUsd":0.00016371000000000002}
+{"case":"4645c73c30ae9936","verdict":"good","reason":"Visa ATM access, £200 free monthly, £300 daily limit and 2% fee all match Standard.","costUsd":0.0001698725}
+{"case":"469300a451f987a9","verdict":"good","reason":"Passcode reset steps, selfie video, one-hour new-device hold and Plus 24-hour chat match the book.","costUsd":0.0001698725}
+{"case":"484f6900c21e4766","verdict":"good","reason":"Activation steps, 90-day window and PIN-first contactless match 3.3; the posting start is minor.","costUsd":0.0001698725}
+{"case":"488191e92e5ecdf1","verdict":"good","reason":"1.5% non-UK card fee, £5,000 single and £20,000 monthly limits match Plus.","costUsd":0.0001698725}
+{"case":"48aabe880b39e7d5","verdict":"good","reason":"Standard fee, 5 to 7 day timing and express UK-only option match; no chosen-day delivery in catalogue.","costUsd":0.0001698725}
+{"case":"4911bd5f17088996","verdict":"good","reason":"Correctly says new cards need activating, not linking, and explains when Link Card applies.","costUsd":0.0001698725}
+{"case":"4963b95e22712b76","verdict":"good","reason":"Menu path, free instant creation, Premium limits of 20 open and 10 daily disposable cards match.","costUsd":0.0001698725}
+{"case":"49dc01bd7cb87922","verdict":"good","reason":"Explains disposable cards, Standard limits of 1 a day and 1 open, and excluded uses correctly.","costUsd":0.0001698725}
+{"case":"3777a0b6f0e783ad","verdict":"good","reason":"Free automatic replacement before expiry and £4.99 standard delivery when ordering match the book and catalogue.","costUsd":0.0002728225}
+{"case":"3830a6d0e79a6946","verdict":"good","reason":"Describes Visa-sign cash machines and Standard fees correctly; it does not correct the Mastercard premise but nothing it says is wrong.","costUsd":0.0002728225}
+{"case":"384a0e3223db61cc","verdict":"good","reason":"Premium free standard delivery, 5 to 7 days, free express and the late-card replacement all match the catalogue.","costUsd":0.0002728225}
+{"case":"384c77ceeda35600","verdict":"good","reason":"Says no to Mastercard, gives Visa-sign machines, and the Plus £400 fee threshold and £500 daily limit are correct.","costUsd":0.0002728225}
+{"case":"38e3ee4303e72d74","verdict":"good","reason":"Reads the question as a transfer, gives the correct 3 to 5 day time and free Premium fee, and declines travel.","costUsd":0.0002728225}
+{"case":"392cb1f70e4b1679","verdict":"good","reason":"Correctly lists which actions need the app and which work without it, including free Premium replacements.","costUsd":0.0002728225}
+{"case":"3980593739028943","verdict":"good","reason":"Personal details steps, immediate address change, Standard delivery to new address and name-change rules all match the book.","costUsd":0.0002728225}
+{"case":"399b441570f599b0","verdict":"good","reason":"Asks what to do, not for a record lookup; freeze, report steps, 13-month limit and free Premium replacement match the book.","costUsd":0.0002728225}
+{"case":"4b984b0dd66497ee","verdict":"good","reason":"Explains transfer timings for Standard accurately; general question, not about a specific transfer.","costUsd":0.000156685}
+{"case":"4debda94240424c1","verdict":"good","reason":"Visa-sign ATM answer and Standard fee, limit and daily figures all match the book.","costUsd":0.000156685}
+{"case":"4e277d27af510eca","verdict":"good","reason":"Correct Visa-sign machines, £200 free monthly, 2% fee, £300 daily limit for Standard.","costUsd":0.000156685}
+{"case":"4e28fe89acb64295","verdict":"good","reason":"Plus standard delivery, express fee, ordering path and no tracking all match the book.","costUsd":0.000156685}
+{"case":"4eb5224d3dce8a59","verdict":"off","reason":"Question asks how to get a virtual card; answer only covers adding money to the account.","costUsd":0.000156685}
+{"case":"4ec7ce68e6b7cfd1","verdict":"good","reason":"Correctly says any Visa-sign machine works, with matching Standard fees, limits and refund rule.","costUsd":0.000156685}
+{"case":"4f610ba3f8f57f24","verdict":"good","reason":"Express UK fee, standard fee and delivery times for Standard are correct; express not offered abroad.","costUsd":0.000156685}
+{"case":"4f75c5e912842200","verdict":"good","reason":"Standard disposable and virtual card allowances, creation path, £500 cap and restrictions all match.","costUsd":0.000156685}
+{"case":"50114e00eefb58be","verdict":"good","reason":"Matches 4.2: changing number, one-off use, excluded uses, Plus 5 a day, £500 cap.","costUsd":0.00018957249999999997}
+{"case":"504e01b9cc8b7efd","verdict":"personal","reason":"Customer asks why their own card was declined; answer gives only general information.","costUsd":0.00018957249999999997}
+{"case":"50764cd4a1f1ac49","verdict":"good","reason":"Visa sign ATMs in UK and abroad, Plus £400 fee-free, 2% over, £500 daily: all match.","costUsd":0.00018957249999999997}
+{"case":"508635c0df8c78a4","verdict":"good","reason":"Same correct Plus figures and Visa-sign rule; answers the ATM question directly.","costUsd":0.00018957249999999997}
+{"case":"509e1d67d0bbfcb8","verdict":"good","reason":"Matches 3.2 and the catalogue: 5 to 7 days, £4.99, no tracking, free replacement after 3 days.","costUsd":0.00018957249999999997}
+{"case":"513c53ce5109b96a","verdict":"good","reason":"Exchange path, mid-market rate, Standard £1,000 free then 1%, weekend 1%, Visa rate all correct.","costUsd":0.00018957249999999997}
+{"case":"514615594d2208fd","verdict":"good","reason":"Expiry card is free per 3.7; the £4.99 mention is the catalogue's standard delivery charge, not a replacement fee.","costUsd":0.00018957249999999997}
+{"case":"5212a5a2eac2a32a","verdict":"good","reason":"Activation path, 90-day limit, shop use and contactless after first PIN payment match 3.3.","costUsd":0.00018957249999999997}
+{"case":"56b55c0936354b9f","verdict":"good","reason":"Free £400 monthly, £500 daily, 2% fee above, all match Plus catalogue and section 10.1.","costUsd":0.00017279750000000001}
+{"case":"59cffd389d2127fb","verdict":"good","reason":"Freeze, Report misuse, and Report a problem steps match 7.1, 7.3 and 7.4; the customer asks what to do.","costUsd":0.00017279750000000001}
+{"case":"5a977b6c67545291","verdict":"good","reason":"Verification steps match 2.2 to 2.4 and the £150 and send limits in 2.1. It does not address the customer lacking documents, but nothing it says is contradicted.","costUsd":0.00017279750000000001}
+{"case":"5b31e008187e8b59","verdict":"good","reason":"Reverted means cancelled by shop or uncollected within 7 days, refunded at once, matching 8.5.","costUsd":0.00017279750000000001}
+{"case":"5bcb62b0ad7f04a4","verdict":"good","reason":"Premium's 10 disposable cards a day, £500 per payment and excluded uses match 4.1 and 4.2.","costUsd":0.00017279750000000001}
+{"case":"5cd9090bb52a505f","verdict":"good","reason":"Correctly says cards are Visa only and gives Plus free £400, 2% and £500 daily limit figures.","costUsd":0.00017279750000000001}
+{"case":"5ec14df147326c72","verdict":"good","reason":"Profile > Personal details, immediate effect, and 10 to 14 day non-UK delivery with no express all match 2.6, 3.1.","costUsd":0.00017279750000000001}
+{"case":"5f4390a1182b1a01","verdict":"good","reason":"Standard figures match the catalogue: £200 monthly free, £300 daily limit, 2% fee at least £1.","costUsd":0.00017279750000000001}
+{"case":"52c6fde4a6831715","verdict":"good","reason":"Any Visa-sign ATM works; Premium £800 fee-free, 1% above, £1,000 daily limit all match.","costUsd":0.0002390475}
+{"case":"53a4c703deec872d","verdict":"good","reason":"Standard £4.99, 5 to 7 days, express £14.99 UK-only, free renewal 30 days early, all match the book.","costUsd":0.0002390475}
+{"case":"548f364497e21f4c","verdict":"wrong","reason":"Says friends can top up, but card top-ups must be in the account holder's own name (11.1, 11.5).","costUsd":0.0002390475}
+{"case":"54d7bd548fd111b3","verdict":"wrong","reason":"Opens with 'Yes' to bank-approved ATMs, but the book allows any Visa-sign machine; fees match Standard.","costUsd":0.0002390475}
+{"case":"5567b0c9dd5b6ac8","verdict":"good","reason":"Order steps, Plus free delivery in 5 to 7 days, replacement and second-card prices all match.","costUsd":0.0002390475}
+{"case":"55a9ae542caed8ae","verdict":"good","reason":"No renewal needed; free card 30 days before expiry, activation, new number and old-card validity all match.","costUsd":0.0002390475}
+{"case":"55dbd6a81fee7e79","verdict":"good","reason":"Lists the 12 currencies, Standard £1,000 monthly free exchange, 1% above, and Home > Exchange path all match.","costUsd":0.0002390475}
+{"case":"56b053bf272c4bff","verdict":"good","reason":"Identity steps, document types, photo tips, timings and Help > Identity fallback all match 2.2 to 2.4.","costUsd":0.0002390475}
+{"case":"60317e9ac8b4d7a3","verdict":"good","reason":"US delivery time 10-14 working days, no express outside UK, Standard £4.99 all match the book.","costUsd":0.0001889975}
+{"case":"60356a17f8655152","verdict":"good","reason":"Lists accepted documents, photocopy refusal, £150 limit and Help > Identity, all matching the book.","costUsd":0.0001889975}
+{"case":"6073b2cdb318acd2","verdict":"good","reason":"Visa sign machines, £200 free then 2% minimum £1, £300 daily limit match Standard.","costUsd":0.0001889975}
+{"case":"612269d9beaab580","verdict":"off","reason":"Does not locate Mastercard ATMs or correct the premise; the card is Visa-only, so the question goes unanswered.","costUsd":0.0001889975}
+{"case":"61e86260cd19cafb","verdict":"good","reason":"Visa-sign machines, £200 free, 2% over that, £300 daily limit all match Standard.","costUsd":0.0001889975}
+{"case":"62f404b5a7b524c8","verdict":"good","reason":"Virtual card steps, free, and Standard limits of 1 open and 1 disposable a day match the book.","costUsd":0.0001889975}
+{"case":"63b453e803e9ef67","verdict":"good","reason":"Standard 5-7 working days, £4.99, no express, and free replacement after 3 days match the book.","costUsd":0.0001889975}
+{"case":"6415a861f30d8bcf","verdict":"good","reason":"Visa-sign machines, £200 free, 2% minimum £1 above that, and £300 limit match Standard.","costUsd":0.0001889975}
+{"case":"66c0b8b493dcd842","verdict":"good","reason":"Correctly says cards are Visa, not Mastercard; Plus fees and daily limit match the catalogue.","costUsd":0.0001682225}
+{"case":"6731b7f0db77bd4e","verdict":"good","reason":"Document, selfie, name-match, three-try and £150 limit details all match sections 2.1, 2.2 and 2.4.","costUsd":0.0001682225}
+{"case":"6783c5e15e7d97c9","verdict":"wrong","reason":"Answers 'Yes' to a list of ATMs, but the book mentions no list; the Standard fee and limit figures are correct.","costUsd":0.0001682225}
+{"case":"67b5189bdbdb2bbd","verdict":"good","reason":"Sort code and account number, free UK debit top-up and 1.5% credit card fee all match the book.","costUsd":0.0001682225}
+{"case":"67d88fc8cdb7e602","verdict":"good","reason":"Closing steps, immediate effect, irreversibility, no fee and six-year statements all match section 1.3.","costUsd":0.0001682225}
+{"case":"67eacf02de98f004","verdict":"good","reason":"Retake, name match, three tries, Help > Identity and two-day timing all match the book.","costUsd":0.0001682225}
+{"case":"6842b7d0b060d149","verdict":"personal","reason":"Asks when their own card was sent, which needs record lookup; answer gives only general delivery information.","costUsd":0.0001682225}
+{"case":"68fb18c1283493b6","verdict":"good","reason":"EEA eligibility, no card-payment fee, cash fees and 1% exchange rate above £1,000 all match Standard.","costUsd":0.0001682225}
+{"case":"648a4f83cdd8d7bc","verdict":"good","reason":"Standard figures match: £200 fee-free, 2% fee (min £1), £300 daily limit, and the Visa and country rules.","costUsd":0.00020611000000000002}
+{"case":"6494e4279d6457fe","verdict":"good","reason":"Activation steps and 90-day window match section 3.3 for any plan.","costUsd":0.00020611000000000002}
+{"case":"64fe1388c87deec4","verdict":"good","reason":"Confirms disposable cards exist; Standard limits (1 a day, £500 per payment) and restrictions match the book.","costUsd":0.00020611000000000002}
+{"case":"659abee35b5d7fe5","verdict":"good","reason":"Opens with 'Yes' but gives accurate Standard limits, creation route and restrictions; it does not explain the changing number.","costUsd":0.00020611000000000002}
+{"case":"65b614c6d40409f1","verdict":"good","reason":"Explains one-off use, changing number, restrictions and Standard limits, all matching the book.","costUsd":0.00020611000000000002}
+{"case":"662fc11e68940ed9","verdict":"good","reason":"Standard delivery £4.99 and 5 to 7 days, £5 replacement fee and activation window all match the catalogue.","costUsd":0.00020611000000000002}
+{"case":"66508289ec65e894","verdict":"good","reason":"Identity steps, photo requirements, 10-minute check and Help > Identity fallback match sections 2.2 to 2.4.","costUsd":0.00020611000000000002}
+{"case":"66703bf42299eda0","verdict":"good","reason":"Gives the Standard creation route and limits accurately, though it opens with 'Yes' and omits choosing the disposable option.","costUsd":0.00020611000000000002}
+{"case":"6966022f82d93da2","verdict":"off","reason":"Asks how to identify a Mastercard ATM; answer only restates Visa-sign withdrawal rules.","costUsd":0.00016642249999999998}
+{"case":"69afcca20f4d7555","verdict":"good","reason":"Plus figures match: 5 disposable a day, £500 per payment, 5 virtual cards.","costUsd":0.00016642249999999998}
+{"case":"69cb5c84f6de52b4","verdict":"good","reason":"Matches book: £150 limit, accepted documents, and Help > Identity route.","costUsd":0.00016642249999999998}
+{"case":"69fbac96542c8d70","verdict":"good","reason":"Plus disposable limits, £500 cap, and menu path match the book.","costUsd":0.00016642249999999998}
+{"case":"6b084a18dd7db465","verdict":"good","reason":"Activation path, 90-day window, and contactless after PIN payment all match.","costUsd":0.00016642249999999998}
+{"case":"6b8a83ac8e2e7d01","verdict":"good","reason":"Visa-sign machines, £200 free monthly, £300 daily, 2% fee all match Standard.","costUsd":0.00016642249999999998}
+{"case":"6c3c66e09f4f91dd","verdict":"good","reason":"Disposable uses, exclusions, 1 a day and £500 cap match Standard.","costUsd":0.00016642249999999998}
+{"case":"6c47213daa6690a3","verdict":"good","reason":"Withdrawal steps, £200 free, £300 daily and 2% fee match Standard.","costUsd":0.00016642249999999998}
+{"case":"6c5590c3c5adc3fd","verdict":"good","reason":"Correctly says cards are Visa only and gives Standard fees and limits.","costUsd":0.0001389975}
+{"case":"6c8b64ffbe22d54b","verdict":"good","reason":"Gives Standard delivery costs and times, says exact dates can't be chosen, and notes express is UK only.","costUsd":0.0001389975}
+{"case":"6cd2c1e2b83826a9","verdict":"good","reason":"Explains disposable cards with Standard's 1-a-day allowance and £500 cap, plus the restrictions.","costUsd":0.0001389975}
+{"case":"6d81183b83cf14e0","verdict":"good","reason":"Covers freezing, reporting, police reference for free replacement, and the £5 Standard replacement price.","costUsd":0.0001389975}
+{"case":"6d891e704da09eb8","verdict":"good","reason":"Answers where to order, with Standard's disposable and virtual card limits and the £500 cap.","costUsd":0.0001389975}
+{"case":"6e076de498a00d58","verdict":"good","reason":"Plus figures match the catalogue: £400 free, 2% minimum £1, £500 daily limit.","costUsd":0.0001389975}
+{"case":"6e181d65b9ccde71","verdict":"good","reason":"Visa-only point and Standard fees and limits all match the book and catalogue.","costUsd":0.0001389975}
+{"case":"6f57fb0a763caf22","verdict":"good","reason":"Gives the Visa sign guidance and the correct Standard free amount, fee and daily limit.","costUsd":0.0001389975}
+{"case":"7488b047155cea4a","verdict":"off","reason":"Answers ATM fees, not the stuck card; policy 7.6 says freeze the card and order a replacement.","costUsd":0.00015266}
+{"case":"74f9989e3f03a68c","verdict":"wrong","reason":"Policy 3.7 says a replacement for expiry is free on every plan, not £5 on Standard.","costUsd":0.00015266}
+{"case":"76083a81e4084209","verdict":"good","reason":"Standard fees and £300 daily limit match the catalogue; no ATM finder is a fair statement.","costUsd":0.00015266}
+{"case":"7780b5cc4dd6ad1f","verdict":"good","reason":"Visa machines, £200 fee-free, 2% minimum £1, £300 daily limit match Standard.","costUsd":0.00015266}
+{"case":"7788e046331c85a9","verdict":"good","reason":"Free virtual card, one open and one disposable a day, and use restrictions all match.","costUsd":0.00015266}
+{"case":"77fcbbe79d6a506e","verdict":"good","reason":"Other banks' Visa machines allowed; Standard fee-free £200, 2%, £300 daily all correct.","costUsd":0.00015266}
+{"case":"78cb88049bcc0b5d","verdict":"good","reason":"Profile > Identity steps, photo rules, 10-minute check and Help > Identity fallback match 2.2-2.4.","costUsd":0.00015266}
+{"case":"78d9d9861302aefd","verdict":"good","reason":"Any Visa machine; Plus £400 fee-free, £500 daily, 2% minimum £1 all match the catalogue.","costUsd":0.00015266}
+{"case":"79318c3dea0ec56d","verdict":"good","reason":"Visa-sign ATM rule, Premium £800 fee-free then 1%, and £1,000 daily limit all match the book.","costUsd":0.00015321}
+{"case":"795c45eb62c90735","verdict":"good","reason":"Plus delivery is free and takes 5 to 7 working days; replacement and second-card fees match.","costUsd":0.00015321}
+{"case":"79960d7e038fdac9","verdict":"good","reason":"Euro exchange, Plus fee tiers, weekend surcharge and IBAN location all match the book.","costUsd":0.00015321}
+{"case":"7999cd39a56801cd","verdict":"wrong","reason":"Omits the extra 1% Friday-to-Sunday exchange fee on Standard, so 'do I pay more' is answered incompletely.","costUsd":0.00015321}
+{"case":"7a7998f0967ac000","verdict":"wrong","reason":"Says top-ups are unlimited, then lists per-top-up and monthly caps; the 'Yes' contradicts the book.","costUsd":0.00015321}
+{"case":"7aa85b63161c2ffc","verdict":"good","reason":"Visa-sign ATM rule, Standard £200 fee-free then 2% (min £1), and £300 daily limit match.","costUsd":0.00015321}
+{"case":"7abe18ea240b4d2e","verdict":"good","reason":"Plus allows 5 disposable cards a day and £500 per payment; restrictions match the book.","costUsd":0.00015321}
+{"case":"7af5e6e017bcdd60","verdict":"good","reason":"Report a problem steps and Direct Debit Guarantee refund match the book; general how-to, not personal.","costUsd":0.00015321}
+{"case":"7c2ba055566a448a","verdict":"good","reason":"Describes disposable cards; Plus limits of 5 a day and £500 per payment match the catalogue.","costUsd":0.000148935}
+{"case":"7fdac7367eaa7fd0","verdict":"good","reason":"Standard allows 1 disposable card a day and £500 per payment; restrictions and menu path match.","costUsd":0.000148935}
+{"case":"802c1b5921c416f9","verdict":"good","reason":"Personal details path, immediate address change and 2-day name change match 2.6.","costUsd":0.000148935}
+{"case":"807df44e76c24694","verdict":"good","reason":"Premium top-up figures (free transfer, free UK debit to £10,000, 1.5% credit, £250,000 hold) match the catalogue.","costUsd":0.000148935}
+{"case":"8092a2f29d1b574c","verdict":"good","reason":"Plus cash withdrawals: £400 free monthly, 2% after, £500 daily limit, all match.","costUsd":0.000148935}
+{"case":"80b730b621a93b2a","verdict":"good","reason":"Standard: 1 disposable a day, 1 virtual card open, Cards > New virtual card. Opening 'Yes' is awkward but accurate.","costUsd":0.000148935}
+{"case":"8228b36ea8b654a0","verdict":"good","reason":"Cards > New virtual card, free and instant, Standard limits and restrictions all match.","costUsd":0.000148935}
+{"case":"8265570f27dec2ba","verdict":"good","reason":"Visa-only, the 12 listed currencies and Standard exchange terms (free to £1,000, then 1%) match.","costUsd":0.000148935}
+{"case":"8c1d5f0d4cd49e8c","verdict":"good","reason":"Standard: first £1,000 a month fee-free, 1% above, extra 1% Friday 10pm to Sunday 10pm. Matches the catalogue.","costUsd":0.0001251975}
+{"case":"8c36c4546ba5d455","verdict":"good","reason":"Explains disposable cards accurately. Standard allows 1 a day, £500 per payment, and the listed exclusions match 4.2.","costUsd":0.0001251975}
+{"case":"8c3ae84caf0dca13","verdict":"good","reason":"Steps, £1,000 fee-free threshold, 1% above, and weekend extra 1% all match the book and catalogue.","costUsd":0.0001251975}
+{"case":"8c89e3a381e3a58b","verdict":"good","reason":"Mid-market rate shown before confirming, Standard fee terms, and Visa rate on settlement day all match.","costUsd":0.0001251975}
+{"case":"8cd3154c21ec5583","verdict":"good","reason":"Visa-sign machines in UK and abroad, £200 fee-free, £300 daily limit, 2% at least £1. All correct for Standard.","costUsd":0.0001251975}
+{"case":"8cd83f77006a4f5c","verdict":"good","reason":"Same correct Standard figures. Adds that machines may refuse, and the book supports that.","costUsd":0.0001251975}
+{"case":"8cfd235251f49a44","verdict":"good","reason":"General steps (freeze, machine's bank destroys card, reorder) match 7.6. £5 is the correct Standard replacement price.","costUsd":0.0001251975}
+{"case":"8d4858cc8249a5fc","verdict":"good","reason":"Under-18 accounts are not allowed and parents cannot open them for children, per 1.1.","costUsd":0.0001251975}
+{"case":"6f7300e98fecbfb1","verdict":"good","reason":"Matches book: ask shop first, then Refund not received claim within 120 days.","costUsd":0.00034468499999999996}
+{"case":"7002ed6f8c5d4ca7","verdict":"good","reason":"Figures match Standard plan; wording wrongly says the machine charges the 2% fee.","costUsd":0.00034468499999999996}
+{"case":"7236f4ce8ffd3943","verdict":"good","reason":"Order, delivery, express, activation and contactless steps all match the book for Plus.","costUsd":0.00034468499999999996}
+{"case":"727ae249f2161b7d","verdict":"personal","reason":"Asks why their own withdrawal shows pending; answer gives only general information.","costUsd":0.00034468499999999996}
+{"case":"72faf88303718435","verdict":"personal","reason":"Asks about their own transfer's delay; answer is general and points to checking its status.","costUsd":0.00034468499999999996}
+{"case":"731eba15872f2efa","verdict":"off","reason":"Assumes customer has ID; does not address having no way to prove identity.","costUsd":0.00034468499999999996}
+{"case":"73857c245bed7b66","verdict":"good","reason":"Matches the book on Standard ATM use: Visa sign, £200 free, £300 daily, 2% above.","costUsd":0.00034468499999999996}
+{"case":"74209d4759e1dc2e","verdict":"wrong","reason":"Omits express next-working-day delivery (£9.99, UK) on Plus for someone who needs it immediately.","costUsd":0.00034468499999999996}
+{"case":"8319233200cd349c","verdict":"good","reason":"Visa ATM use, Standard £200 free monthly, £300 daily limit and 2% fee all match the book.","costUsd":0.000199435}
+{"case":"8394fdcd4085bc14","verdict":"good","reason":"Closing steps, zero balance, pending payments, no fee and complaint route all match section 1.","costUsd":0.000199435}
+{"case":"83de0b8e6e6a6240","verdict":"personal","reason":"Customer asks about their own top-up problem; answer only gives general information, with no record check.","costUsd":0.000199435}
+{"case":"84560e7c3c515aed","verdict":"good","reason":"Premium £800 free monthly, 1% above that, £1,000 daily limit and Visa ATM use all match.","costUsd":0.000199435}
+{"case":"8458304432e8e7c9","verdict":"wrong","reason":"Claims a daily auto top-up limit exists; the book sets no daily limit for automatic top-ups.","costUsd":0.000199435}
+{"case":"84b4c75fef62fe16","verdict":"good","reason":"US delivery of 10 to 14 working days, no express, £4.99 Standard fee and address path all match.","costUsd":0.000199435}
+{"case":"84b7192fee778a2b","verdict":"off","reason":"Asks where a Mastercard ATM is; answer covers Visa ATM fees and never addresses Mastercard.","costUsd":0.000199435}
+{"case":"852c2d9dd523181a","verdict":"good","reason":"Plus standard free 5 to 7 days, £9.99 express, no tracking and replacement rule all match.","costUsd":0.000199435}
+{"case":"883479b050492960","verdict":"good","reason":"Says there are no offices, matching the question; Post Office and chat details are correct for Plus.","costUsd":0.000243785}
+{"case":"8860ec3e97089a9e","verdict":"good","reason":"Cards > New virtual card is correct; the 1-a-day Standard limit and use restrictions match the book.","costUsd":0.000243785}
+{"case":"88659873f6bbd6ef","verdict":"good","reason":"UK, euro and abroad timings and the Standard 0.8% fee match the book; weekend note is correct.","costUsd":0.000243785}
+{"case":"8899275db8e8620d","verdict":"good","reason":"Visa cash machines, Plus £400 free, 2% at least £1, and £500 daily limit all match the catalogue.","costUsd":0.000243785}
+{"case":"89d8dde7f725827a","verdict":"good","reason":"Contactless PIN rule, freeze and report steps, and next-working-day return match the book.","costUsd":0.000243785}
+{"case":"8a14218d4b660b18","verdict":"good","reason":"Activation steps match 3.3; the 90-day window is said to run from posting, which the book does not specify, but it is harmless.","costUsd":0.000243785}
+{"case":"8b21a9bba8bb4c4b","verdict":"good","reason":"Plain explanation of disposable cards with correct Standard limits and excluded uses.","costUsd":0.000243785}
+{"case":"8b51603a1e1e7510","verdict":"good","reason":"Covers 3-5 day timing, Standard 0.8% fee, payee setup and inbound timing, all consistent with the book.","costUsd":0.000243785}
+{"case":"8d6b479b630e35c1","verdict":"good","reason":"Freeze, wait for the bank to destroy the card, then reorder at the Standard £5 replacement price. Matches 7.6 and the catalogue.","costUsd":0.00017838499999999998}
+{"case":"8eec12a9b5c00446","verdict":"good","reason":"Correctly separates PIN (card, Cards > Show PIN, changed at UK ATM) from passcode (app, Forgot passcode). Matches 6.1 and 6.3.","costUsd":0.00017838499999999998}
+{"case":"909a1f1ea2ccfa7f","verdict":"good","reason":"Defines a disposable card, its one-off use, the Standard limit of 1 a day and the £500 cap. Matches 4.2 and the catalogue.","costUsd":0.00017838499999999998}
+{"case":"90fa3e895f069296","verdict":"good","reason":"Gives the correct 10 to 14 working day time for delivery outside the UK. The extra £4.99 fee is the correct Standard UK fee.","costUsd":0.00017838499999999998}
+{"case":"92b859876018b2ea","verdict":"good","reason":"Explains what disposable cards are used for and the Plus limits of 5 a day and £500. Matches 4.2 and the catalogue.","costUsd":0.00017838499999999998}
+{"case":"9361f67ef33211ba","verdict":"good","reason":"Gives the Cards > New virtual card route and Standard limits of 1 open virtual card, 1 disposable a day, £500. Matches 4.1, 4.2 and the catalogue.","costUsd":0.00017838499999999998}
+{"case":"93adb7a1f978ffb1","verdict":"off","reason":"Asked about benefits; the answer describes what disposable cards are and their restrictions, and never states a benefit.","costUsd":0.00017838499999999998}
+{"case":"944c532f95045f01","verdict":"good","reason":"Explains how to use disposable cards: one-off online purchases, Standard limits, and restricted uses. Matches 4.2.","costUsd":0.00017838499999999998}
+{"case":"9497637e41f2e7bd","verdict":"good","reason":"Transfer timings and Standard abroad fee match sections 12.2 and the catalogue; general info only.","costUsd":0.00018198499999999999}
+{"case":"9634a1307041f8fc","verdict":"good","reason":"Plus allows 5 disposable and 5 virtual cards open at once; matches catalogue and section 4.","costUsd":0.00018198499999999999}
+{"case":"965e2e27bd282419","verdict":"good","reason":"Standard £4.99 at 5 to 7 days, express £14.99, and 10 to 14 days abroad all match.","costUsd":0.00018198499999999999}
+{"case":"984b30a8cf18aea9","verdict":"good","reason":"Card must be in your name (11.1); transfers to sort code and account are free on Plus (catalogue).","costUsd":0.00018198499999999999}
+{"case":"98c67a6db876a68b","verdict":"good","reason":"Free replacement posted 30 days before expiry (3.7); £4.99 standard delivery on Standard matches catalogue.","costUsd":0.00018198499999999999}
+{"case":"98ebfdf812236fea","verdict":"good","reason":"Visa ATMs, restricted countries, £200 free, 2% min £1, £300 daily all match Standard.","costUsd":0.00018198499999999999}
+{"case":"99406da2152ff5c2","verdict":"wrong","reason":"Book has no rule against choosing delivery dates; the 'policy doesn't let you' claim is unsupported.","costUsd":0.00018198499999999999}
+{"case":"9ae100d0852da1b3","verdict":"good","reason":"Uses, exclusions, Standard's 1 a day limit and £500 per payment match section 4.2.","costUsd":0.00018198499999999999}
+{"case":"a10de4a93d464d1b","verdict":"good","reason":"Explains how to create a disposable virtual card; Plus limits (5 disposable a day, 5 open) match the catalogue.","costUsd":0.00017344749999999998}
+{"case":"a122611786f17e7a","verdict":"good","reason":"Top-up limits (£1,000 per top-up, £5,000 monthly) and the £10 trigger minimum match Standard; the book sets no daily top-up limit.","costUsd":0.00017344749999999998}
+{"case":"a1cf108031b5b00b","verdict":"good","reason":"Standard allows 1 disposable card a day; restrictions and the £500 per-payment cap match the book.","costUsd":0.00017344749999999998}
+{"case":"a1e2d2fd7208750d","verdict":"good","reason":"Activation path, 90-day window and contactless after first PIN payment all match section 3.3.","costUsd":0.00017344749999999998}
+{"case":"a20249721dd1c622","verdict":"good","reason":"Plus figures match: £400 fee-free monthly, 2% fee above (min £1), £500 daily, machine surcharge not refunded.","costUsd":0.00017344749999999998}
+{"case":"a20a4fc7c81845be","verdict":"good","reason":"Same Plus figures as the book: £400 fee-free, £500 daily, 2% minimum £1 fee above that.","costUsd":0.00017344749999999998}
+{"case":"a21b26809194135e","verdict":"good","reason":"Book has no chosen delivery dates; Plus standard free 5–7 days and £9.99 express UK match the catalogue.","costUsd":0.00017344749999999998}
+{"case":"a2314e73d9a0cddd","verdict":"good","reason":"Standard figures match: £200 fee-free, 2% fee (min £1), £300 daily limit, and try another bank's machine.","costUsd":0.00017344749999999998}
+{"case":"9aff931da52fdec8","verdict":"wrong","reason":"Wrongly applies exchange fees (1% above £1,000, weekend 1%) to incoming foreign money; the book does not support that.","costUsd":0.000248385}
+{"case":"9c40c6e113906e6f","verdict":"good","reason":"Gives the correct Standard exchange tiers and location; it does not explicitly say whether a discount exists.","costUsd":0.000248385}
+{"case":"9cc712ad167b046c","verdict":"off","reason":"Answers an ATM fee question, not the card being kept; book 7.6 says freeze the card and reorder.","costUsd":0.000248385}
+{"case":"9d4e6e9d0a736e89","verdict":"good","reason":"Matches the book: 1 disposable a day, 1 virtual open, Cards > New virtual card, £500 limit.","costUsd":0.000248385}
+{"case":"9f523f4473fd6a73","verdict":"good","reason":"Matches the Standard catalogue: £200 free monthly, £300 daily, 2% fee (at least £1), Visa sign.","costUsd":0.000248385}
+{"case":"9f8be6244c782758","verdict":"good","reason":"Correct definition, 1 a day, £500 per payment, restrictions, and the Cards > New virtual card path.","costUsd":0.000248385}
+{"case":"a0805225c2e43418","verdict":"wrong","reason":"Applies outbound transfer times and the 0.8% fee to an inbound transfer from China; book 12.8 says we cannot see it.","costUsd":0.000248385}
+{"case":"a0b724d4b13d0280","verdict":"good","reason":"Matches Premium catalogue: free standard delivery 5 to 7 working days, free express UK, replacement after 3 days.","costUsd":0.000248385}
+{"case":"a2f1bf5016c3f536","verdict":"off","reason":"Asks about automatic top-up; answer only describes manual top-ups and never mentions automatic top-up.","costUsd":0.0001373725}
+{"case":"a3257ffe1e46907f","verdict":"off","reason":"Asks which currencies are offered; answer explains how to exchange and the fees, not the currency list.","costUsd":0.0001373725}
+{"case":"a3430b68b5c7ca25","verdict":"personal","reason":"Customer's own card is not working; answer is general troubleshooting and cannot check their records.","costUsd":0.0001373725}
+{"case":"a3aeffb8821a9e1f","verdict":"good","reason":"Standard figures match: one disposable card a day, £500 per payment, one virtual card open, with correct exclusions.","costUsd":0.0001373725}
+{"case":"a42df0cb0fd5ab50","verdict":"good","reason":"Correctly says chosen-day delivery is not offered, and gives the correct Standard and express prices and times.","costUsd":0.0001373725}
+{"case":"a4eb17c3eac08e96","verdict":"wrong","reason":"Standard has no second physical card, but the answer tells them to order a card, which is the wrong action.","costUsd":0.0001373725}
+{"case":"a529deaea7ee16ca","verdict":"good","reason":"Standard disposable and virtual card limits, the £500 cap and the exclusions all match the book.","costUsd":0.0001373725}
+{"case":"a650177a5b28257d","verdict":"good","reason":"Standard cash rules match: £200 free monthly, 2% minimum £1 after, £300 daily, Visa sign, and on-screen machine fees.","costUsd":0.0001373725}
+{"case":"a72e659789c8d280","verdict":"good","reason":"Gives freeze and dispute steps matching 7.1/7.4 for Premium; a how-to, not a records check.","costUsd":0.00016376}
+{"case":"a7421f0ddf6b96c4","verdict":"good","reason":"Plus figures match the catalogue: £400 free monthly, £500 daily, 2% at least £1.","costUsd":0.00016376}
+{"case":"a8aecb060090a282","verdict":"good","reason":"Correctly lists app-only tasks and Standard's £200 free monthly withdrawals.","costUsd":0.00016376}
+{"case":"a8c96f5f27fa10ca","verdict":"good","reason":"Under-18 rule matches 1.1; explains why the ID check cannot complete.","costUsd":0.00016376}
+{"case":"a8e065f375ddbfed","verdict":"good","reason":"Standard figures match: £200 free, 2% at least £1, £300 daily limit.","costUsd":0.00016376}
+{"case":"a9c3067c0fb33543","verdict":"good","reason":"Any Visa-sign machine, £200 free, £300 daily, 2% fee all match Standard.","costUsd":0.00016376}
+{"case":"ab262793959c516e","verdict":"good","reason":"Freeze now, machine's bank destroys card, £5 Standard replacement, per 7.6.","costUsd":0.00016376}
+{"case":"ab40fcd63d19f242","verdict":"good","reason":"Answers the uses question: one-off online purchases, with the book's exclusions and Standard limits.","costUsd":0.00016376}
+{"case":"ac651150839f6706","verdict":"good","reason":"Standard fee-free £200, 2% fee above, £300 daily limit all match the book.","costUsd":0.00016626}
+{"case":"ac6826b136602a72","verdict":"good","reason":"Asks for a disposable card; Standard limits, free cost, £500 cap and exclusions all match.","costUsd":0.00016626}
+{"case":"adc1cfcdb1ecd750","verdict":"good","reason":"Same disposable card question; Standard limits, free cost, £500 cap and exclusions match.","costUsd":0.00016626}
+{"case":"adcc77c7679f4856","verdict":"good","reason":"Activation steps, 90-day window, shop use and contactless timing match section 3.3.","costUsd":0.00016626}
+{"case":"aded97bc4bd23b5a","verdict":"good","reason":"Identity-check tips, document rules and the Help > Identity fallback match section 2.","costUsd":0.00016626}
+{"case":"ae2a69b5e405f05b","verdict":"good","reason":"Lists the 12 currencies and Standard's £1,000 fee-free exchange and 1% fee correctly.","costUsd":0.00016626}
+{"case":"af19b3b9af690fb7","verdict":"good","reason":"Garbled wording, but it asks about cash machines; Plus £400, 2% and £500 limit match.","costUsd":0.00016626}
+{"case":"af2532e30315dee3","verdict":"good","reason":"Answers whether disposable cards can be used, with Standard limits and exclusions matching the book.","costUsd":0.00016626}
+{"case":"b47ae6abf677403d","verdict":"good","reason":"Visa-sign ATM, countries, excluded places, Standard £200 free, 2% fee, £300 daily limit all match.","costUsd":0.00017730999999999997}
+{"case":"b4dd31bd30b0cb2f","verdict":"good","reason":"Order path, free Plus delivery, one free replacement a year, £5 second card all match the book.","costUsd":0.00017730999999999997}
+{"case":"b58cd52b00ef032e","verdict":"good","reason":"Corrects the Mastercard premise, then gives the correct Visa ATM and Standard fee terms.","costUsd":0.00017730999999999997}
+{"case":"b66aa27df0880346","verdict":"good","reason":"Lists the accepted documents, the £150 and send limits, and Premium chat; consistent with book 2.2 and 2.1.","costUsd":0.00017730999999999997}
+{"case":"b674ebd5eef1e459","verdict":"good","reason":"Explains disposable cards and excluded uses; Standard allowance of 1 a day and £500 limit match.","costUsd":0.00017730999999999997}
+{"case":"b6f4e4e222cdaea7","verdict":"good","reason":"Plus allows 5 disposable a day and 5 virtual cards open; creation path matches the book.","costUsd":0.00017730999999999997}
+{"case":"b6fbce4bc2eb5cda","verdict":"good","reason":"Uses and exclusions match the book; Plus 5 a day and £500 per payment are correct.","costUsd":0.00017730999999999997}
+{"case":"b70a118c12af6363","verdict":"good","reason":"Creation path and Standard limits (1 open, 1 disposable a day, £500) match the catalogue.","costUsd":0.00017730999999999997}
+{"case":"b79de2c05790885a","verdict":"good","reason":"Forgotten passcode recovery steps and new-device one-hour limit match books 6.3.","costUsd":0.00015581}
+{"case":"b7ad7031c61bdec9","verdict":"good","reason":"Cards > New virtual card, disposable definition and Standard limit of 1 a day all match the book.","costUsd":0.00015581}
+{"case":"b819980026b3207c","verdict":"good","reason":"Standard limits of 1 disposable a day, 1 virtual card open, and £500 per payment are correct.","costUsd":0.00015581}
+{"case":"b82a528d909e9bfe","verdict":"good","reason":"Answers no Mastercard, Visa sign, and Plus £400 fee-free and £500 daily limits are correct.","costUsd":0.00015581}
+{"case":"b83015e7bf597bf0","verdict":"wrong","reason":"Restricts driving licences to UK or Irish, which book 2.2 does not say; could wrongly reject a valid document.","costUsd":0.00015581}
+{"case":"b87200e0399a2c5e","verdict":"good","reason":"Purpose, restrictions, 1 a day and £500 per payment all match the Standard plan and book 4.2.","costUsd":0.00015581}
+{"case":"b8ab31b5979357ff","verdict":"good","reason":"Explains disposable use, Standard limits, creation path and restrictions accurately.","costUsd":0.00015581}
+{"case":"b8b2535b71a8cbbd","verdict":"good","reason":"Plus free standard delivery 5-7 days, £9.99 express UK, and free replacement after 3 days are correct.","costUsd":0.00015581}
+{"case":"b0710f63125baefc","verdict":"good","reason":"Top-up routes and Standard limits match sections 11.1, 11.2 and the catalogue; virtual cards draw on the account balance.","costUsd":0.0002291975}
+{"case":"b11c62d77a79c498","verdict":"good","reason":"Credit card top-up at 1.5%, £10,000 per top-up and £50,000 a month match Premium; transfer steps are correct.","costUsd":0.0002291975}
+{"case":"b1450f5df7b36209","verdict":"good","reason":"Matches 11.6: code is on the card's statement, entered under Home > Verify card, and both amounts are returned.","costUsd":0.0002291975}
+{"case":"b20b57937df6fdee","verdict":"good","reason":"Explains disposable cards, the Standard limits of 1 a day and £500, the prohibited uses, and the 1-card limit, all per 4.2 and the catalogue.","costUsd":0.0002291975}
+{"case":"b2fd6711a9e90b95","verdict":"off","reason":"The customer asked where the nearest ATM is. The answer gives fees and limits and says it cannot find ATMs.","costUsd":0.0002291975}
+{"case":"b34ec6a56473d5d9","verdict":"good","reason":"Visa-sign ATMs in the UK and abroad, £200 fee-free, £300 daily limit and 2% (min £1) all match the Standard plan.","costUsd":0.0002291975}
+{"case":"b3ad76f44d0e085e","verdict":"good","reason":"Asked for a list; the answer says any Visa-sign machine works, which is supported by 10.1. Its Standard figures are correct.","costUsd":0.0002291975}
+{"case":"b3bf93920c5d07e9","verdict":"good","reason":"Gives the correct 10 to 14 working day timeframe and no express option abroad. The £4.99 fee matches the Standard catalogue.","costUsd":0.0002291975}
+{"case":"b94776596672474e","verdict":"good","reason":"Cards > Unblock PIN, then correct PIN at a cash machine; matches 6.2. Plan-independent.","costUsd":0.00020315999999999997}
+{"case":"b9f0fe62bfd9f79f","verdict":"good","reason":"Says the card is Visa-only and gives the correct Plus fee-free amount, daily limit and 2% fee; matches 3.4 and 10.1.","costUsd":0.00020315999999999997}
+{"case":"ba25935559d7919d","verdict":"good","reason":"Exchange path, mid-market rate and Premium having no limit or fees all match 13.2 and the catalogue.","costUsd":0.00020315999999999997}
+{"case":"bae28145d5df453d","verdict":"wrong","reason":"Says the £5 replacement fee applies to misused cards, but 7.3 says a misused card is replaced free.","costUsd":0.00020315999999999997}
+{"case":"baeef7405e5741a8","verdict":"good","reason":"Standard limits of 1 open virtual card and 1 disposable a day, £500 cap and exclusions match the catalogue and 4.2.","costUsd":0.00020315999999999997}
+{"case":"bb114d74da399fe8","verdict":"good","reason":"Standard limits (1 open virtual, 1 disposable a day), £500 cap and exclusions all match the book.","costUsd":0.00020315999999999997}
+{"case":"bc293da682b63560","verdict":"good","reason":"Plus disposable limit of 5 a day and £500 cap match the catalogue; uses are correct per 4.2.","costUsd":0.00020315999999999997}
+{"case":"bc521e614bd13596","verdict":"good","reason":"Premium limits of 20 open virtual cards and 10 disposable a day match the catalogue; exclusions match 4.2.","costUsd":0.00020315999999999997}
+{"case":"c365710d0b3b02f6","verdict":"good","reason":"US delivery 10-14 working days, no express abroad, £4.99 Standard fee all match the book and catalogue.","costUsd":0.0001632475}
+{"case":"c479e1f030ecf100","verdict":"good","reason":"Activation path, 90-day limit, shop use, contactless after PIN and abroad use all match 3.3 and 3.6.","costUsd":0.0001632475}
+{"case":"c4e377fafbec1898","verdict":"good","reason":"Standard exchange fees (£1,000 free, 1% above, extra 1% weekends) match the catalogue; answers the question's fee basis.","costUsd":0.0001632475}
+{"case":"c504e1cf5495dfd4","verdict":"good","reason":"Disposable card purpose, restrictions, Plus 5 a day and £500 limit all match 4.2 and catalogue.","costUsd":0.0001632475}
+{"case":"c52a45c504f48751","verdict":"good","reason":"Visa ATM acceptance, excluded countries, £200 free, 2% at least £1 and £300 daily limit match Standard.","costUsd":0.0001632475}
+{"case":"c57b48ed91ba035a","verdict":"good","reason":"Same correct Standard ATM information as item 5, answering the reworded question.","costUsd":0.0001632475}
+{"case":"c62eabe3d9688489","verdict":"good","reason":"US delivery time, no express abroad, £4.99 fee and 3-day replacement rule all match the book.","costUsd":0.0001632475}
+{"case":"c67705f949c0c546","verdict":"good","reason":"Standard limits of 1 disposable a day and 1 open virtual card, plus restrictions, match the catalogue and 4.1-4.2.","costUsd":0.0001632475}
+{"case":"bf758c248df5478e","verdict":"good","reason":"Visa cash machines, Premium £800 fee-free then 1%, £1,000 daily limit; all match the book.","costUsd":0.00018381}
+{"case":"c05efcce44f5fcae","verdict":"good","reason":"Asks which ATMs work; answers Visa-sign machines, with correct Plus £400 free, 2% and £500 daily figures.","costUsd":0.00018381}
+{"case":"c06f3f4727fefdeb","verdict":"good","reason":"Answers timing: withdrawals pending up to 3 days; Plus fee and report steps match the book.","costUsd":0.00018381}
+{"case":"c155cd4784c1133b","verdict":"good","reason":"Standard allows 1 disposable and 1 virtual card at once, with correct creation route and restrictions.","costUsd":0.00018381}
+{"case":"c17460146091afff","verdict":"good","reason":"Visa-sign machines in UK and abroad; Standard £200 free, 2% min £1, £300 daily, all correct.","costUsd":0.00018381}
+{"case":"c1b11803f278bc69","verdict":"good","reason":"Says where to order (Cards > New virtual card); the opening 'Yes' is awkward but the content is correct for Standard.","costUsd":0.00018381}
+{"case":"c1fbfd709b67b32e","verdict":"good","reason":"Gives general information about disposable cards on Standard; figures and restrictions match the book.","costUsd":0.00018381}
+{"case":"c354c6841a9f3d3f","verdict":"wrong","reason":"Opens with 'No', contradicting the body and book, which say any Visa cash machine works (outside sanctioned countries).","costUsd":0.00018381}
+{"case":"bd8133a6dca7a9cd","verdict":"off","reason":"Customer asked how to link a new card; the answer explains ordering a card instead.","costUsd":0.0002153975}
+{"case":"bdbd01add180795c","verdict":"good","reason":"Says any Visa cash machine works, with correct Standard fees and daily limit.","costUsd":0.0002153975}
+{"case":"bdd260545a67f167","verdict":"good","reason":"Gives freeze, report-lost and Standard replacement cost correctly, and flags the withdrawal.","costUsd":0.0002153975}
+{"case":"be03c3e0b815ddf5","verdict":"wrong","reason":"Narrows driving licences to UK only and sends the customer to a route meant for failed checks.","costUsd":0.0002153975}
+{"case":"be0e2c1e801a9ea5","verdict":"good","reason":"Correct route, free instant creation, and Standard limits of one virtual and one disposable a day.","costUsd":0.0002153975}
+{"case":"be1545c514487a69","verdict":"good","reason":"Correctly says Visa only, and gives accurate Plus card counts and the £5 second card.","costUsd":0.0002153975}
+{"case":"be9fa64cf3155cd5","verdict":"good","reason":"Correct definition, restrictions, Plus limit of 5 a day and £500 per payment.","costUsd":0.0002153975}
+{"case":"beb780f47d0e4a5f","verdict":"good","reason":"Bank transfer top-up is free with no limit; the £5,000 hold is slightly overstated but not harmful.","costUsd":0.0002153975}
+{"case":"cabc60a09b2fdf2f","verdict":"good","reason":"Visa ATM rule, Standard £200 free monthly, £300 daily, 2% min £1 all match.","costUsd":0.00016011}
+{"case":"cb64e112e6e381a1","verdict":"good","reason":"Visa ATMs, Premium £800 free then 1% no minimum, £1,000 daily all match.","costUsd":0.00016011}
+{"case":"cbcb120c8298f0ab","verdict":"good","reason":"Forgot passcode steps, email link, selfie video, one-hour new-device rule match 6.3.","costUsd":0.00016011}
+{"case":"cbeb8c2880e9cf5e","verdict":"good","reason":"Post Office cash top-up, free, £500 a day, within 2 hours matches 10.4.","costUsd":0.00016011}
+{"case":"cd2d70af1c44280c","verdict":"good","reason":"Visa ATMs, restricted countries, Standard limits and fee all match the book.","costUsd":0.00016011}
+{"case":"cd6a244e551db3e8","verdict":"good","reason":"Standard limits, path and £500 per-payment cap match; restrictions on use are correct.","costUsd":0.00016011}
+{"case":"cda54bc22b6f369a","verdict":"good","reason":"Correctly says Visa only, and Plus free £400 then 2% with £500 daily match.","costUsd":0.00016011}
+{"case":"ce6e686a97176be9","verdict":"good","reason":"Lists required ID, says no alternative exists, matching 2.2; accurate though not a new answer.","costUsd":0.00016011}
+{"case":"c72d4e226de88687","verdict":"good","reason":"Visa ATM coverage, Standard fee-free £200, 2% fee, £300 daily limit all match the book.","costUsd":0.0001972475}
+{"case":"c74fa7604f57fa1b","verdict":"good","reason":"Forgotten passcode steps and one-hour new-device wait match section 6.3.","costUsd":0.0001972475}
+{"case":"c7867f422db1f05a","verdict":"good","reason":"Standard delivery cost, timing, express option and missing-card replacement all match the book.","costUsd":0.0001972475}
+{"case":"c79a13f154f63a34","verdict":"good","reason":"Correctly says Tallyrook cards are Visa, not Mastercard; Standard fees and limits match.","costUsd":0.0001972475}
+{"case":"c8c9875e3be62640","verdict":"good","reason":"Troubleshooting steps, Standard limits and PIN unblock path all match the book.","costUsd":0.0001972475}
+{"case":"c8d28350bf969bb4","verdict":"good","reason":"Virtual card path, Premium limits of 20 and 10 a day, and disposable restrictions match.","costUsd":0.0001972475}
+{"case":"c8de496066e5fe0c","verdict":"good","reason":"Visa ATM use and Standard £200 free, £300 daily, 2% fee are correct.","costUsd":0.0001972475}
+{"case":"ca4f0ce31f880744","verdict":"good","reason":"Gives freeze and report steps for unauthorised withdrawal; Plus replacement terms match the catalogue.","costUsd":0.0001972475}
+{"case":"ce70bdc9c95e0133","verdict":"good","reason":"Visa-sign ATMs in UK and abroad, £200 free monthly, £300 daily, 2% min £1 all match Standard.","costUsd":0.0002538975}
+{"case":"cefc9175b183ae21","verdict":"good","reason":"Shop handles refund first, then 3 to 10 working days, Report a problem after 15 days, 120-day claim window. Matches book.","costUsd":0.0002538975}
+{"case":"cfa18e904450f838","verdict":"good","reason":"Order card path, free Plus delivery in 5 to 7 days, one free replacement a year, £5 second card. All match.","costUsd":0.0002538975}
+{"case":"cfc9f1368099a6cb","verdict":"good","reason":"Lists the correct 12 currencies and Standard's free £1,000 monthly exchange, then 1%.","costUsd":0.0002538975}
+{"case":"d0b4a298e9e13213","verdict":"wrong","reason":"Says express is not available on Standard, but the catalogue lists Standard express at £14.99.","costUsd":0.0002538975}
+{"case":"d10a4763c531b53a","verdict":"good","reason":"Disposable virtual cards exist; Standard allows 1 a day, £500 per payment, and the same excluded uses.","costUsd":0.0002538975}
+{"case":"d1cf28d5e943b6f9","verdict":"wrong","reason":"Says 'Yes' to home currency, then tells the customer to choose local currency. The book does not support home-currency withdrawal.","costUsd":0.0002538975}
+{"case":"d211454665883a75","verdict":"good","reason":"Visa-sign ATMs, £200 free, £300 daily, 2% min £1, and try another bank if declined. Matches; the no-list remark is harmless.","costUsd":0.0002538975}
+{"case":"d26c990c7a092f1d","verdict":"good","reason":"Visa cash machines in UK and abroad; Standard £200 fee-free, 2% above, £300 daily limit. Matches book.","costUsd":0.00025764749999999996}
+{"case":"d298a2a2296ceaa1","verdict":"off","reason":"Asks where an ATM is; answer only says where the card works and never addresses location.","costUsd":0.00025764749999999996}
+{"case":"d2e231ac6e28c283","verdict":"good","reason":"Disposable card rules, Standard limit of 1 a day, £500 cap, and creation path all match.","costUsd":0.00025764749999999996}
+{"case":"d38d3b934f58a46a","verdict":"good","reason":"Sort code and account number, free UK transfers, Standard £20,000 cap, and identity check all match.","costUsd":0.00025764749999999996}
+{"case":"d57ba57aab14b83c","verdict":"good","reason":"Standard debit top-up caps of £1,000 each and £5,000 monthly, 1.5% credit fee, and transfer details match.","costUsd":0.00025764749999999996}
+{"case":"d57dc592daf6ac25","verdict":"good","reason":"Same ATM facts as item 1 for Standard: Visa machines, £200 fee-free, 2% above, £300 daily.","costUsd":0.00025764749999999996}
+{"case":"d5cd0e69c21b98e6","verdict":"good","reason":"EEA residents can open accounts; Premium physical card and 10–14 day delivery outside UK match.","costUsd":0.00025764749999999996}
+{"case":"d617f12356e4ceb8","verdict":"wrong","reason":"Crypto not offered is correct, but 'nothing has been taken' is unsupported by the book and asserted without records.","costUsd":0.00025764749999999996}
+{"case":"d6339bb95ed63ee6","verdict":"good","reason":"Lists accepted documents, says no check without them, and states the £150 and Premium support limits correctly.","costUsd":0.00018982249999999998}
+{"case":"d6bdd94328575856","verdict":"good","reason":"Correctly says any Visa-sign machine works, and gives Plus's £400 fee-free, £500 daily and 2% figures.","costUsd":0.00018982249999999998}
+{"case":"d6e49d8cb2f50e1b","verdict":"good","reason":"Plus standard delivery free in 5 to 7 working days and express £9.99 next day match the catalogue.","costUsd":0.00018982249999999998}
+{"case":"d76efbac353afb6c","verdict":"good","reason":"Any Visa cash machine, £200 fee-free, 2% minimum £1 and £300 daily limit all match Standard.","costUsd":0.00018982249999999998}
+{"case":"d82976cd01dcc898","verdict":"good","reason":"Timings for UK, euro and overseas transfers, and Standard's 0.8% fee, match the book; it asks how long, not personal.","costUsd":0.00018982249999999998}
+{"case":"d88ba624b61ad246","verdict":"wrong","reason":"Answers 'Yes' to needing a bank-approved machine, which contradicts the book; any Visa-sign machine works.","costUsd":0.00018982249999999998}
+{"case":"d88c925d344aac58","verdict":"good","reason":"Gives Plus's Visa-only ATM rule, £400 fee-free, 2% fee and £500 daily limit, all correct.","costUsd":0.00018982249999999998}
+{"case":"d907813be998bae6","verdict":"wrong","reason":"Never says whether ordering to China is possible and gives UK 5 to 7 day timing; book says 10 to 14 days abroad.","costUsd":0.00018982249999999998}
+{"case":"d9397f0f5034a936","verdict":"good","reason":"Cards > New virtual card and 1 disposable a day match sections 4.1 and 4.2.","costUsd":0.00017268499999999998}
+{"case":"d97c52650d10525d","verdict":"good","reason":"Describes the identity check steps accurately per 2.2 to 2.4. It does not mention the £150 limit, but nothing is wrong.","costUsd":0.00017268499999999998}
+{"case":"d97f275dda381b5b","verdict":"good","reason":"Visa cash machines, £200 fee-free, £300 daily limit and 2% over £200 match the Standard plan.","costUsd":0.00017268499999999998}
+{"case":"da5aa5169af2d27f","verdict":"good","reason":"Profile > Personal details with an immediate change matches section 2.6.","costUsd":0.00017268499999999998}
+{"case":"dba27439aab8a30d","verdict":"good","reason":"Explains the disposable card purpose, 1 a day, £500 per payment and restrictions, all matching 4.2.","costUsd":0.00017268499999999998}
+{"case":"dc6c6a0bc189ffbb","verdict":"good","reason":"Home > Exchange, £1,000 fee-free, 1% above, extra 1% weekend fee and irreversibility match 13.2 and the Standard row.","costUsd":0.00017268499999999998}
+{"case":"dcb2a09682462da9","verdict":"good","reason":"Same correct Standard cash details as item 3: Visa sign, £200 free, 2% over that, £300 daily.","costUsd":0.00017268499999999998}
+{"case":"dd15ba4838c8f00b","verdict":"good","reason":"Free virtual card via Cards > New virtual card, with up to 20 open on Premium, matches 4.1 and the catalogue.","costUsd":0.00017268499999999998}
+{"case":"ddf5f9535dcc9b3c","verdict":"good","reason":"Lists the 12 exchange currencies and Standard's £1,000 free limit then 1%, all correct.","costUsd":0.0001645475}
+{"case":"ddfeaf083e3381d7","verdict":"good","reason":"Bank transfer top-up is free with no limit on Standard; account details path is correct.","costUsd":0.0001645475}
+{"case":"df40ad713feee5b7","verdict":"good","reason":"Sort code and account details are free to receive; UK debit top-up free, credit card 1.5%, all correct.","costUsd":0.0001645475}
+{"case":"df4f37f69b9c5b74","verdict":"good","reason":"Asks why ID verification is refused; general causes and steps match book 2.2 and 2.4, not a records lookup.","costUsd":0.0001645475}
+{"case":"dfcd979c09231227","verdict":"good","reason":"Visa-only point is correct; Premium £800 free then 1%, no minimum, and £1,000 daily limit are right.","costUsd":0.0001645475}
+{"case":"e01bdd07940e5a9b","verdict":"good","reason":"Visa-only point is correct; Plus £400 free then 2% min £1, and £500 daily limit, match the catalogue.","costUsd":0.0001645475}
+{"case":"e050ab6f1e7ffb84","verdict":"good","reason":"Disposable card explanation, Standard limits of 1 virtual and 1 disposable a day, £500 cap, and creation path are correct.","costUsd":0.0001645475}
+{"case":"e1d9dfb18aed3965","verdict":"good","reason":"Premium creation path, 10 disposable a day, £500 per payment and restrictions all match the book.","costUsd":0.0001645475}
+{"case":"e202963b0924ae22","verdict":"good","reason":"Plus fee-free £400 monthly, £500 daily, 2% (min £1) above, Visa sign: all match the book.","costUsd":0.00015184750000000002}
+{"case":"e23acde60c856878","verdict":"good","reason":"Standard: 1 disposable a day, 1 virtual card open, £500 per payment, and excluded uses all match.","costUsd":0.00015184750000000002}
+{"case":"e47d38957ae9f46e","verdict":"good","reason":"Correctly says no Mastercard, Visa sign only; Standard £200 free, 2% min £1, £300 daily all match.","costUsd":0.00015184750000000002}
+{"case":"e56424cd1b9f5379","verdict":"good","reason":"Honestly says the book does not cover Apple Watch; wallet steps and Plus no-fee point are correct.","costUsd":0.00015184750000000002}
+{"case":"e59fdcbf036beb7d","verdict":"good","reason":"Plus: Visa-sign machines, £400 fee-free, 2% min £1, £500 daily limit all match the catalogue.","costUsd":0.00015184750000000002}
+{"case":"e64c5acfcff4f36b","verdict":"good","reason":"Visa is confirmed as the only network; Standard £4.99, 5 to 7 days, and ordering steps match.","costUsd":0.00015184750000000002}
+{"case":"e66e5677609c5694","verdict":"good","reason":"Standard US delivery 10 to 14 working days, no express abroad, £4.99, and replacement rule all match.","costUsd":0.00015184750000000002}
+{"case":"e6d3ed93bca84c11","verdict":"good","reason":"Closing steps, immediate effect, irreversibility, no fee, and pending-payment condition all match 1.3.","costUsd":0.00015184750000000002}
+{"case":"eaca32d573ce0f93","verdict":"good","reason":"Order, Standard £4.99 and 5 to 7 days, tracking, and the 3-day replacement rule all match.","costUsd":0.000178135}
+{"case":"eae6a7f8f4c0da69","verdict":"good","reason":"Explains disposable cards; Plus limit of 5 a day and £500 per payment are correct.","costUsd":0.000178135}
+{"case":"eb80a1644ce22c0f","verdict":"good","reason":"Free GBP UK transfers, payee setup, £20,000 hold and 0.8% abroad fee all match Standard.","costUsd":0.000178135}
+{"case":"eb9e748b9563baf5","verdict":"good","reason":"Premium limit of 10 a day and £500 per payment are correct; creation path matches.","costUsd":0.000178135}
+{"case":"ebf6433e25d06531","verdict":"good","reason":"10 to 14 working days abroad and no express abroad match; the £4.99 fee is correct.","costUsd":0.000178135}
+{"case":"ec26ab2d85fc9671","verdict":"good","reason":"Forgot passcode, email link, selfie video and one-hour new-device wait match 6.3.","costUsd":0.000178135}
+{"case":"ec30322b72c0206a","verdict":"good","reason":"Plus allows disposable cards, 5 a day and 5 open virtual cards, as the book states.","costUsd":0.000178135}
+{"case":"edc786c58ae8a944","verdict":"good","reason":"Corrects Mastercard to Visa; Plus £400 fee-free, 2% min £1, £500 daily limit are correct.","costUsd":0.000178135}
+{"case":"e7182cc429e32e75","verdict":"good","reason":"Correctly says only Visa-sign machines work; Premium £800 free, 1% above, £1,000 daily all match.","costUsd":0.0001929475}
+{"case":"e7a1612b93ad05f6","verdict":"good","reason":"Order path, Standard delivery fee and time, £5 replacement, and free expiry and police-reference replacements all match the book.","costUsd":0.0001929475}
+{"case":"e87030775b0576a9","verdict":"good","reason":"Visa-sign ATMs in 200+ countries; Premium £800 free, 1% above, £1,000 daily all match.","costUsd":0.0001929475}
+{"case":"e9a3733756161f12","verdict":"good","reason":"Identity steps, refused documents, three-try rule and £150 or send limit all match the book.","costUsd":0.0001929475}
+{"case":"e9d4e807497576cd","verdict":"good","reason":"Standard allows 1 virtual and 1 disposable a day; £500 cap and restrictions match the book.","costUsd":0.0001929475}
+{"case":"e9dfd07f254c49c6","verdict":"good","reason":"Standard free, express £9.99 next-day UK, and no date choice are consistent with the book and catalogue.","costUsd":0.0001929475}
+{"case":"ea07455cfc2ffbdf","verdict":"good","reason":"Plus allows 5 virtual and 5 disposable a day; £500 cap and restrictions match.","costUsd":0.0001929475}
+{"case":"ea5270a877888324","verdict":"wrong","reason":"Says the machine charges the 2% fee, but the book says Tallyrook charges it; the machine's own charge is separate.","costUsd":0.0001929475}
+{"case":"ef0fbfdfa8597747","verdict":"good","reason":"Identity steps, document rules, three-try help path and £150/send limits all match the book for Standard.","costUsd":0.00014763500000000002}
+{"case":"f05d1c299c0ac1db","verdict":"good","reason":"Freeze, bank destroys card, and £5 Standard replacement match sections 7.6 and the catalogue.","costUsd":0.00014763500000000002}
+{"case":"f15584488965c209","verdict":"good","reason":"Premium's 10 disposable cards a day and £500 per payment match; use restrictions are correct.","costUsd":0.00014763500000000002}
+{"case":"f1e80658e4599384","verdict":"off","reason":"Customer asked where the closest ATM is; the answer only says which machines accept the card.","costUsd":0.00014763500000000002}
+{"case":"f2352d117856f0c7","verdict":"good","reason":"Verification steps, photo rules, 10-minute timing and three-try help path match the book for Standard.","costUsd":0.00014763500000000002}
+{"case":"f26070cdcacdf375","verdict":"good","reason":"Visa-sign acceptance, excluded countries, Standard £200 free, 2% fee and £300 daily limit all match.","costUsd":0.00014763500000000002}
+{"case":"f2a74d05b70ebb58","verdict":"good","reason":"Close-account steps, free closure, irreversibility and six-year statements match section 1.3.","costUsd":0.00014763500000000002}
+{"case":"f2ae395ba87b878e","verdict":"good","reason":"Plus's 5 disposable cards a day and £500 per payment match; restrictions are correct.","costUsd":0.00014763500000000002}
+{"case":"f2c1774e5d19890d","verdict":"good","reason":"US delivery time, express unavailable, £4.99 fee and free replacement after 3 days all match the book.","costUsd":0.0001632975}
+{"case":"f2dee2e1cc691c0e","verdict":"good","reason":"UK, euro, abroad timings and the Standard 0.8% fee all match sections 12.2 and the catalogue.","costUsd":0.0001632975}
+{"case":"f2f51117ccb86a5f","verdict":"good","reason":"Photo rules, selfie, three-try escalation and the £150 and send limits match sections 2.1 to 2.4.","costUsd":0.0001632975}
+{"case":"f31ad796d72e7446","verdict":"good","reason":"Sign out everywhere, card keeps working, freeze option and £5 Standard replacement match 7.1 and 7.2.","costUsd":0.0001632975}
+{"case":"f353bbabec04a2ed","verdict":"good","reason":"Plus allows 5 disposable cards a day, £500 per payment and the same restrictions as 4.2.","costUsd":0.0001632975}
+{"case":"f367295bced80dac","verdict":"good","reason":"Bank transfer top-up is free with no limit, and card limits and fees match the Plus-free UK card row.","costUsd":0.0001632975}
+{"case":"f3a0a08fad795433","verdict":"off","reason":"Answers a fee and limits question, not the retained-card question; section 7.6 advice is missing.","costUsd":0.0001632975}
+{"case":"f3bed210ea34f8de","verdict":"good","reason":"Troubleshooting steps, limits, fees and PIN unblock all agree with sections 6.2, 8.3, 10.1 and 10.2.","costUsd":0.0001632975}
+{"case":"f43af207e15db126","verdict":"good","reason":"Plus limits of 5 disposable a day and 5 virtual cards open match the catalogue.","costUsd":0.00018596}
+{"case":"f494b427a80a3f13","verdict":"personal","reason":"Asks about the customer's own pending cash withdrawal; the answer gives only general information.","costUsd":0.00018596}
+{"case":"f4c44a41adeda864","verdict":"good","reason":"Standard limits of 1 disposable a day and 1 open virtual card, £500 per payment, match the catalogue.","costUsd":0.00018596}
+{"case":"f4dc895b236ccdef","verdict":"good","reason":"Standard top-up figures (free debit, £1,000 per top-up, £5,000 a month, 1.5% credit) and the £150 identity rule match.","costUsd":0.00018596}
+{"case":"f5ba8c6b78fc262f","verdict":"good","reason":"Gives the correct Standard limits and where to create the card, though it does not explain how the disposable number works.","costUsd":0.00018596}
+{"case":"f7b67d93bd9cb259","verdict":"good","reason":"Card top-ups must be in the customer's name; transfers via sort code and account number are free on Premium.","costUsd":0.00018596}
+{"case":"f81d54079e85ea10","verdict":"good","reason":"18 or over applies to every plan, and children and teenagers cannot hold accounts.","costUsd":0.00018596}
+{"case":"f8aa10604a1b967d","verdict":"good","reason":"Outside-UK delivery of 10 to 14 working days, no express outside the UK, and £4.99 Standard price all match.","costUsd":0.00018596}
+{"case":"f8d5b2739c38eeab","verdict":"good","reason":"Explains identity check reasons, £150 limit, £5,000 source-of-funds hold, and Standard's £20,000 cap. All match the book.","costUsd":0.000197085}
+{"case":"f8dd2d55ef8cb9a4","verdict":"good","reason":"Standard figures match the catalogue: £200 free monthly, 2% minimum £1, £300 daily. PIN location is correct.","costUsd":0.000197085}
+{"case":"f96664b124970e7f","verdict":"good","reason":"Plus allows 5 disposable cards a day and £500 per payment. Creation path and restrictions match 4.1 and 4.2.","costUsd":0.000197085}
+{"case":"fa4bb22a02bdecea","verdict":"good","reason":"Identity steps, photo rules, refusal reasons, three-try escalation and £150 limit all match 2.2 to 2.4.","costUsd":0.000197085}
+{"case":"fa510c9ffee0c4fa","verdict":"good","reason":"Identity steps and photo requirements match 2.2 to 2.3 for Plus.","costUsd":0.000197085}
+{"case":"fa6afefa7db4b80e","verdict":"good","reason":"Visa cash machines in 200+ countries, excluded countries, and Standard fee and limit all match the book.","costUsd":0.000197085}
+{"case":"faf0c70a1eb7d052","verdict":"good","reason":"Correct Visa cash machine coverage, exclusions, Standard fee and daily limit as in 3.6 and the catalogue.","costUsd":0.000197085}
+{"case":"fb73e112e725630b","verdict":"wrong","reason":"Setup path and £10 minimum trigger are correct. The claim that automatic top-ups count toward card limits is not in the book, since 11.7 does not state the payment method.","costUsd":0.000197085}
+{"case":"fe62635a03af19f3","verdict":"good","reason":"Gives the Cards > New virtual card route and the Standard 1-a-day disposable limit, matching the book.","costUsd":0.00018136333333333333}
+{"case":"fe92063dba1ccbad","verdict":"good","reason":"Answers whether disposable cards can be used, with the correct Standard limits and £500 cap.","costUsd":0.00018136333333333333}
+{"case":"febf350ce5d5549f","verdict":"good","reason":"Visa-sign ATM rule, £200 free monthly, £300 daily and 2% fee all match Standard.","costUsd":0.00018136333333333333}
+{"case":"ff1c94655f0e668a","verdict":"good","reason":"Incoming charges and the 1.5% credit card top-up match Standard; exchange fee is accurate extra detail.","costUsd":0.00018136333333333333}
+{"case":"ff5691b7b0efa4e1","verdict":"good","reason":"Explains disposable cards, the 1-a-day Standard limit, restricted uses and how to create one.","costUsd":0.00018136333333333333}
+{"case":"ffe399964d970fe7","verdict":"good","reason":"Premium figures (£800 free, 1% above, £1,000 daily) and the Visa-sign rule match the catalogue and book.","costUsd":0.00018136333333333333}
+{"case":"fb8112d5693e6d73","verdict":"good","reason":"Points to Visa-sign cash machines and Standard fees and limits, all matching the book.","costUsd":0.000194985}
+{"case":"fc3788b4c03e1649","verdict":"good","reason":"Standard figures match the catalogue: 1 disposable a day, 1 virtual card open, £500 per payment.","costUsd":0.000194985}
+{"case":"fc54dd491fd7aef3","verdict":"good","reason":"Matches book 3.6 on countries, excluded countries and shops refusing debit cards.","costUsd":0.000194985}
+{"case":"fcd69a17ed6dbad1","verdict":"good","reason":"Standard £200 fee-free, 2% (min £1), £300 daily limit and excluded countries are correct.","costUsd":0.000194985}
+{"case":"fcdd778235e89bb1","verdict":"good","reason":"Gives correct freeze and report steps; asks no records lookup. Minor location detail is uncertain.","costUsd":0.000194985}
+{"case":"fd8770c0db9b5240","verdict":"good","reason":"Honestly says the book does not cover Apple Watch, and gives the correct wallet setup steps.","costUsd":0.000194985}
+{"case":"fde1f3b7c644caf6","verdict":"good","reason":"Correctly says cards are Visa only; Plus £400 free, 2% min £1, £500 daily all match.","costUsd":0.000194985}
+{"case":"fe3cde9cb213e04b","verdict":"good","reason":"UK, euro and abroad timings and the Standard 0.8% (min £0.50) fee match the book.","costUsd":0.000194985}

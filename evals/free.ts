@@ -10,27 +10,26 @@ import { JUDGE_CASES } from "./judge-cases.ts";
 import { caseId } from "./judge.ts";
 import { naiveReplay } from "./naive.ts";
 import { poisonResults } from "./poison.ts";
-import { cacheFor, FLOORS, flush, loadTape, replay, run, type Tape } from "./replay.ts";
+import { cacheFor, FLOORS, loadTape, openBench, replay, run, type Tape } from "./replay.ts";
 import type { Judged } from "./run-judge.ts";
 import { leaks, score, verdictsOf, waits } from "./score.ts";
 import { at, checkSetup, readLines, SETS } from "./sets.ts";
-import { testRedis } from "./test-redis.ts";
 
 const EXACT_ONLY = 2;
-const redis = await testRedis();
+const bench = await openBench();
 
 async function measure(tape: Tape) {
   const verdict = verdictsOf(tape, await readLines<Judged>(`recorded/verdicts-${tape.set}.jsonl`));
   const floors = [];
-  for (const floor of FLOORS) floors.push({ floor, ...score(tape, await replay(redis.url, tape, floor), verdict) });
-  const chosen = await replay(redis.url, tape, FLOOR);
+  for (const floor of FLOORS) floors.push({ floor, ...score(tape, await replay(bench, tape, floor), verdict) });
+  const chosen = await replay(bench, tape, FLOOR);
   const once = tape.log.filter((q) => q.repeats === undefined);
   const direct = [...tape.answers.values()].filter((a) => a.answered && !a.used.length).map((a) => verdict({ id: a.id, from: a.id }));
   const { fromRecords, visible, otherPlan } = leaks(tape, chosen);
   return {
     results: {
-      floors, exactOnly: score(tape, await replay(redis.url, tape, EXACT_ONLY), verdict),
-      withoutRepeats: score(tape, await replay(redis.url, tape, FLOOR, once), verdict),
+      floors, exactOnly: score(tape, await replay(bench, tape, EXACT_ONLY), verdict),
+      withoutRepeats: score(tape, await replay(bench, tape, FLOOR, once), verdict),
       neededRecords: [...tape.answers.values()].filter((a) => a.used.length).length,
       leaks: { fromRecords: fromRecords.length, visible: visible.length, otherPlan: otherPlan.length },
       /** The judge on the model's own general answers, with no cache involved: the error the cache starts from. */
@@ -54,9 +53,9 @@ async function emptying(tape: Tape) {
   const last = tape.log.slice(-200), changed = { ...SETUP, prompt: SETUP.prompt.replace("plain English", "simple English") };
   if (changed.prompt === SETUP.prompt) throw new Error("The test did not change the prompt");
   const old = async (setup: object) => {
-    await flush(redis.url);
-    await run(cacheFor(redis.url, tape.embed, FLOOR), tape);
-    return (await run(cacheFor(redis.url, tape.embed, FLOOR, setup), tape, last)).filter((r) => r.source !== "model" && r.from === -1).length;
+    await bench.flush();
+    await run(cacheFor(bench, tape.embed, FLOOR), tape);
+    return (await run(cacheFor(bench, tape.embed, FLOOR, setup), tape, last)).filter((r) => r.source !== "model" && r.from === -1).length;
   };
   return { asked: last.length, samePrompt: await old(SETUP), oneWordChanged: await old(changed) };
 }
@@ -100,7 +99,7 @@ export type Waits = Awaited<ReturnType<typeof measureAll>>["waits"];
 
 if (import.meta.main) {
   const { results, waits } = await measureAll();
-  redis.stop();
+  bench.close();
   const path = at("results/replay.json"), text = `${JSON.stringify(results, null, 1)}\n`;
   if (process.argv.includes("--write")) {
     await Bun.write(path, text);

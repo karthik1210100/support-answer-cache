@@ -11,6 +11,7 @@ import type { Embed } from "../src/cache/embed.ts";
 import { Store } from "../src/cache/store.ts";
 import type { Logged } from "./make-sets.ts";
 import { at, questions, readLines, type Recorded, type SetName } from "./sets.ts";
+import { testRedis } from "./test-redis.ts";
 
 export interface Replayed {
   id: number;
@@ -48,9 +49,20 @@ export const FLOORS = Array.from({ length: 20 }, (_, i) => (80 + i) / 100);
 
 export const planOf = (q: Logged) => CUSTOMERS.get(q.customer)!.plan;
 
+/** A Redis of its own for replays. */
+export async function openBench() {
+  const redis = await testRedis(), store = new Store(redis.url, 1_000), admin = new RedisClient(redis.url);
+  return {
+    store,
+    flush: async () => void await admin.send("FLUSHDB", []),
+    close() { store.close(); admin.close(); redis.stop(); },
+  };
+}
+export type Bench = Awaited<ReturnType<typeof openBench>>;
+
 /** A floor above 1 switches similar questions off. */
-export const cacheFor = (redisUrl: string, embed: Embed, floor: number, setup: object = SETUP) =>
-  new AnswerCache(new Store(redisUrl, 1_000), embed, { setup, book: SYSTEM, floor, sharedTtlMs: 86_400_000, ownTtlMs: 900_000 });
+export const cacheFor = (bench: Bench, embed: Embed, floor: number, setup: object = SETUP) =>
+  new AnswerCache(bench.store, embed, { setup, book: SYSTEM, floor, sharedTtlMs: 86_400_000, ownTtlMs: 900_000 });
 
 export async function run(cache: AnswerCache, tape: Tape, log = tape.log): Promise<Replayed[]> {
   const author = new Map<string, number>(); // which question each answer was written for
@@ -66,13 +78,7 @@ export async function run(cache: AnswerCache, tape: Tape, log = tape.log): Promi
 }
 
 /** One run from an empty Redis. */
-export async function replay(redisUrl: string, tape: Tape, floor: number, log = tape.log): Promise<Replayed[]> {
-  await flush(redisUrl);
-  return run(cacheFor(redisUrl, tape.embed, floor), tape, log);
-}
-
-export async function flush(redisUrl: string) {
-  const redis = new RedisClient(redisUrl);
-  await redis.send("FLUSHDB", []);
-  redis.close();
+export async function replay(bench: Bench, tape: Tape, floor: number, log = tape.log): Promise<Replayed[]> {
+  await bench.flush();
+  return run(cacheFor(bench, tape.embed, floor), tape, log);
 }
