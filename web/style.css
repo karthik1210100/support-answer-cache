@@ -43,7 +43,8 @@ tbody tr:nth-child(odd) { background: var(--bar); }
 .dial { margin: 1.5rem 0 1rem; padding: 1.1rem 1.25rem; background: var(--bar); }
 .dial label { display: block; margin-bottom: .5rem; }
 .dial output { font-family: var(--figures); font-weight: 700; }
-input[type="range"] { display: block; width: 100%; height: 2rem; margin: 0; accent-color: var(--ink); cursor: pointer; }
+input[type="range"] { display: block; width: 100%; height: 2rem; margin: 0 0 .5rem; accent-color: var(--ink); cursor: pointer; }
+input[type="range"]:focus-visible { outline-offset: 0; }
 .ends { display: flex; justify-content: space-between; max-width: none; margin: 0; color: var(--soft); font-size: .9rem; }
 .reading { font-size: 1.2rem; line-height: 1.45; min-height: 3em; }
 .reading strong { font-family: var(--figures); }

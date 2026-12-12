@@ -6,7 +6,11 @@
   "description": "An answer cache for a support assistant that never hands one customer another customer's data.",
   "scripts": {
     "test": "bun test",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "evals": "bun evals/free.ts",
+    "report": "bun evals/report.ts",
+    "demo": "bun web/build.ts",
+    "start": "bun src/server.ts"
   },
   "dependencies": {
     "@huggingface/transformers": "^4.3.2",
