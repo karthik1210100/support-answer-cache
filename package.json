@@ -1,0 +1,19 @@
+{
+  "name": "support-answer-cache",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "An answer cache for a support assistant that never hands one customer another customer's data.",
+  "scripts": {
+    "test": "bun test",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "^4.3.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.5",
+    "typescript": "^7.0.2"
+  }
+}
