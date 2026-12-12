@@ -1,6 +1,10 @@
-/** A private Redis for tests and replays: REDIS_URL if it is set (as in CI), otherwise one started here on a free port. */
+/**
+ * A Redis for tests and replays, started here on a free port. CI names one in THROWAWAY_REDIS_URL instead. It is not
+ * called REDIS_URL, because tests empty it, and that name may point at a real one.
+ */
 export async function testRedis() {
-  if (process.env.REDIS_URL) return { url: process.env.REDIS_URL, stop: () => {} };
+  const given = process.env.THROWAWAY_REDIS_URL;
+  if (given) return { url: given, stop: () => {} };
   const holder = Bun.listen({ hostname: "127.0.0.1", port: 0, socket: { data() {} } });
   const port = holder.port;
   holder.stop(true);
