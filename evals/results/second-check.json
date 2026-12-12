@@ -1,0 +1,21 @@
+{
+ "pairs": 167,
+ "msPerPair": 24,
+ "rows": [
+  {
+   "kept": 42,
+   "similarity": 1,
+   "secondCheck": 4
+  },
+  {
+   "kept": 84,
+   "similarity": 8,
+   "secondCheck": 14
+  },
+  {
+   "kept": 125,
+   "similarity": 22,
+   "secondCheck": 26
+  }
+ ]
+}

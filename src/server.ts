@@ -66,7 +66,8 @@ export async function serve({ model, redisUrl, embed, port }: { model: Model; re
       } },
       "/data.json": async () => {
         const evaluation = Bun.file(new URL("data.json", PAGE));
-        const period = { live: true, ...summarise(await store.recorded()) };
+        const entries = await store.recorded().catch(() => undefined);
+        const period = { live: true, down: !entries, ...summarise(entries ?? []) };
         return Response.json({ ...(await evaluation.exists() ? await evaluation.json() : {}), period });
       },
       "/": () => new Response(Bun.file(new URL("index.html", PAGE))),

@@ -1,7 +1,7 @@
 import type { Summary } from "../src/ledger.ts";
 import type { PageData } from "./build.ts";
 
-type Live = PageData & { period: Summary & { live?: boolean } };
+type Live = PageData & { period: Summary & { live: boolean; down?: boolean } };
 const data: Partial<Live> & Pick<Live, "period"> = await (await fetch("data.json")).json();
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 
@@ -20,8 +20,8 @@ const monthly = (usd: number, questions: number) => `$${count(Math.round((usd / 
 
 function account({ period, waits }: Live) {
   const { questions, bySource } = period;
-  $("period").textContent = period.live
-    ? questions ? `Live: the last ${count(questions)} questions` : "Live: no questions yet"
+  $("period").textContent = period.down ? "Live: the store of saved answers cannot be reached. Customers still get answers, all from the AI model."
+    : period.live ? questions ? `Live: the last ${count(questions)} questions` : "Live: no questions yet"
     : `Test run: ${count(questions)} questions in a row, starting with nothing saved`;
   const rows: [string, number][] = [
     ["Saved answer, same question", bySource["same question"] + bySource["same moment"]],

@@ -58,3 +58,14 @@ test("bad requests are refused, and a model failure says nothing about the machi
   expect(failed.status).toBe(502);
   expect(await failed.text()).not.toContain("@");
 });
+
+test("with Redis down, customers get answers and the dashboard says what is wrong", async () => {
+  const alone = await serve({ model, redisUrl: "redis://127.0.0.1:1", embed: async () => new Float32Array([1, 0]), port: 0 });
+  const reply = await fetch(new URL("/ask", alone.url), { method: "POST", body: JSON.stringify({ question: "Where is my card?" }), headers: { "x-customer": "c-001" } });
+  expect((await reply.json()).source).toBe("model");
+  const data = await fetch(new URL("/data.json", alone.url));
+  expect(data.status).toBe(200);
+  expect((await data.json()).period).toMatchObject({ live: true, down: true, questions: 0 });
+  expect((await fetch(new URL("/events", alone.url), { method: "POST", body: '{"event":"policy"}' })).status).toBe(503);
+  alone.stop(true);
+});
