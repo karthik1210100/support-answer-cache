@@ -1,12 +1,10 @@
-import { env, pipeline } from "@huggingface/transformers";
-
 /** Turns a question into a list of numbers. Questions that mean nearly the same land close together. */
 export type Embed = (text: string) => Promise<Float32Array>;
 
-env.cacheDir = new URL("../../data/models/", import.meta.url).pathname;
-
 /** A 34 MB model that runs on the CPU, so no question leaves the machine to be compared. */
 export async function localEmbedder(): Promise<Embed> {
+  const { env, pipeline } = await import("@huggingface/transformers"); // large, and replays do not need it
+  env.cacheDir = new URL("../../data/models/", import.meta.url).pathname;
   const model = await pipeline("feature-extraction", "Xenova/bge-small-en-v1.5", {
     dtype: "q8", revision: "ea104dacec62c0de699686887e3f920caeb4f3e3", session_options: { intraOpNumThreads: 2 },
   });

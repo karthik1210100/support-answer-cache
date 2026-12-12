@@ -43,6 +43,9 @@ export async function loadTape(set: SetName): Promise<Tape> {
   };
 }
 
+/** 0.80 to 0.99, the range shown in the curve. */
+export const FLOORS = Array.from({ length: 20 }, (_, i) => (80 + i) / 100);
+
 export const planOf = (q: Logged) => CUSTOMERS.get(q.customer)!.plan;
 
 /** A floor above 1 switches similar questions off. */

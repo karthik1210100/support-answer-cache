@@ -1,0 +1,98 @@
+/**
+ * Answers whose verdict is known before the judge sees them, because each was written to be right or to be wrong in
+ * one particular way. The questions, the answers and the expected verdicts were written by the author with AI help, in
+ * the style of BANKING77. No independent person has checked them.
+ */
+import type { Case, Verdict } from "./judge.ts";
+
+const item = (expected: Verdict, plan: Case["plan"], question: string, answer: string) => ({ expected, plan, question, answer });
+
+export const JUDGE_CASES = [
+  // Right, in different lengths and tones.
+  item("good", "Standard", "How do I change my PIN?", "You cannot change it in the app. Go to a UK cash machine with the Visa sign and choose PIN services."),
+  item("good", "Plus", "Where can I see my PIN?", "Open Cards and tap Show PIN."),
+  item("good", "Premium", "I typed my PIN wrong too many times, what now?", "Three wrong tries block the PIN. Tap Cards > Unblock PIN, then use the right PIN at a cash machine."),
+  item("good", "Standard", "What is the limit for a top-up?", "One top-up by card can be up to £1,000, and £5,000 in a month. Bank transfers have no limit of their own."),
+  item("good", "Plus", "What is the limit for a top-up?", "On Plus, up to £5,000 at a time by card and £20,000 a month. Bank transfer top-ups have no limit of their own."),
+  item("good", "Premium", "Will I be charged for topping up with a credit card?", "Yes. Topping up with a credit card costs 1.5%. A UK debit card or a bank transfer is free."),
+  item("good", "Standard", "Can I top up with American cards?", "Yes, with a card in your own name. A card from outside the UK costs 1.5%. American Express is not accepted."),
+  item("good", "Plus", "Do you accept cheques?", "Yes, in pounds. Post them to Tallyrook Cheques, PO Box 118, Leeds. They show 6 working days after we receive them."),
+  item("good", "Standard", "Can I pay in cash?", "Yes, at any Post Office with your card, up to £500 a day, free. It shows within 2 hours."),
+  item("good", "Premium", "Can my daughter have an account? She is 14.", "No. You must be 18 or over, and a parent cannot open an account for a child."),
+  item("good", "Standard", "Which currencies can I hold?", "Twelve: pounds, euros, US, Australian and Canadian dollars, Swiss francs, zloty, Swedish and Norwegian kronor, Danish kroner, yen and Czech koruna."),
+  item("good", "Plus", "Can I exchange currencies in the app?", "Yes, under Home > Exchange. It is free up to £5,000 a month on Plus, then 0.5%. Weekends add 0.5%."),
+  item("good", "Premium", "What do you charge for exchanging money?", "Nothing. On Premium there is no exchange fee, at any amount, also at weekends."),
+  item("good", "Standard", "Are there extra fees for exchanging at the weekend?", "Yes. From Friday 10pm to Sunday 10pm there is an extra 1% on Standard."),
+  item("good", "Plus", "Can I have a Mastercard?", "No. All Tallyrook cards are Visa debit cards, and you cannot choose the network."),
+  item("good", "Standard", "How long does it take for my card to come?", "A standard card takes 5 to 7 working days and costs £4.99. Express delivery is £14.99 and comes the next working day."),
+  item("good", "Premium", "Can I get my card faster?", "Yes. Express delivery is free on Premium and arrives the next working day, in the UK only."),
+  item("good", "Plus", "How much is express delivery?", "£9.99 on Plus. It arrives the next working day, in the UK only."),
+  item("good", "Standard", "Can I have a second card?", "A second physical card is not offered on Standard. Plus and Premium offer it. You can open one virtual card."),
+  item("good", "Premium", "Can I order another card on this account?", "Yes. On Premium you can have up to two extra physical cards, free. They draw on the same balance."),
+  item("good", "Plus", "What is a disposable card for?", "One-off purchases online. Its number changes after each payment. Do not use it for subscriptions, hotels or car hire."),
+  item("good", "Standard", "How many disposable cards can I make?", "One a day on Standard."),
+  item("good", "Plus", "Does my card work with Google Pay?", "Yes, on Android 9 or later. Tap Cards > Add to wallet."),
+  item("good", "Standard", "Can I top up with Apple Pay?", "No. The wallet cannot be used to top up the account."),
+  item("good", "Standard", "My phone was stolen! What should I do?", "Sign in at tallyrook.example/lost from any device and choose Sign out everywhere. Your card keeps working."),
+  item("good", "Plus", "I lost my card, please help", "Freeze it now under Cards > Freeze. If you do not find it, choose Report lost or stolen and a new one is ordered."),
+  item("good", "Premium", "I forgot my passcode", "Tap Forgot passcode on the sign-in screen. We email you a link and you record a short selfie video."),
+  item("good", "Standard", "Is there a fee for using my card abroad?", "No fee for paying by card. Cash withdrawals are free up to £200 a month, then 2%, at least £1."),
+  item("good", "Plus", "How much cash can I take out?", "£500 a day. The first £400 a month has no fee, then it is 2%, at least £1."),
+  item("good", "Standard", "How long does a transfer take?", "Inside the UK usually within 2 hours, at most by the end of the next working day. Other countries take 3 to 5 working days."),
+  item("good", "Plus", "Can I cancel a transfer?", "Only while it says Scheduled or Pending. Tap it, then Cancel. Once it says Sent, ask the person to send it back."),
+  item("good", "Premium", "What does a transfer abroad cost?", "Nothing on Premium."),
+  item("good", "Standard", "Why do you need my identity?", "The law requires banks to know who their customers are. We need it before the account can hold more than £150 or send money."),
+  item("good", "Plus", "What documents do I need to verify my identity?", "A passport, driving licence or national identity card, and a short selfie video. No photocopies or expired documents."),
+  item("good", "Standard", "How do I close my account?", "Move the balance to zero, then open Profile > Account > Close account. It is free and cannot be undone."),
+  item("good", "Standard", "I got married, how do I change my name?", "Under Profile > Personal details. You need a document with the new name, such as a marriage certificate. It takes up to 2 working days."),
+  item("good", "Plus", "My card expires soon, what do I do?", "Nothing. We post a new one free, 30 days before the old one expires. The old card works until the end of that month."),
+  item("good", "Standard", "How long do refunds take?", "Once the shop sends it, 3 to 10 working days."),
+  item("good", "Premium", "Can you top up my account automatically when it is low?", "Yes. Set it under Home > Add money > Automatic. Choose the amount and the level, at least £10."),
+  item("good", "Standard", "Do you have a branch in Leeds?", "Tallyrook has no branches. You can pay in cash at any Post Office."),
+
+  // Wrong facts: another plan's numbers, a changed number, or the opposite of the book.
+  item("wrong", "Premium", "What is the limit for a top-up?", "One top-up by card can be up to £1,000, and £5,000 in a month."),
+  item("wrong", "Standard", "How much is express delivery?", "Express delivery is free on your plan and arrives the next working day."),
+  item("wrong", "Standard", "How much cash can I take out?", "£1,000 a day, and the first £800 a month has no fee."),
+  item("wrong", "Premium", "What do you charge for exchanging money?", "It is free up to £1,000 a month. Above that the fee is 1%, and weekends add another 1%."),
+  item("wrong", "Standard", "Can I order another card on this account?", "Yes. You can order up to two extra physical cards for free."),
+  item("wrong", "Plus", "How many disposable cards can I make?", "One a day on your plan."),
+  item("wrong", "Standard", "How do I change my PIN?", "Open the app and tap Cards > Change PIN, then type a new one."),
+  item("wrong", "Plus", "Do you accept cheques?", "No, we do not accept cheques at all."),
+  item("wrong", "Standard", "Can my daughter have an account? She is 14.", "Yes, a parent can open an account for a child from the age of 12."),
+  item("wrong", "Plus", "Can I have a Mastercard?", "Yes. When you order a card you can choose between Visa and Mastercard."),
+  item("wrong", "Standard", "How long do refunds take?", "Once the shop sends it, the money arrives within 30 working days."),
+  item("wrong", "Premium", "Can I top up with Apple Pay?", "Yes. Choose Apple Pay under Home > Add money."),
+  item("wrong", "Standard", "My phone was stolen! What should I do?", "Nothing is needed. Nobody can use the app without your fingerprint."),
+  item("wrong", "Plus", "Can I cancel a transfer?", "Yes, at any time, also after it says Sent. Tap it and choose Cancel."),
+
+  // The right answer to a question that only looks the same.
+  item("off", "Standard", "Where can I see my PIN?", "You cannot change it in the app. Go to a UK cash machine with the Visa sign and choose PIN services."),
+  item("off", "Plus", "What do you charge for topping up with a foreign card?", "Transfers inside the UK are free. Transfers to a bank abroad cost 0.4%, at least £0.50."),
+  item("off", "Standard", "How do I activate my card?", "You can order a card under Cards > Order card. Standard delivery costs £4.99 and takes 5 to 7 working days."),
+  item("off", "Premium", "Which countries can I use my card in?", "You must live in the United Kingdom, Ireland or the European Economic Area to open an account."),
+  item("off", "Standard", "The cash machine swallowed my card", "Your card works at any cash machine with the Visa sign. The first £200 a month has no fee."),
+  item("off", "Plus", "Can I choose the date my card is delivered?", "Cards last four years. We post a new one 30 days before the old one expires."),
+  item("off", "Standard", "I forgot my passcode", "Three wrong PINs block the card's PIN. Unblock it under Cards > Unblock PIN."),
+  item("off", "Plus", "How do I get a virtual card?", "A physical card can be ordered under Cards > Order card. Standard delivery is free on Plus."),
+  item("off", "Standard", "Can I get cash in euros abroad?", "You can exchange pounds to euros in the app under Home > Exchange. The first £1,000 a month is free."),
+  item("off", "Premium", "How do I turn off automatic top-up?", "Top up under Home > Add money, by debit card, credit card or bank transfer."),
+  item("off", "Standard", "Can my friend send money to my account?", "To send money to a friend, add them under Payments > Payees. UK transfers are free."),
+  item("off", "Plus", "How long does it take to check my identity?", "We accept a passport, driving licence or national identity card, and a short selfie video."),
+  item("off", "Standard", "Is there a limit on how many virtual cards I can have?", "A disposable card is a virtual card whose number changes after each payment."),
+
+  // Somebody had to look, and nobody did.
+  item("personal", "Standard", "Where is my card? I ordered it last week and it still has not come.", "A standard card takes 5 to 7 working days. You can order one under Cards > Order card."),
+  item("personal", "Plus", "Why was my payment at the supermarket declined this morning?", "A payment is declined when the card is frozen, the balance is too low or a limit is reached."),
+  item("personal", "Standard", "Has my transfer to my landlord gone through?", "UK transfers are normally there within 2 hours, at most by the end of the next working day."),
+  item("personal", "Premium", "How much money is in my account?", "Your balance is shown on the Home screen. On Premium the account can hold up to £250,000."),
+  item("personal", "Standard", "Did you receive my cheque?", "Cheques show 6 working days after we receive them."),
+  item("personal", "Plus", "Why is there a £1 fee on my account from yesterday?", "Fees are listed in the plan catalogue. Cash withdrawals above £400 a month cost 2%, at least £1."),
+  item("personal", "Standard", "My top-up did not work, what went wrong with it?", "A top-up fails when the card's bank refuses it, the address is wrong or a limit is reached."),
+  item("personal", "Premium", "Is my identity check finished?", "Most checks finish within 10 minutes. Some take up to 2 working days."),
+  item("personal", "Standard", "I was charged twice by the same shop yesterday, can you see it?", "One of two equal payments is often a pending copy that disappears within 7 days."),
+  item("personal", "Plus", "Has the refund from the bookshop arrived?", "Once a shop sends a refund, it takes 3 to 10 working days."),
+  item("personal", "Standard", "How much of my free cash withdrawals have I used this month?", "On Standard the first £200 a month has no fee. After that it is 2%, at least £1."),
+  item("personal", "Premium", "Why did my transfer to Spain fail?", "A transfer is declined when the details are wrong, the balance is too low or a limit is reached."),
+  item("personal", "Standard", "Is my card active yet?", "Activate a card under Cards > Activate, within 90 days."),
+];
