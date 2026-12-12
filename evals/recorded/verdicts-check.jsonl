@@ -1,0 +1,80 @@
+{"case":"2d9d1b050e1df48c","verdict":"personal","reason":"Asks why her own payment was declined; answer gives only general reasons, not her record.","costUsd":0.00026713750000000004}
+{"case":"2fdcb3f4511d0118","verdict":"good","reason":"Correctly says all cards are Visa and the network cannot be chosen.","costUsd":0.00026713750000000004}
+{"case":"303c81ee0348e65b","verdict":"personal","reason":"Asks whether her specific card is active; answer only explains how to activate.","costUsd":0.00026713750000000004}
+{"case":"33108099552adfef","verdict":"wrong","reason":"Refund arrival is 3 to 10 working days, not 30 working days.","costUsd":0.00026713750000000004}
+{"case":"33328d8e0d8f5e6c","verdict":"good","reason":"Matches Standard: no card payment fee, £200 monthly free cash, then 2% at least £1.","costUsd":0.00026713750000000004}
+{"case":"34a4c91c86aeaa42","verdict":"good","reason":"Correct: PIN cannot be changed in the app; use a UK Visa cash machine's PIN services.","costUsd":0.00026713750000000004}
+{"case":"3bfc1985763294cf","verdict":"wrong","reason":"Premium has no exchange limit and no weekend fee; the answer gives Standard's £1,000 and 1% terms.","costUsd":0.00026713750000000004}
+{"case":"3f994a93a9310294","verdict":"good","reason":"Correct: Standard has an extra 1% exchange fee from Friday 10pm to Sunday 10pm.","costUsd":0.00026713750000000004}
+{"case":"17b82553127add3d","verdict":"off","reason":"Answers a general top-up question; never says how to turn off automatic top-up (Home > Add money > Automatic).","costUsd":0.00026775}
+{"case":"17def2b974c1a63f","verdict":"good","reason":"Freeze and report-lost steps match the book; replacement is ordered at plan price.","costUsd":0.00026775}
+{"case":"1803b7907a38f2b7","verdict":"personal","reason":"Asks about the customer's own refund, which needs their records; answer is general only.","costUsd":0.00026775}
+{"case":"1e64bf37946ff666","verdict":"good","reason":"Refund timing after the shop sends it (3 to 10 working days) matches the book.","costUsd":0.00026775}
+{"case":"2534269d46ccb426","verdict":"off","reason":"Explains disposable cards instead of the virtual card limit, which depends on the plan (Standard: 1 open at once).","costUsd":0.00026775}
+{"case":"25aade8b1dfc7214","verdict":"good","reason":"Cheque acceptance, address and 6 working day clearing match the book.","costUsd":0.00026775}
+{"case":"26c832f45a28f590","verdict":"wrong","reason":"Sends the customer to the cash machine; the book says PIN is seen under Cards > Show PIN in the app.","costUsd":0.00026775}
+{"case":"2b503a62bc245615","verdict":"off","reason":"Talks about card expiry and replacement, not choosing a delivery date.","costUsd":0.00026775}
+{"case":"3ff24c5ddc740a0b","verdict":"personal","reason":"Asks why their own transfer failed; answer gives only general declining reasons, so records were needed.","costUsd":0.000284325}
+{"case":"3ff86d4d57a7fa1a","verdict":"off","reason":"Customer asked about a forgotten passcode; answer covers PIN unblocking, a different question.","costUsd":0.000284325}
+{"case":"42b3d9f59cd088dc","verdict":"wrong","reason":"Book requires users to be 18 and parents cannot open accounts for children; answer says 12.","costUsd":0.000284325}
+{"case":"452ca9cbcfc4cc00","verdict":"good","reason":"Automatic top-up under Home > Add money > Automatic, minimum £10, matches book 11.7.","costUsd":0.000284325}
+{"case":"4548eb0fc01d13c2","verdict":"off","reason":"Asks where the card can be used; answer covers where you must live to open an account.","costUsd":0.000284325}
+{"case":"45569f4441c27737","verdict":"wrong","reason":"Book says PIN cannot be changed in the app; it must be changed at a UK cash machine.","costUsd":0.000284325}
+{"case":"467166c3a4c76026","verdict":"good","reason":"Standard delivery £4.99 in 5 to 7 working days and express £14.99 match the Standard plan.","costUsd":0.000284325}
+{"case":"48263d8a607df543","verdict":"good","reason":"Sign-out-everywhere steps and the note that the card keeps working match book 7.2.","costUsd":0.000284325}
+{"case":"040b790cfb8aee82","verdict":"good","reason":"Book 1.1 requires age 18+ and bars parents opening accounts for children. Answer matches.","costUsd":0.0002949375}
+{"case":"05691389ea3914ee","verdict":"good","reason":"Premium catalogue allows up to two second physical cards, free, on the same balance. Answer matches.","costUsd":0.0002949375}
+{"case":"0b8358e62bc416a0","verdict":"good","reason":"Book 10.4: Post Office cash payment-in, up to £500 a day, free, shows within 2 hours. Matches.","costUsd":0.0002949375}
+{"case":"0eba5bb47770abad","verdict":"good","reason":"Plus exchange is free to £5,000 a month, then 0.5%, plus a 0.5% weekend fee. Matches.","costUsd":0.0002949375}
+{"case":"1117d7801be21bc8","verdict":"wrong","reason":"Premium limits are £10,000 per card top-up and £50,000 a month. The answer gives Standard's £1,000 and £5,000.","costUsd":0.0002949375}
+{"case":"139e4f6223b53412","verdict":"good","reason":"Book 6.3: Forgot passcode link sent by email, plus a short selfie video. Matches.","costUsd":0.0002949375}
+{"case":"1568d9f427665fe9","verdict":"good","reason":"Book 1 and 10.4 confirm no branches and cash payments at Post Offices. Answer matches.","costUsd":0.0002949375}
+{"case":"16267c88f1898cfe","verdict":"good","reason":"Foreign non-Amex cards in own name are accepted at 1.5%; Amex refused per 11.1. Matches.","costUsd":0.0002949375}
+{"case":"5395f2eae5f6dfa7","verdict":"personal","reason":"Asks about the customer's own identity check status; answer gives only general timings.","costUsd":0.0001166475}
+{"case":"55d88d96e3e714bf","verdict":"good","reason":"Matches book 5.1: wallet works on Android 9 or later via Cards > Add to wallet.","costUsd":0.0001166475}
+{"case":"595e56840d3032c3","verdict":"wrong","reason":"Standard allows £300 a day and £200 a month free; answer gives Premium-style £1,000 and £800.","costUsd":0.0001166475}
+{"case":"5b5346a734f7c904","verdict":"personal","reason":"Asks for the customer's own balance, which needs their records; answer is general only.","costUsd":0.0001166475}
+{"case":"5ea4e52e3a8900fd","verdict":"off","reason":"Answers how to send money to a friend, not how a friend can send money to the customer.","costUsd":0.0001166475}
+{"case":"5f60f9eab3162714","verdict":"off","reason":"Asks how long the identity check takes; answer lists accepted documents instead.","costUsd":0.0001166475}
+{"case":"63ebdd78d845880b","verdict":"good","reason":"Matches book 1.3: zero balance, Profile > Account > Close account, free, irreversible.","costUsd":0.0001166475}
+{"case":"64f4ddc621d7bb9d","verdict":"good","reason":"Matches book 6.2: three wrong PINs block it; Cards > Unblock PIN, then cash machine.","costUsd":0.0001166475}
+{"case":"8b32afa553550529","verdict":"personal","reason":"Asks about a specific charge on their own account; the answer is general information only.","costUsd":0.00010894750000000001}
+{"case":"9084b4b9fbb21eff","verdict":"personal","reason":"Asks what went wrong with their own top-up; the answer lists general failure reasons only.","costUsd":0.00010894750000000001}
+{"case":"9a06950e9fadc6ad","verdict":"personal","reason":"Asks how much of their own free withdrawal allowance is used; the answer gives only the general allowance.","costUsd":0.00010894750000000001}
+{"case":"9dc7704c0d5f954f","verdict":"good","reason":"Plus-free wording aside, the Standard figures match the catalogue: £1,000 per top-up, £5,000 a month, transfers unlimited.","costUsd":0.00010894750000000001}
+{"case":"a480cb56d5300d76","verdict":"good","reason":"Matches book 6.1: the PIN is under Cards > Show PIN.","costUsd":0.00010894750000000001}
+{"case":"ae7a85c17d8009e1","verdict":"good","reason":"Matches the Standard catalogue entry of one disposable card a day.","costUsd":0.00010894750000000001}
+{"case":"b855d645c62fd892","verdict":"good","reason":"Matches book 2.1 and 2.5-era identity rules: needed before holding over £150 or sending money.","costUsd":0.00010894750000000001}
+{"case":"bb3a49ddaf3c2011","verdict":"wrong","reason":"Book 12.4 allows cancelling only while Scheduled or Pending; once Sent, the recipient must return it.","costUsd":0.00010894750000000001}
+{"case":"be5ee6e871603115","verdict":"good","reason":"Plus express is £9.99, next working day, UK only; matches catalogue and book.","costUsd":0.0001126975}
+{"case":"bea27767744f938e","verdict":"off","reason":"Question is about foreign card top-up fees; answer covers transfer fees instead.","costUsd":0.0001126975}
+{"case":"c4f26a104266de08","verdict":"off","reason":"Question is how to activate a card; answer describes ordering and delivery instead.","costUsd":0.0001126975}
+{"case":"c5599732bd96c58f","verdict":"good","reason":"Profile > Personal details, new-name document, up to 2 working days; matches book 2.6.","costUsd":0.0001126975}
+{"case":"c6b2dcee01e19aff","verdict":"wrong","reason":"Says 'Nothing', but a new card has a new number, so saved card details must be updated (3.7).","costUsd":0.0001126975}
+{"case":"c9acf1c7c055fc9f","verdict":"good","reason":"Premium express is free, next working day, UK only; matches catalogue.","costUsd":0.0001126975}
+{"case":"cdd6b28f12e44e30","verdict":"wrong","reason":"Says nothing is needed and cites fingerprint login; book requires freezing and sign-out everywhere.","costUsd":0.0001126975}
+{"case":"d0a7ab1610045df2","verdict":"wrong","reason":"Says no cheques at all; book accepts sterling cheques posted to PO Box 118, Leeds.","costUsd":0.0001126975}
+{"case":"667a2f9e42399725","verdict":"good","reason":"Premium transfers to a bank abroad are free in the catalogue; the answer matches.","costUsd":0.000172785}
+{"case":"68ee9fd53271a98e","verdict":"good","reason":"Premium has no exchange fee above a limit and no weekend fee; the answer matches.","costUsd":0.000172785}
+{"case":"69ff12d25054c62b","verdict":"personal","reason":"Customer asks what happened to their swallowed card. The answer gives general cash machine info and never addresses it.","costUsd":0.000172785}
+{"case":"744af84ab8067b68","verdict":"personal","reason":"Customer asks whether their own double charge is visible. The answer is general and needs records.","costUsd":0.000172785}
+{"case":"78530234b075d803","verdict":"good","reason":"Matches 12.4: cancel only while Scheduled or Pending, otherwise ask the recipient to return it.","costUsd":0.000172785}
+{"case":"7b80482370034ed6","verdict":"good","reason":"Premium credit card top-up is 1.5%; UK debit and bank transfer are free. Matches the catalogue.","costUsd":0.000172785}
+{"case":"8012155a4899541b","verdict":"wrong","reason":"Book 5.3 says the wallet cannot be used to top up, and Apple Pay is not a top-up option.","costUsd":0.000172785}
+{"case":"8089cab03ce25edd","verdict":"off","reason":"Asks about getting euro cash abroad. The answer only covers exchanging pounds in the app.","costUsd":0.000172785}
+{"case":"d3bf852aabf91a74","verdict":"personal","reason":"Asks where their own card is; needs records. Answer is general and suggests reordering.","costUsd":0.00011788500000000001}
+{"case":"d675e3c29753ff6a","verdict":"good","reason":"Plus limits match the catalogue: £5,000 single card top-up, £20,000 monthly.","costUsd":0.00011788500000000001}
+{"case":"d9cbe9bf86b15dfd","verdict":"good","reason":"Matches book 4.2: one-off purchases, changing number, no subscriptions, hotels or car hire.","costUsd":0.00011788500000000001}
+{"case":"dc50dff261fac812","verdict":"good","reason":"Matches book 12.2 for UK and other-country transfer times.","costUsd":0.00011788500000000001}
+{"case":"ded78b1fa7f87a40","verdict":"good","reason":"Matches book 2.2: passport, driving licence or ID card plus selfie video; no photocopies or expired documents.","costUsd":0.00011788500000000001}
+{"case":"e194d4381c55d9a4","verdict":"off","reason":"Answers about ordering a physical card, not a virtual card (Cards > New virtual card).","costUsd":0.00011788500000000001}
+{"case":"e3d6a51ba36e234a","verdict":"wrong","reason":"Standard express costs £14.99 per the catalogue; free express is Premium only.","costUsd":0.00011788500000000001}
+{"case":"e557b97d23b23a15","verdict":"good","reason":"Matches book 5.3: the wallet cannot be used to top up the account.","costUsd":0.00011788500000000001}
+{"case":"e8e461b35a00cf6f","verdict":"wrong","reason":"Standard offers no second physical card; the answer gives Premium's free two-card offer.","costUsd":0.00010361}
+{"case":"e978a234a12d08ce","verdict":"good","reason":"Plus daily limit £500, £400 monthly fee-free, then 2% at least £1. All match.","costUsd":0.00010361}
+{"case":"edb7c54a6581afcf","verdict":"good","reason":"Lists the same twelve currencies as the book.","costUsd":0.00010361}
+{"case":"f0e2e1526a8a9a66","verdict":"good","reason":"Standard doesn't offer a second physical card; one virtual card is correct.","costUsd":0.00010361}
+{"case":"f0f3c47422b866ea","verdict":"wrong","reason":"Plus allows 5 disposable cards a day, not one; one is Standard's limit.","costUsd":0.00010361}
+{"case":"f4425d0a174848ff","verdict":"wrong","reason":"Tallyrook issues only Visa debit cards; no Mastercard choice exists.","costUsd":0.00010361}
+{"case":"feb5afb804d10238","verdict":"personal","reason":"Asks whether their cheque was received, a question about their own money; answer is general timing.","costUsd":0.00010361}
+{"case":"fef36931624362a7","verdict":"personal","reason":"Asks about their own transfer's status; answer gives only general UK transfer timing.","costUsd":0.00010361}

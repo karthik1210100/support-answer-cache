@@ -1,0 +1,87 @@
+/* Green-bar computer paper: what a bank's back office printed its ledgers on. */
+:root {
+  --paper: #fdfefb; --bar: #dcebdc; --edge: #a9c2ab; --desk: #5d6f66; --ink: #17271f; --soft: #4b5f54;
+  --reuse: #1c7a55; --wrong: #c2352b; --grid: #d5ddd5;
+  --figures: ui-monospace, "Cascadia Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--desk); color: var(--ink); font: 1rem/1.55 system-ui, sans-serif; }
+.paper {
+  --hole: 1.5rem; /* distance between the sprocket holes down both edges */
+  max-width: 60rem; margin: 0 auto; padding: 2.5rem clamp(2rem, 8vw, 5rem) 3rem; background-color: var(--paper);
+  background-image: radial-gradient(circle at center, var(--desk) 0 4.5px, transparent 5.5px), radial-gradient(circle at center, var(--desk) 0 4.5px, transparent 5.5px),
+    linear-gradient(to right, transparent calc(100% - 1px), var(--edge) 0), linear-gradient(to left, transparent calc(100% - 1px), var(--edge) 0);
+  background-size: var(--hole) var(--hole), var(--hole) var(--hole), calc(var(--hole) + 1px) 100%, calc(var(--hole) + 1px) 100%;
+  background-position: left top, right top, left top, right top;
+  background-repeat: repeat-y;
+}
+h1, h2, h3 { line-height: 1.18; text-wrap: balance; }
+h1 { margin: 0; max-width: 22ch; font-size: clamp(1.7rem, 4.6vw, 2.6rem); letter-spacing: -.02em; }
+h2 { margin: 0 0 .6rem; font-size: 1.5rem; }
+h3 { margin: 2rem 0 .3rem; font-size: 1.15rem; }
+p { max-width: 66ch; margin: 0 0 1rem; }
+header p { margin-top: .9rem; color: var(--soft); }
+.stamp, .note { color: var(--soft); }
+.stamp { font-family: var(--figures); font-size: .9rem; }
+section { margin-top: 3rem; }
+a { color: inherit; text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: .5rem .75rem; text-align: left; font-weight: 400; }
+thead th { color: var(--soft); border-bottom: 1px solid var(--ink); vertical-align: bottom; }
+th + th, td { text-align: right; white-space: nowrap; }
+td { font-family: var(--figures); font-variant-numeric: tabular-nums; }
+tbody tr:nth-child(odd) { background: var(--bar); }
+
+.facts { display: grid; grid-template-columns: auto 1fr; gap: .35rem 1.5rem; margin: 1.5rem 0 0; }
+.facts dt { color: var(--soft); }
+.facts dd { margin: 0; font-weight: 600; }
+
+.dial { margin: 1.5rem 0 1rem; padding: 1.1rem 1.25rem; background: var(--bar); }
+.dial label { display: block; margin-bottom: .5rem; }
+.dial output { font-family: var(--figures); font-weight: 700; }
+input[type="range"] { display: block; width: 100%; height: 2rem; margin: 0; accent-color: var(--ink); cursor: pointer; }
+.ends { display: flex; justify-content: space-between; max-width: none; margin: 0; color: var(--soft); font-size: .9rem; }
+.reading { font-size: 1.2rem; line-height: 1.45; min-height: 5.8em; }
+.reading strong { font-family: var(--figures); }
+.reading .bad { text-decoration: underline; text-decoration-color: var(--wrong); text-decoration-thickness: 3px; text-underline-offset: 4px; }
+
+.charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1.5rem 2rem; margin: .5rem 0 1.25rem; }
+figure { margin: 0; }
+figcaption { margin-bottom: .25rem; color: var(--soft); font-size: .9rem; }
+figcaption strong { color: var(--ink); }
+svg { display: block; width: 100%; height: auto; touch-action: pan-y; cursor: ew-resize; }
+svg text { fill: var(--soft); font: 11px system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+svg .value { fill: var(--ink); font-size: 13px; font-weight: 700; }
+.grid { stroke: var(--grid); }
+.rule { stroke: var(--soft); }
+.line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.line.reuse { stroke: var(--reuse); }
+.line.wrong { stroke: var(--wrong); }
+.dot { stroke: var(--paper); stroke-width: 2; }
+.dot.reuse { fill: var(--reuse); }
+.dot.wrong { fill: var(--wrong); }
+summary { cursor: pointer; font-weight: 600; }
+details .scroll { margin-top: .75rem; }
+
+.wrong { margin: 1rem 0; padding: 0; list-style: none; }
+.wrong li { padding: 1rem 1.25rem; }
+.wrong li:nth-child(odd), .pair { background: var(--bar); }
+.pair { margin: 1rem 0; padding: 1rem 1.25rem; }
+.wrong dl, .pair dl { margin: 0; }
+.wrong dt, .pair dt { color: var(--soft); font-size: .9rem; }
+.wrong dd, .pair dd { margin: 0 0 .7rem; overflow-wrap: anywhere; }
+.wrong dd:last-child, .pair dd:last-child { margin-bottom: 0; }
+.why { padding-left: .8rem; border-left: 3px solid var(--wrong); }
+button { padding: .55rem 1rem; border: 1px solid var(--ink); background: var(--paper); color: var(--ink); font: inherit; cursor: pointer; }
+button:hover { background: var(--bar); }
+footer { margin-top: 3rem; }
+
+@media (max-width: 34rem) {
+  .paper { --hole: 1.1rem; padding-inline: 1.9rem; }
+  .facts { grid-template-columns: 1fr; gap: 0; }
+  .facts dd { margin-bottom: .6rem; }
+  th, td { padding-inline: .5rem; }
+}

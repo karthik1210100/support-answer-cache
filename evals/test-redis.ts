@@ -5,6 +5,7 @@ export async function testRedis() {
   const port = holder.port;
   holder.stop(true);
   const child = Bun.spawn(["redis-server", "--port", String(port), "--bind", "127.0.0.1", "--save", "", "--appendonly", "no"], { stdout: "pipe", stderr: "ignore" });
+  process.on("exit", () => child.kill()); // also after a crash
   const decoder = new TextDecoder();
   let log = "";
   for await (const chunk of child.stdout) {

@@ -15,7 +15,7 @@ import { at, questions, readLines, type Recorded, type SetName } from "./sets.ts
 export interface Replayed {
   id: number;
   source: Source;
-  /** The question whose recorded answer was served. */
+  /** The question whose recorded answer was served, or -1 if it was saved before this run began. */
   from: number;
   similarity?: number;
   /** Time spent in the cache itself, without embedding the question. */
@@ -60,14 +60,19 @@ export async function run(cache: AnswerCache, tape: Tape, log = tape.log): Promi
     const served = await cache.ask({ text: q.text, customer: q.customer, plan: planOf(q) }, async () => tape.answers.get(q.id)!);
     const cacheMs = performance.now() - start;
     if (served.source === "model" && !author.has(served.text)) author.set(served.text, q.id);
-    rows.push({ id: q.id, source: served.source, from: served.source === "model" ? q.id : author.get(served.text)!, cacheMs, ...(served.match && { similarity: served.match.similarity }) });
+    rows.push({ id: q.id, source: served.source, from: served.source === "model" ? q.id : author.get(served.text) ?? -1, cacheMs, ...(served.match && { similarity: served.match.similarity }) });
   }
   return rows;
 }
 
+/** One run from an empty Redis. */
 export async function replay(redisUrl: string, tape: Tape, floor: number, log = tape.log): Promise<Replayed[]> {
+  await flush(redisUrl);
+  return run(cacheFor(redisUrl, tape.embed, floor), tape, log);
+}
+
+export async function flush(redisUrl: string) {
   const redis = new RedisClient(redisUrl);
   await redis.send("FLUSHDB", []);
   redis.close();
-  return run(cacheFor(redisUrl, tape.embed, floor), tape, log);
 }

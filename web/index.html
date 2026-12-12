@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saved answers: what they save and what they get wrong</title>
+<meta name="description" content="A dashboard for a support lead: how many questions were answered from saved answers, what that saved, and which answers were wrong.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%23fdfefb'/><path d='M0 4h16v3H0zM0 11h16v3H0z' fill='%23cfe3d0'/><circle cx='2' cy='8' r='1' fill='%2317352a'/><circle cx='14' cy='8' r='1' fill='%2317352a'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="paper">
+<header>
+  <h1>Saved answers: what they save, and what they get wrong</h1>
+  <p id="intro">Customers ask the same things in different words. The assistant keeps the answers that are safe to use again, and gives them to the next person who asks.</p>
+  <p id="period" class="stamp">Loading…</p>
+</header>
+
+<main>
+  <section aria-labelledby="account">
+    <h2 id="account">Where the answers came from</h2>
+    <div class="scroll"><table>
+      <thead><tr><th scope="col">Who or what answered</th><th scope="col">Questions</th><th scope="col">Share</th></tr></thead>
+      <tbody id="sources"></tbody>
+    </table></div>
+    <dl class="facts" id="facts"></dl>
+  </section>
+
+  <section aria-labelledby="dial" id="dial-section">
+    <h2 id="dial">How alike must two questions be?</h2>
+    <p>Strict reuses little and is nearly always right. Loose reuses more and starts to give people the answer to somebody else's question. Move the dial to see what each choice would have done to the same test questions.</p>
+    <div class="dial">
+      <label for="floor">Two questions count as the same when they are at least <output id="floor-value" for="floor"></output> alike</label>
+      <input type="range" id="floor" min="80" max="99" step="1" aria-describedby="ends">
+      <p class="ends" id="ends"><span>80%, loose</span><span>99%, strict</span></p>
+    </div>
+    <p id="reading" class="reading" role="status"></p>
+    <div class="charts" id="charts"></div>
+    <details><summary>The same numbers as a table</summary><div class="scroll"><table id="floors-table"></table></div></details>
+    <h3 id="wrong-title"></h3>
+    <p class="note">A second AI model read every reused answer and marked the ones that do not fit the question. It makes mistakes too, so read a few yourself.</p>
+    <ol id="wrong" class="wrong"></ol>
+    <button type="button" id="more" hidden>Show more</button>
+  </section>
+
+  <section aria-labelledby="trap" id="trap-section">
+    <h2 id="trap">Why not just match the question?</h2>
+    <p id="trap-text"></p>
+    <div id="trap-example" class="pair"></div>
+    <p>This assistant only shares an answer if the customer's records were never opened to write it. The questions are real, from a public set. The customers, their records and the bank are invented.</p>
+  </section>
+</main>
+
+<footer>
+  <a href="https://github.com/karthik1210100/support-answer-cache">Source, design and full results on GitHub</a>
+</footer>
+</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

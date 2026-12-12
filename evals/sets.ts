@@ -1,5 +1,5 @@
 import { appendFileSync } from "node:fs";
-import type { Answer } from "../src/assistant/assistant.ts";
+import { type Answer, SETUP } from "../src/assistant/assistant.ts";
 import type { Logged } from "./make-sets.ts";
 
 export const SETS = ["tuning", "log"] as const;
@@ -9,6 +9,13 @@ export type Recorded = Answer & { id: number };
 export const at = (path: string) => new URL(path, import.meta.url).pathname;
 
 export const questions = (set: SetName): Promise<Logged[]> => Bun.file(at(`sets/${set}.json`)).json();
+
+/** Recorded answers are only worth replaying while the prompt, the policy and the model are the ones that gave them. */
+export async function checkSetup(write = false) {
+  const path = at("recorded/setup.sha256"), now = new Bun.CryptoHasher("sha256").update(JSON.stringify(SETUP)).digest("hex");
+  if (write && !(await Bun.file(path).exists())) await Bun.write(path, now);
+  if (await Bun.file(path).text() !== now) throw new Error("The prompt, policy or model changed after the answers were recorded. Delete evals/recorded and record them again");
+}
 
 export async function readLines<T>(path: string): Promise<T[]> {
   const file = Bun.file(at(path));

@@ -8,11 +8,12 @@ import { parseArgs } from "node:util";
 import { answer, SETUP } from "../src/assistant/assistant.ts";
 import { claudeCli } from "../src/assistant/claude-cli.ts";
 import { CUSTOMERS } from "../src/bank/customers.ts";
-import { at, questions, readLines, type Recorded, runAndSave, type SetName } from "./sets.ts";
+import { at, checkSetup, questions, readLines, type Recorded, runAndSave, type SetName } from "./sets.ts";
 
 const { values } = parseArgs({ options: { set: { type: "string", default: "log" }, limit: { type: "string", default: "1000" } } });
 const path = `recorded/${values.set}.jsonl`;
 mkdirSync(at("recorded"), { recursive: true });
+await checkSetup(true);
 
 const done = new Set((await readLines<Recorded>(path)).map((r) => r.id));
 const todo = (await questions(values.set as SetName)).filter((q) => !done.has(q.id)).slice(0, Number(values.limit));
