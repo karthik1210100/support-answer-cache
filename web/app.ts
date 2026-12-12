@@ -42,9 +42,9 @@ function account({ period, waits }: Live) {
 const SHOWN = 3;
 
 function dial({ floors, floor: current }: Live) {
-  const input = $<HTMLInputElement>("floor");
-  const reused = chart("Reused answers", "of 1,000 questions", floors.map((f) => f.reused), "reuse");
-  const wrong = chart("Reused answers that did not fit", "of 1,000 questions", floors.map((f) => f.wrong.length), "wrong");
+  const input = $<HTMLInputElement>("floor"), total = count(floors[0]!.questions);
+  const reused = chart("Reused answers", `of ${total} questions`, floors.map((f) => f.reused), "reuse");
+  const wrong = chart("Reused answers that did not fit", `of ${total} questions`, floors.map((f) => f.wrong.length), "wrong");
   $("charts").replaceChildren(reused.figure, wrong.figure);
   for (const { plot } of [reused, wrong]) {
     const move = (event: PointerEvent) => {
@@ -69,7 +69,7 @@ function dial({ floors, floor: current }: Live) {
     $("floor-value").textContent = `${input.value}%`;
     input.setAttribute("aria-valuetext", `${input.value}% alike`);
     $("reading").replaceChildren(
-      "Of 1,000 questions, ", el("strong", {}, count(f.reused)), " get a saved answer and ",
+      `Of ${total} questions, `, el("strong", {}, count(f.reused)), " get a saved answer and ",
       el("strong", { class: f.wrong.length ? "bad" : "" }, count(f.wrong.length)), ` of those ${f.wrong.length === 1 ? "does" : "do"} not fit. The bill is `,
       el("strong", {}, monthly(f.costUsd, f.questions)), ` a month instead of ${monthly(f.prefixOnlyUsd, f.questions)}.`,
       f.floor === current ? " This is the setting in use." : "",
@@ -77,6 +77,7 @@ function dial({ floors, floor: current }: Live) {
     reused.mark(index);
     wrong.mark(index);
     $("wrong-title").textContent = f.wrong.length ? `Wrong answers at ${input.value}%` : `No wrong answers found at ${input.value}%`;
+    $("sample").textContent = `${f.similar.bad} of the ${f.similar.served} answers given to a similar question did not fit. From this few, the true rate could be as high as ${(100 * f.similar.upper).toFixed(1)}%.`;
     $("wrong").replaceChildren(...f.wrong.slice(0, all ? undefined : SHOWN).map((w) => el("li", {},
       el("dl", {},
         el("dt", {}, "A customer asked"), el("dd", {}, `“${w.asked}”`),
@@ -130,7 +131,7 @@ function chart(title: string, unit: string, values: number[], kind: string) {
 
 function trap({ naive }: Live) {
   const { example } = naive;
-  $("trap-text").textContent = `A simpler cache saves every answer under the question and nothing else. We ran one on the same questions. ${count(naive.fromRecords)} of 1,000 answers were written from another customer's records, and ${count(naive.customers)} customers received one. One of them:`;
+  $("trap-text").textContent = `A simpler cache saves every answer under the question and nothing else. We ran one on the same questions. ${count(naive.fromRecords)} of ${count(naive.questions)} answers were written from another customer's records, and ${count(naive.customers)} customers received one. One of them:`;
   $("trap-example").replaceChildren(el("dl", {},
     el("dt", {}, `${example.asker} asked`), el("dd", {}, `“${example.asked}”`),
     el("dt", {}, `and was sent the answer written for ${example.owner}`), el("dd", { class: "why" }, example.answer)));

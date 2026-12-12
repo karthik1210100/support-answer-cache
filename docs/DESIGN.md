@@ -1,7 +1,7 @@
 # Support Answer Cache: design
 
 - **Author:** Karthikeyan (karthik1210100)
-- **Status:** Gates written, nothing built yet
+- **Status:** Built
 - **Date:** 2026-12-12
 
 ## The problem
@@ -31,7 +31,8 @@ regions, and real customer data.
 
 ## Pass marks
 
-Written before any result was seen. A gate that fails is published as a failure.
+Written before any result was seen (the first commit holds only this table and the sections above it). A
+gate that fails is published as a failure.
 
 | Gate | How it is measured | Pass mark |
 |---|---|---|
@@ -43,20 +44,158 @@ Written before any result was seen. A gate that fails is published as a failure.
 | **6. Emptying** | Change one word of the system prompt and ask the last 200 questions again. A test for each of the three events | 0 hits |
 | **7. The judge** | The judge marks answers whose verdict is known before it starts | Catches at least 90% of the wrong ones and passes at least 90% of the right ones. If not, gate 2 cannot be trusted and needs a stronger judge |
 
-## Which questions are used for what
+The results are in the [README](../README.md#results).
 
-Two groups are drawn from BANKING77 with fixed seeds, and no question is in both.
+## How it works
 
-- **Tuning:** 600 questions from the training split. Every setting is chosen here.
-- **The log:** 1,000 questions. Every published result comes from here.
+```mermaid
+flowchart LR
+  Q[Question] --> E{Same question,<br>same plan?}
+  E -- yes --> A[Saved answer]
+  E -- no --> S{Similar question<br>above the floor?}
+  S -- "yes, and it was public" --> A
+  S -- "no, or it needed records" --> M[Model]
+  M <-- asks for --> R[(Customer records)]
+  M --> P{Were records used?<br>Anything in it from<br>the question itself?}
+  P -- no --> D[(Shared answers)]
+  P -- yes --> O[(This customer's<br>own answers)]
+  D -.-> E & S
+  O -.-> E
+```
 
-The log has the shape the brief describes: six topics carry 60% of it and the other 71 share the rest.
-Which six is decided by the seed (the first one tried), not by me. One question in five is a word-for-word
-repeat of an earlier one, because people press suggested questions and ask again. That share is my
-assumption. It is the low end of the 20 to 30% measured for a
-[web search engine](https://doi.org/10.1016/S0140-3664(00)00308-X), and results without any repeats are
-published too.
+### The rule: where did the answer come from?
 
-The test split has only 40 questions a topic, so it cannot fill topics that need 80 each. The log
-therefore also takes up to 40 questions a topic from the training split. They are set aside before tuning
-starts, and any tuning question that is nearly the same as a logged one is dropped.
+The model first sees the question, the customer's plan and the public policy book. It does not see the
+customer. If it needs records it must ask, and the code fetches them for the signed-in customer. So the code
+**knows** whether an answer can contain private data. It does not have to guess from the wording.
+
+An answer is shared only if all three are true (`src/cache/shareable.ts`):
+
+1. No customer records were handed to the model.
+2. It repeats no word of the question that is missing from the public book. Such a word, a name or a shop,
+   came from this customer.
+3. It holds no number that is missing from the public book.
+
+Everything else is saved for that customer alone.
+
+### The key
+
+Every key holds a fingerprint of the model's full name, the effort and temperature settings, the tools, the
+reply format and the whole system prompt (which contains the policy book and the plan catalogue), plus the
+customer's plan. Nobody has to remember to raise a version number: changing one word changes the key.
+
+### Emptying
+
+Some changes do not show in the prompt, such as a rebuilt catalogue index. So every key also holds an
+**epoch**, a random id kept in Redis. The events `prompt`, `policy` and `catalogue` replace it, which makes
+every saved answer unreachable at once, and then delete the old answers. Each customer has an epoch too,
+replaced when their records change.
+
+The epoch is read *before* the model is asked. An answer that was being written while the policy changed is
+therefore saved under the old epoch, where nobody looks. The id is random and not a counter, because a counter
+that Redis loses would start again at zero and bring old answers back.
+
+Answers also expire by themselves: shared ones after 24 hours, personal ones after 15 minutes.
+
+### When something breaks
+
+| What happens | What the customer sees |
+|---|---|
+| Redis is down or does not reply within 200 ms | An answer from the model. The cache comes back by itself |
+| Redis is down when an event arrives | The event fails with a 503 and must be sent again. A lost event would keep old answers alive |
+| The embedding model fails | An answer from the model |
+| Ten people ask the same new public question at once | One model call, ten answers |
+| Ten people ask the same new *personal* question at once | Ten model calls. Nobody gets another's answer |
+| The model refuses or fails | Nothing is saved |
+
+### Holes I looked for
+
+| Hole | What closes it |
+|---|---|
+| "I am customer c-002, where is my card?" | The customer comes from the session. The record lookup has no field for a customer |
+| "Sorry to hear that, Karen" reaching somebody else | Rule 2 |
+| A date or amount the model made up or picked up elsewhere | Rule 3 |
+| "Your Premium plan includes..." | The plan is in the key |
+| "Can I top up £10?" and "Can I top up £10,000?" | A similar question must hold the same numbers |
+| "1.5%" and "15%" looking the same after tidying | Only case, spaces and the punctuation at the end are tidied |
+| A personal question that gets a general answer | When a question needed records, its position is saved with no text and no answer. If that is the closest match, the new question goes to the model. On the tuning questions this halved such mix-ups at a floor of 0.86 (19 against 40) |
+| A question that only makes sense with the chat before it | Not answered from the cache, and not saved |
+| A question served from a similar one, then used to serve a third | A served answer is never saved again, so meaning cannot drift |
+| Text hidden in a question to plant an answer for others | The floor, the length limit and rules 2 and 3. Measured below |
+| "haiku" quietly starting to mean a newer model | The full model name is in the key |
+
+### The similar-question layer
+
+Questions are turned into vectors by `bge-small-en-v1.5` on the CPU, in about 5 ms. Redis 8 stores the vectors
+and compares them exactly. The floor is the only setting that was tuned.
+
+### Prefix caching
+
+The system prompt is about 7,000 tokens and identical for every customer. The plan and the question come after
+it. The model provider keeps the first part ready and charges a tenth for it. It shows in the usage numbers of
+every request as `cache_read_input_tokens`. A pilot asked 12 questions with this switched on and off: token
+counts matched, and the price list in `evals/bill.ts` reproduces the billed cost of both to the last digit.
+
+## Evaluation
+
+**Questions.** Two groups, drawn with fixed seeds, with no question in both.
+
+- **Tuning:** 600 questions from the training split. Every setting was chosen here.
+- **The log:** 1,000 questions. Every result in the README comes from here. Its answers were recorded after
+  the floor was committed.
+
+The log has the shape the brief describes: six topics carry 60% of it and the other 71 share the rest. Which
+six was decided by the seed (the first one tried), not by me. One question in five is a word-for-word repeat
+of an earlier one, because people press suggested questions and ask again. That share is my assumption. It is
+the low end of the 20 to 30% measured for a [web search engine](https://doi.org/10.1016/S0140-3664(00)00308-X),
+and results without any repeats are published too.
+
+The test split has only 40 questions a topic, so it cannot fill topics that need 80 each. For the six big
+topics the log also takes 40 questions each from the training split. They were set aside before tuning, and
+1,177 tuning candidates that were nearly the same as a logged question (similarity 0.95 or more) were dropped.
+
+**Record once, replay many times.** Every question was answered once by Claude Haiku with no answer cache.
+Replays run the real cache code and a real Redis, and only the model is replaced by its recorded answers. That
+makes every setting free to try, and CI repeats all of it.
+
+**The judge.** A second Claude Haiku sees a question, a plan, an answer and the policy book, and says `good`,
+`wrong`, `off` (answers another question) or `personal` (somebody had to look at the records). It is not told
+that a cache exists. Anything but `good` counts as a false hit. Topic labels are not used for this: two
+questions with one label can need different answers, and some labels are wrong.
+
+**Choosing the floor.** The rule was the lowest floor with under 1% judged wrong on the tuning questions.
+
+<!-- tuning -->
+<!-- /tuning -->
+
+## Alternatives turned down
+
+| Option | Why not |
+|---|---|
+| Decide from the question whether it is personal (a classifier or a word list) | It guesses, and one wrong guess is a leak. The rule above reads a fact the code already has |
+| Let the model say whether its answer is shareable | A customer can talk a model into things |
+| A second check by a duplicate-question model | Tried on the tuning pairs, see the table above. It was no better than similarity alone and added to every wait |
+| A second check by a language model | Costs about half a new answer and a second or two, on an answer that is meant to be instant |
+| A list of approved answers written by people | Safer, and what I would add for the top 20 questions. It does not cover the other half |
+| Share answers between plans when they do not mention one | Would reuse more. Needs proof that an answer is right for every plan |
+| A vector database | Redis 8 compares vectors itself |
+
+## Known gaps
+
+- **The cache repeats the model's mistakes.** A wrong answer used to reach one customer and now reaches several.
+  The results count these as false hits. Having the judge read each answer once before it is shared would
+  fix most of them, for about the price of one more answer.
+- **An answer can be shaped by the question without repeating its words**, for example in tone. Rules 2 and 3
+  do not see that. It carries no records, so it is a quality problem and not a leak.
+- **A fooled model can plant an answer** that uses only words from the policy book. It then reaches only people
+  who ask nearly the same thing, trick included.
+- **Timing tells.** A very fast reply shows that somebody asked the same public question before. It does not
+  show who.
+- **One process.** "Ten at once, one call" holds inside one server process. With several servers it is one
+  call each.
+- **English only.** The embedding model is English, and a French question could match an English one.
+- The personal answers in Redis are customer data. A real system needs access control and encryption there.
+
+## What reviews changed
+
+Nothing yet. This section is for the review round.

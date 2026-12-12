@@ -192,13 +192,23 @@ test("if Redis forgets which answers are current, old ones do not come back", as
   expect((await cache.ask(by("bob", "How long does delivery take?"), async () => says(PUBLIC))).text).toBe(PUBLIC);
 });
 
-test("saved answers expire, and a similar question does not bring them back", async () => {
+test("saved answers expire", async () => {
   const cache = make({ sharedTtlMs: 60, ownTtlMs: 60 });
   await cache.ask(by("ann", "How long does delivery take?"), async () => says(PUBLIC));
   await cache.ask(by("ann", "Where is my card?"), async () => says("Posted.", ["card"]));
   await Bun.sleep(90);
-  expect((await cache.ask(by("bob", "How long is delivery?"), async () => says(PUBLIC))).source).toBe("model");
+  expect((await cache.ask(by("bob", "How long does delivery take?"), async () => says(PUBLIC))).source).toBe("model");
   expect((await cache.ask(by("ann", "Where is my card?"), async () => says("Arrived.", ["card"]))).text).toBe("Arrived.");
+});
+
+test("an expired answer is never served, and does not hide a newer one that also fits", async () => {
+  const cache = make({ sharedTtlMs: 300 });
+  await cache.ask(by("ann", "How long does delivery take?"), async () => says("Expired."));
+  await Bun.sleep(200);
+  DEGREES["how long is the delivery from here"] = 24;
+  await cache.ask(by("ann", "How long is the delivery from here?"), async () => says(PUBLIC));
+  await Bun.sleep(150);
+  expect(await cache.ask(by("bob", "How long is delivery?"), never)).toMatchObject({ source: "similar question", text: PUBLIC });
 });
 
 test("with Redis down, customers still get answers", async () => {

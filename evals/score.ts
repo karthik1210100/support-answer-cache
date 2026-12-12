@@ -62,6 +62,8 @@ export function score(tape: Tape, rows: Replayed[], verdict: ReturnType<typeof v
     otherTopic: similar.filter((r) => log.get(r.id)!.topic !== log.get(r.from)!.topic).length,
     /** Questions the model answered from records, where the cache gave a general answer instead. */
     modelWouldHaveLooked: similar.filter((r) => tape.answers.get(r.id)!.used.length).length,
+    /** Wrong before the cache touched them: the answer was already judged wrong for the question it was written for. */
+    inherited: similar.filter((r) => verdict(r).verdict !== "good" && verdict({ id: r.from, from: r.from }).verdict !== "good").length,
     badRows: [...similar, ...from("same question")].filter((r) => verdict(r).verdict !== "good")
       .map((r) => ({ id: r.id, from: r.from, source: r.source, similarity: r.similarity, verdict: verdict(r).verdict, reason: verdict(r).reason })),
   };

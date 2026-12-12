@@ -11,8 +11,8 @@ const log = await questions("log"), answers = await readLines<Recorded>("recorde
 const answerTo = new Map(answers.map((a) => [a.id, a.text]));
 
 function pageData() {
-  const floors = results.log.floors.map(({ floor, questions, reused, costUsd, prefixOnlyUsd, badRows }) => ({
-    floor, questions, reused, costUsd, prefixOnlyUsd,
+  const floors = results.log.floors.map(({ floor, questions, reused, costUsd, prefixOnlyUsd, similar, badRows }) => ({
+    floor, questions, reused, costUsd, prefixOnlyUsd, similar,
     wrong: badRows.map(({ id, from, reason }) => ({ asked: log[id]!.text, matched: log[from]!.text, answer: answerTo.get(from)!, reason })),
   }));
   const chosen = results.log.floors.find((f) => f.floor === results.floor)!;
@@ -25,7 +25,7 @@ function pageData() {
       bySource: { "same question": chosen.sameQuestion, "own answer": chosen.ownAnswer, "similar question": chosen.similarQuestion, "same moment": 0, model: chosen.questions - chosen.reused },
       p50: waits.after.p50, p95: waits.after.p95,
     },
-    naive: { fromRecords, customers, example: {
+    naive: { questions: log.length, fromRecords, customers, example: {
       asked: asker.text, asker: CUSTOMERS.get(asker.customer)!.name, owner: CUSTOMERS.get(owner.customer)!.name, answer: answerTo.get(pair.from)!,
     } },
   };
