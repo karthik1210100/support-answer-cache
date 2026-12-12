@@ -135,8 +135,8 @@ test("similar questions with different numbers are not mixed up", async () => {
 
 test("a general answer is not served when the most similar question needed records", async () => {
   const cache = make();
-  await cache.ask(by("ann", "Where's my card?"), async () => says("Your card is on its way."));
   await cache.ask(by("bob", "Where is my card?"), async () => says("Frozen.", ["card"]));
+  await cache.ask(by("ann", "Where's my card?"), async () => says("Your card is on its way."));
   DEGREES["where is the card"] = 201;
   expect((await cache.ask(by("cat", "Where is the card?"), async () => says("Arrived.", ["card"]))).source).toBe("model");
 });
@@ -161,8 +161,8 @@ for (const change of [{ model: "model-b" }, { temperature: 0 }, { tools: ["card"
     await make().ask(by("ann", "How long does delivery take?"), async () => says(PUBLIC));
     await make().ask(by("ann", "Where is my card?"), async () => says("Posted.", ["card"]));
     const changed = make({ setup: { ...SETUP, ...change } });
+    expect((await changed.ask(by("bob", "How long is delivery?"), async () => says("Ask.", [], false))).source).toBe("model");
     expect((await changed.ask(by("bob", "How long does delivery take?"), async () => says("New."))).text).toBe("New.");
-    expect((await changed.ask(by("bob", "How long is delivery?"), async () => says("5 days."))).source).toBe("model");
     expect((await changed.ask(by("ann", "Where is my card?"), async () => says("New.", ["card"]))).text).toBe("New.");
   });
 }

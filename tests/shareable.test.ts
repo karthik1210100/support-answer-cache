@@ -1,7 +1,7 @@
 import { expect, test } from "bun:test";
-import { sameNumbers, whyPrivate, wordsOf } from "../src/cache/shareable.ts";
+import { numbersIn, whyPrivate, wordsOf } from "../src/cache/shareable.ts";
 
-const book = wordsOf("Freeze the card at once. Top-ups: £1,000 a month. If you were charged twice, report it. The fee is 1.5%.");
+const book = wordsOf("Freeze the card at once. Top-up limit: £1,000 a month. If you were charged twice, report it. The fee is 1.5%.");
 const reason = (question: string, text: string, used: ("card" | "payments")[] = []) => whyPrivate(question, { text, used }, book);
 
 test("an answer that used customer records is private, whatever it says", () => {
@@ -28,7 +28,8 @@ test("ordinary words that the question and the answer share do not make it priva
 });
 
 test("two questions with different numbers are different questions", () => {
-  expect(sameNumbers("Can I top up £10?", "can i top up 10 pounds")).toBe(true);
-  expect(sameNumbers("Can I top up £10?", "Can I top up £10,000?")).toBe(false);
-  expect(sameNumbers("Is 16 old enough?", "Am I old enough?")).toBe(false);
+  expect(numbersIn("Can I top up £10?")).toBe(numbersIn("can i top up 10 pounds"));
+  expect(numbersIn("Can I top up £10?")).not.toBe(numbersIn("Can I top up £10,000?"));
+  expect(numbersIn("Is the fee 1.5%?")).not.toBe(numbersIn("Is the fee 15%?"));
+  expect(numbersIn("Is 16 old enough?")).not.toBe(numbersIn("Am I old enough?"));
 });
