@@ -3,18 +3,20 @@
  *   bun evals/run-judge.ts --check        answers whose verdict is already known
  *   bun evals/run-judge.ts --set log      every answer that any floor would have served, and the model's own answers
  *   bun evals/run-judge.ts --again        reads the similar-question answers of the log once more, with more effort
+ *   bun evals/run-judge.ts --near         answers that are nearly right, whose verdict is known (added after the review)
  */
 import { parseArgs } from "node:util";
 import { claudeCli } from "../src/assistant/claude-cli.ts";
 import { FLOOR } from "../src/cache/answer-cache.ts";
 import { JUDGE_CASES } from "./judge-cases.ts";
+import { NEAR_MISSES } from "./judge-near-misses.ts";
 import { BATCH, type Case, caseId, judge, type Verdict } from "./judge.ts";
 import { FLOORS, loadTape, openBench, planOf, replay, type Tape } from "./replay.ts";
 import { readLines, runAndSave, type SetName } from "./sets.ts";
 
 export interface Judged { case: string; verdict: Verdict; reason: string; costUsd: number }
 
-const { values } = parseArgs({ options: { check: { type: "boolean" }, set: { type: "string" }, again: { type: "boolean" } } });
+const { values } = parseArgs({ options: { check: { type: "boolean" }, set: { type: "string" }, again: { type: "boolean" }, near: { type: "boolean" } } });
 
 const toCases = (tape: Tape, pairs: { id: number; from: number }[]): Case[] => pairs.map(({ id, from }) => {
   const q = tape.log.find((logged) => logged.id === id)!;
@@ -39,8 +41,8 @@ async function similarAnswers() {
   return toCases(tape, rows);
 }
 
-const path = `recorded/verdicts-${values.check ? "check" : values.again ? "again" : values.set}.jsonl`;
-const cases = values.check ? JUDGE_CASES : values.again ? await similarAnswers() : await served(values.set as SetName);
+const path = `recorded/verdicts-${values.check ? "check" : values.near ? "near" : values.again ? "again" : values.set}.jsonl`;
+const cases = values.check ? JUDGE_CASES : values.near ? NEAR_MISSES : values.again ? await similarAnswers() : await served(values.set as SetName);
 const done = new Set((await readLines<Judged>(path)).map((row) => row.case));
 const todo = [...new Map(cases.map((c) => [caseId(c), c])).values()].filter((c) => !done.has(caseId(c)));
 // Neighbours in a batch would give the judge hints, so cases are mixed. The id is a hash, so this order is random but repeatable.
