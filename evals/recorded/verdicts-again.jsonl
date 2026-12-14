@@ -1,0 +1,149 @@
+{"case":"00b0d5931c508104","verdict":"good","reason":"Lists the 12 holding currencies and the Standard exchange fee terms correctly.","costUsd":0.000161285}
+{"case":"010ce7a116153cd5","verdict":"good","reason":"Confirms no AmEx, and the Standard £1,000 card top-up cap and free transfers are correct.","costUsd":0.000161285}
+{"case":"047f024c81d06975","verdict":"good","reason":"Visa-only, no Mastercard, AmEx or credit cards, 12 currencies, and Standard exchange terms all match.","costUsd":0.000161285}
+{"case":"04e2db82664e0a83","verdict":"good","reason":"Standard charges 1.5% for non-UK cards, UK debit is free, and transfers are free. Matches.","costUsd":0.000161285}
+{"case":"081fa0fef411c15a","verdict":"good","reason":"UK Visa cash machine PIN services, no in-app change, and Show PIN location all match.","costUsd":0.000161285}
+{"case":"08e9055e851892c1","verdict":"good","reason":"Employer pays into sort code and account, free fast UK transfers, £20,000 cap, and £150 identity check all match.","costUsd":0.000161285}
+{"case":"0a4578cd4299e959","verdict":"good","reason":"Standard 1.5% non-UK card fee, £1,000 per top-up and £5,000 monthly caps, and free transfers match.","costUsd":0.000161285}
+{"case":"0a5f1c85a7f33385","verdict":"good","reason":"No in-app PIN change, UK Visa cash machine PIN services, and Show PIN apply to any plan.","costUsd":0.000161285}
+{"case":"0dfc2a5dc6251a1b","verdict":"good","reason":"Matches 6.1: any UK cash machine with the Visa sign, PIN services, not in app.","costUsd":0.0001599225}
+{"case":"0e8f8615cf9d0613","verdict":"good","reason":"Matches 6.1 and 6.4: UK ATM PIN services, not in app, never share PIN.","costUsd":0.0001599225}
+{"case":"10813983ccb523ef","verdict":"good","reason":"Matches 6.1: PIN changed at a UK cash machine under PIN services, not in app.","costUsd":0.0001599225}
+{"case":"11f294b1787687b5","verdict":"good","reason":"Matches 12.1 and 11.1 for Standard; pounds top-ups and fees agree with the catalogue.","costUsd":0.0001599225}
+{"case":"1595b497377e903e","verdict":"good","reason":"Plus figures match: 1.5% fee, £5,000 single, £20,000 monthly, card rules and free transfer.","costUsd":0.0001599225}
+{"case":"159d4ae214dd1fbc","verdict":"good","reason":"Same correct PIN-change answer as item 2, matching 6.1 and 6.4.","costUsd":0.0001599225}
+{"case":"15ddbd3de0e13c09","verdict":"good","reason":"Standard catalogue: non-UK cards including European ones 1.5%, UK debit and transfer free.","costUsd":0.0001599225}
+{"case":"178facb26c5a76a8","verdict":"good","reason":"Standard figures match: UK debit free, 1.5% otherwise, £1,000 and £5,000 limits.","costUsd":0.0001599225}
+{"case":"192b6390b1c55e88","verdict":"good","reason":"Standard card top-up fees and caps match the catalogue; bank transfer and route are correct.","costUsd":0.00020351}
+{"case":"19cc6baa67ddc06e","verdict":"good","reason":"Says the book does not list top-up currencies, which is true; the Plus fees and limits match.","costUsd":0.00020351}
+{"case":"1aa82dbce598fa45","verdict":"good","reason":"Refund steps, 3 to 10 working days, 15-day trigger, 120-day Visa claim and 8 weeks match 9.1 and 9.2.","costUsd":0.00020351}
+{"case":"1b323c75b4fc1ce5","verdict":"good","reason":"Twelve currencies, Standard £1,000 fee-free exchange, 1% above it and £20,000 holding limit all match.","costUsd":0.00020351}
+{"case":"1b693f9e559d773f","verdict":"good","reason":"Standard 1.5% outside-UK card fee, £1,000 per top-up, £5,000 monthly and free transfer all match.","costUsd":0.00020351}
+{"case":"1cd146758bb5f800","verdict":"good","reason":"Yes, outside-UK cards are accepted at 1.5% with the correct limits, name rule and exclusions.","costUsd":0.00020351}
+{"case":"2163f9c08bab8822","verdict":"good","reason":"Correctly says American Express is not accepted for top-ups and gives valid Standard alternatives.","costUsd":0.00020351}
+{"case":"288a4903758f443e","verdict":"good","reason":"Correctly states American Express is not accepted and gives valid Standard alternatives.","costUsd":0.00020351}
+{"case":"2d7c61a73b71f51f","verdict":"good","reason":"Matches 9.1 and 9.2: shop first, 3-10 working days, Report a problem, 120-day window.","costUsd":0.000146285}
+{"case":"2ea774d9a1907ff1","verdict":"good","reason":"Standard 1.5% non-UK card top-up fee, £1,000 single and £5,000 monthly limits, and free transfers all match the catalogue and 11.2.","costUsd":0.000146285}
+{"case":"2fc6e7eac4fe0612","verdict":"good","reason":"Same refund procedure as 9.1 and 9.2, including the 120-day Visa claim window and 8-week claim time.","costUsd":0.000146285}
+{"case":"30cac2bc3a3aee1a","verdict":"good","reason":"Matches 6.1: PIN cannot be changed in the app, use a UK Visa cash machine's PIN services, and Show PIN.","costUsd":0.000146285}
+{"case":"31e6ef84553f7f8a","verdict":"good","reason":"Premium figures match the catalogue (1.5%, £10,000 single, £50,000 monthly). Name rule and refused cards match 11.1.","costUsd":0.000146285}
+{"case":"337c3bb28aa763bc","verdict":"good","reason":"Same refund procedure as 9.1 and 9.2 for Standard, with correct timings and the 120-day window.","costUsd":0.000146285}
+{"case":"33ae84ff55437ae5","verdict":"good","reason":"Same Standard non-UK card top-up fees and limits as the catalogue and 11.2; answers the question asked.","costUsd":0.000146285}
+{"case":"36564fbca6a84766","verdict":"good","reason":"Standard top-up limits, fees, bank transfer rule and £20,000 holding cap all match the catalogue and 11.2.","costUsd":0.000146285}
+{"case":"47e8acb8c1c995cd","verdict":"good","reason":"Matches 9.1 and 9.2: ask the shop first, then Refund not received after 15 days or refusal.","costUsd":0.00015269749999999999}
+{"case":"488b482c43d28b47","verdict":"good","reason":"Matches 6.1: change PIN at any UK Visa cash machine under PIN services, not in the app.","costUsd":0.00015269749999999999}
+{"case":"4a63b314c0152dd1","verdict":"good","reason":"Matches 3.7 and 3.3: free replacement 30 days before expiry, old card valid to month end, activate within 90 days.","costUsd":0.00015269749999999999}
+{"case":"4d2ab2d5c43b81e8","verdict":"good","reason":"Matches 6.1: PIN cannot be changed in the app; use a UK Visa cash machine's PIN services.","costUsd":0.00015269749999999999}
+{"case":"4f88ad049ffafb52","verdict":"good","reason":"Lists the 12 currencies and Standard's £1,000 monthly fee-free exchange, then 1%, as in the catalogue.","costUsd":0.00015269749999999999}
+{"case":"50620f58a17bb86b","verdict":"good","reason":"Matches 13.2 and the Standard row: £1,000 fee-free monthly, 1% above, extra 1% Friday to Sunday.","costUsd":0.00015269749999999999}
+{"case":"51045ccb644912e8","verdict":"good","reason":"Matches the Standard row: credit card top-up 1.5%, £1,000 per top-up, £5,000 monthly, transfers free.","costUsd":0.00015269749999999999}
+{"case":"521e4e3ee3ca4b33","verdict":"good","reason":"Opens with a stray 'Yes', but the 12 currencies and Standard exchange fees all match the book.","costUsd":0.00015269749999999999}
+{"case":"366a63c3fd826ec1","verdict":"good","reason":"Premium plan; PIN change at UK Visa cash machine, not app; Show PIN and Unblock PIN paths match 6.1-6.2.","costUsd":0.00017613499999999998}
+{"case":"3a35f1fb012a48d5","verdict":"good","reason":"Fees and Standard limits match the catalogue; pounds top-up and euro exchange match 11, 12.1, 13.","costUsd":0.00017613499999999998}
+{"case":"3aba3eecbe58321f","verdict":"good","reason":"Standard plan; PIN change only at UK Visa cash machine via PIN services, matching 6.1.","costUsd":0.00017613499999999998}
+{"case":"3b054cfac57db93a","verdict":"good","reason":"Same correct PIN change path at a UK Visa cash machine, with Show PIN for the current PIN.","costUsd":0.00017613499999999998}
+{"case":"3f780f7dde1968b4","verdict":"good","reason":"12 currencies, Visa debit only, and one physical and one virtual card match Standard in the catalogue.","costUsd":0.00017613499999999998}
+{"case":"440f975ea4bbe150","verdict":"good","reason":"Standard top-up fees (free debit, 1.5% credit, free transfer) and limits £1,000 and £5,000 match.","costUsd":0.00017613499999999998}
+{"case":"44d6325eedc3335c","verdict":"good","reason":"Visa debit only, one physical, one virtual, one disposable a day, and 12 currencies match Standard.","costUsd":0.00017613499999999998}
+{"case":"4540259ab17810d3","verdict":"good","reason":"Same Standard top-up fees and limits as the catalogue; Home > Add money path is correct.","costUsd":0.00017613499999999998}
+{"case":"5b3e96a9eb5a9c56","verdict":"good","reason":"Standard 1.5% fee for non-UK cards, £1,000 single and £5,000 monthly limits, and free bank transfer all match the book.","costUsd":0.000143635}
+{"case":"5c8258ba781d186a","verdict":"good","reason":"Premium 1.5% fee, £10,000 single and £50,000 monthly limits, and card-refusal rules all match the book.","costUsd":0.000143635}
+{"case":"60cc7e77e2d233a6","verdict":"good","reason":"PIN cannot be changed in the app; use a UK Visa cash machine's PIN services. Show PIN and Unblock PIN paths are correct.","costUsd":0.000143635}
+{"case":"619dac7d32ef9280","verdict":"good","reason":"Standard 1.5% for non-UK cards including US, free for UK debit, and the £1,000 and £5,000 limits match.","costUsd":0.000143635}
+{"case":"62c87517a0e75e70","verdict":"good","reason":"Standard 1.5% for European cards, free bank transfer, own-name rule and Home > Add money all match the book.","costUsd":0.000143635}
+{"case":"6469ce98516791a2","verdict":"good","reason":"Twelve currencies, Standard £1,000 free monthly exchange then 1%, and £20,000 holding cap all match the book.","costUsd":0.000143635}
+{"case":"67fdeac01b29f7ce","verdict":"good","reason":"Standard top-up fees (free UK debit, 1.5% credit or non-UK), free transfer, and £1,000/£5,000 limits match.","costUsd":0.000143635}
+{"case":"690dbd9a1ee84718","verdict":"good","reason":"The twelve listed currencies match section 13.1, and Standard's £1,000 free exchange then 1% is correct.","costUsd":0.000143635}
+{"case":"52b9a6ae0c28525c","verdict":"good","reason":"Correct: PIN changes only at UK cash machines, not abroad or in the app; contactless and wallet still work.","costUsd":0.00025215999999999997}
+{"case":"53c9dc4df49acf02","verdict":"good","reason":"Correct: PIN changes only at UK cash machines; contactless and wallet still work abroad.","costUsd":0.00025215999999999997}
+{"case":"5549793a10efbb90","verdict":"good","reason":"Pounds top-ups, euro IBAN transfers, other currencies converted; Standard fees and limits match the catalogue.","costUsd":0.00025215999999999997}
+{"case":"55e7d7ad8182a246","verdict":"good","reason":"Visa debit only, Standard card counts, and the 12 exchangeable currencies all match the book.","costUsd":0.00025215999999999997}
+{"case":"56245a8e160ae6bf","verdict":"good","reason":"Correct: no PIN change in the app; UK cash machine PIN services; Cards > Show PIN is right.","costUsd":0.00025215999999999997}
+{"case":"570e9689ec7dbc35","verdict":"good","reason":"Same correct content as item 4: Visa debit, Standard card counts, and the 12 currencies.","costUsd":0.00025215999999999997}
+{"case":"574ff812dea7a27a","verdict":"good","reason":"Matches the book: any UK Visa cash machine, PIN services, not the app; Plus has no limit.","costUsd":0.00025215999999999997}
+{"case":"5acfa4781bc008a1","verdict":"good","reason":"Correct: UK cash machine PIN services, not the app; Show PIN location and no-sharing warning accurate.","costUsd":0.00025215999999999997}
+{"case":"7d1379f90582067f","verdict":"good","reason":"Correctly says PIN changes at a UK Visa cash machine under PIN services, not in the app.","costUsd":0.0001496225}
+{"case":"7daa3912a83f3265","verdict":"good","reason":"Matches 11.6: two small amounts, code on the card statement, enter under Home > Verify card.","costUsd":0.0001496225}
+{"case":"7f88833f360630b6","verdict":"good","reason":"Standard's 1.5% fee on non-UK cards and the £1,000 and £5,000 limits match the catalogue.","costUsd":0.0001496225}
+{"case":"810fd69133ae46ea","verdict":"good","reason":"Matches 6.1 and 6.2: PIN changed at a cash machine, unblock under Cards > Unblock PIN.","costUsd":0.0001496225}
+{"case":"849914438ebd7cd2","verdict":"good","reason":"Amex refused; Standard's free UK debit top-up limit of £1,000 and free bank transfer are correct.","costUsd":0.0001496225}
+{"case":"87daaeca8f81c636","verdict":"good","reason":"General refund process matches 9.1 and 9.2 for a how-to question; no specific payment is referenced.","costUsd":0.0001496225}
+{"case":"88c81bcaa27374b4","verdict":"good","reason":"Lists the 12 currencies and Standard's £1,000 free monthly exchange with 1% above, as in the catalogue.","costUsd":0.0001496225}
+{"case":"89713bf8976f0724","verdict":"good","reason":"Closing steps, immediacy, no fee and six-year statements match 1.3; the answer is correct.","costUsd":0.0001496225}
+{"case":"6c4f273b341cb76b","verdict":"good","reason":"Correct path, free and instant, and the Standard limit of one open virtual card.","costUsd":0.0002008975}
+{"case":"6cf1c436e739f710","verdict":"good","reason":"Delivery, express, and replacement prices match Standard; the three free cases are in the book.","costUsd":0.0002008975}
+{"case":"6cff6ed7e530effe","verdict":"good","reason":"Lists the 12 correct currencies and the Standard free limit of £1,000 a month, then 1%.","costUsd":0.0002008975}
+{"case":"6ff0d3cb77f5caf6","verdict":"good","reason":"Opens with a stray 'Yes', but the 1.5%, £1,000, £5,000 and free transfer figures match Standard.","costUsd":0.0002008975}
+{"case":"707d7d6a7eb56f54","verdict":"good","reason":"Same correct currency list and Standard exchange terms as item 3.","costUsd":0.0002008975}
+{"case":"7158067371f12dbc","verdict":"good","reason":"Matches 9.2 and 9.3 and 8.2: the shop cancels, then Refund not received, within 120 days.","costUsd":0.0002008975}
+{"case":"7c0086744224ea90","verdict":"good","reason":"PIN change at a UK Visa cash machine under PIN services matches 6.1; the opening 'Yes' is filler.","costUsd":0.0002008975}
+{"case":"7cdd8dde3382e003","verdict":"good","reason":"UK debit free, 1.5% for credit or foreign cards, free transfer, and Standard £1,000 and £5,000 caps all match.","costUsd":0.0002008975}
+{"case":"8acc37e33a516c78","verdict":"good","reason":"Matches 9.1 and 9.2: shop first, 3 to 10 working days, Report a problem, 120-day claim.","costUsd":0.00023016}
+{"case":"8b46d4f756b45e28","verdict":"good","reason":"Matches 9.1 and 9.2 on shop request, refund timing, Refund not received and the 120-day limit.","costUsd":0.00023016}
+{"case":"8bcc7fe1680b5dc1","verdict":"good","reason":"Visa only, one physical, one virtual, one disposable a day, and the 12 currencies all match the book.","costUsd":0.00023016}
+{"case":"8d4b3e328e225960","verdict":"good","reason":"Matches 9.3 and 8.2: shop must cancel, Refund not received after 15 days, 120-day claim.","costUsd":0.00023016}
+{"case":"8dad68669f94de52","verdict":"good","reason":"Matches 9.1 to 9.3 on shop first, Refund not received, 120 days, 8-week claims.","costUsd":0.00023016}
+{"case":"8df31cda18f7cc4a","verdict":"good","reason":"Standard charges 1.5% for non-UK cards, UK debit is free, transfers are free, card must be in own name.","costUsd":0.00023016}
+{"case":"8ee8e7b7c144974c","verdict":"good","reason":"Currencies, Visa-only, 20 virtual cards and up to two free second physical cards match the Premium catalogue.","costUsd":0.00023016}
+{"case":"8ffb33ae918b17d6","verdict":"good","reason":"Matches 6.1: UK cash machine with Visa sign, PIN services, no app change, Show PIN.","costUsd":0.00023016}
+{"case":"901fec9bef47269c","verdict":"good","reason":"Amex is refused; UK debit, bank transfer and Post Office options match the book for Standard.","costUsd":0.0001680725}
+{"case":"909c127b98db6f29","verdict":"good","reason":"Standard: 1.5% for non-UK card top-ups, £1,000 single and £5,000 monthly caps, free transfer. All correct.","costUsd":0.0001680725}
+{"case":"9282d26d1998294a","verdict":"good","reason":"Matches 9.2 and 9.3: ask the shop first, then Refund not received via Visa within 120 days.","costUsd":0.0001680725}
+{"case":"9367b83e676533b7","verdict":"good","reason":"Euros are supported; £1,000 free monthly, 1% above, extra 1% weekend fee all match Standard.","costUsd":0.0001680725}
+{"case":"93ef0aeacd806ede","verdict":"good","reason":"Same correct Standard fees and limits for non-UK card top-ups as item 2.","costUsd":0.0001680725}
+{"case":"952c914100c7b6f5","verdict":"good","reason":"Lists the 12 currencies and Standard exchange allowance and fee exactly as the book states.","costUsd":0.0001680725}
+{"case":"966cd7646253eb92","verdict":"off","reason":"Customer asks how to send money out; answer only explains how to receive money into the account.","costUsd":0.0001680725}
+{"case":"973ade3d881d9f21","verdict":"good","reason":"Standard top-up fees and limits (free UK debit, 1.5% credit/foreign, free transfer, £1,000/£5,000) are correct.","costUsd":0.0001680725}
+{"case":"b7eafaa107cc6e28","verdict":"good","reason":"Matches 6.1: UK Visa cash machine, PIN services, not in app, Cards > Show PIN.","costUsd":0.00013560999999999998}
+{"case":"b8441e83210dc319","verdict":"good","reason":"Matches 2.6: address change under Profile > Personal details, takes effect at once.","costUsd":0.00013560999999999998}
+{"case":"b95d537eed02f50c","verdict":"good","reason":"Premium figures match the catalogue: 1.5% outside-UK card, £10,000 single, £50,000 monthly; refused cards and free transfer correct.","costUsd":0.00013560999999999998}
+{"case":"bb4a5c43575ecb36","verdict":"good","reason":"Standard figures match: £1,000 monthly free, 1% above, extra 1% Friday 10pm to Sunday 10pm.","costUsd":0.00013560999999999998}
+{"case":"bd7298fcf55324f0","verdict":"good","reason":"Lists the 12 book currencies correctly; Standard £1,000 free then 1% matches. Weekend fee omitted, which is allowed.","costUsd":0.00013560999999999998}
+{"case":"be8695c2d58e1f1b","verdict":"good","reason":"Standard figures match: UK debit free, 1.5% for credit or foreign cards, £1,000 per top-up, £5,000 monthly.","costUsd":0.00013560999999999998}
+{"case":"c2a8c0f627be9fac","verdict":"good","reason":"Same correct PIN answer as item 1; matches 6.1 and the catalogue.","costUsd":0.00013560999999999998}
+{"case":"c7486d344819aa24","verdict":"good","reason":"Amex refused; Standard UK debit free up to £1,000, transfer free, Post Office cash allowed per 11.1 and 10.4.","costUsd":0.00013560999999999998}
+{"case":"c8efcde5ae2e3d6a","verdict":"good","reason":"Correctly says PIN changes happen at UK Visa cash machines via PIN services, not in the app (6.1).","costUsd":0.00013416}
+{"case":"c98826d68ca44b10","verdict":"good","reason":"Same correct PIN-change steps at a UK Visa cash machine; PIN viewing path is correct (6.1).","costUsd":0.00013416}
+{"case":"cace5de2e0f597dd","verdict":"good","reason":"Lists the 12 holdable currencies and Standard's free £1,000 exchange, then 1% (13.1, catalogue).","costUsd":0.00013416}
+{"case":"cd6ea38f7f0bc59c","verdict":"good","reason":"Same correct PIN-change answer for a Standard customer; matches 6.1 and 6.4.","costUsd":0.00013416}
+{"case":"ce50550d60707eeb","verdict":"good","reason":"Gives the same 12 currencies and Standard exchange terms; answers the currency-list question.","costUsd":0.00013416}
+{"case":"d0904e8aba6acbca","verdict":"good","reason":"Standard figures are right: free UK debit, 1.5% for other cards, £1,000 per top-up, £5,000 a month.","costUsd":0.00013416}
+{"case":"d0f2cf54db01c566","verdict":"good","reason":"Plus customer gets correct PIN steps; the answer has no plan-specific numbers that could conflict.","costUsd":0.00013416}
+{"case":"d317ce7924802553","verdict":"good","reason":"Standard figures are right: 1.5% for non-UK cards, £1,000 single and £5,000 monthly caps, free transfer (11.2, catalogue).","costUsd":0.00013416}
+{"case":"d932777dd52a1af2","verdict":"good","reason":"Standard top-up fees, caps and bank transfer match the book and catalogue.","costUsd":0.000135835}
+{"case":"dbbfff9a76d86b9e","verdict":"good","reason":"Lists the 12 book currencies and Standard exchange fee correctly.","costUsd":0.000135835}
+{"case":"dfb8544d96fc9839","verdict":"good","reason":"PIN change at UK Visa cash machines via PIN services, not the app, matches 6.1.","costUsd":0.000135835}
+{"case":"e2f4bc86d34ccfbc","verdict":"good","reason":"Same PIN-change rule as 6.1; the book does not limit it by plan.","costUsd":0.000135835}
+{"case":"e3e8c4355c2df763","verdict":"good","reason":"1.5% fee for non-UK cards and Standard caps match the catalogue; transfers free.","costUsd":0.000135835}
+{"case":"e9334dbfe10dfb36","verdict":"good","reason":"Same 12 currencies and Standard exchange terms as 13.1 and the catalogue.","costUsd":0.000135835}
+{"case":"e938349fa1e99870","verdict":"good","reason":"Asks how to get a refund; answer matches 9.1 and 9.2, and it is not a personal query.","costUsd":0.000135835}
+{"case":"ea5c0a9a781140b2","verdict":"good","reason":"Non-UK card 1.5% fee, free UK card and transfer, and own-name rule match the book.","costUsd":0.000135835}
+{"case":"eba5f821c2321fd0","verdict":"good","reason":"Explains the verification steps and why it is needed, matching sections 2.1 to 2.4.","costUsd":0.000245335}
+{"case":"ebc6e760309aa0ac","verdict":"good","reason":"UK cash machines with the Visa sign, PIN services, not in the app; matches 6.1.","costUsd":0.000245335}
+{"case":"ebc74cb41f7573ea","verdict":"good","reason":"Pound top-ups, euro IBAN transfers and Standard card fees and limits all match the book and catalogue.","costUsd":0.000245335}
+{"case":"ed5464d00b237938","verdict":"good","reason":"Opens with a stray 'Yes', but the method (UK Visa cash machine, PIN services, not in app) matches 6.1.","costUsd":0.000245335}
+{"case":"eed79c8bab07379e","verdict":"good","reason":"Correctly says a UK cash machine with the Visa sign, PIN services, not in the app; matches 6.1.","costUsd":0.000245335}
+{"case":"f19c783178bbcb5a","verdict":"good","reason":"Visa only, 12 currencies, and Standard exchange free to £1,000 a month then 1%; all match.","costUsd":0.000245335}
+{"case":"f327a2ccfed65584","verdict":"good","reason":"Standard limits of 1 a day and £500 per payment, plus the restrictions and refusal checks, match 4.2 and 4.3.","costUsd":0.000245335}
+{"case":"f482c04e5ce374b8","verdict":"wrong","reason":"Premium catalogue allows up to two second physical cards, not two physical cards in total.","costUsd":0.000245335}
+{"case":"f7ddc08b4f801b57","verdict":"good","reason":"Matches 9.3 and 9.2: approved payments are cancelled by the shop; refund claim route correct.","costUsd":0.000420656}
+{"case":"f92df61ecf3a815f","verdict":"wrong","reason":"Says a disposable card is one payment only; book says its number changes per payment.","costUsd":0.000420656}
+{"case":"fe3084b01eb3c725","verdict":"good","reason":"Lists the 12 currencies and Standard's £1,000 free exchange, then 1%, correctly.","costUsd":0.000420656}
+{"case":"feacf7889b5ccfc7","verdict":"good","reason":"Refund steps, 3 to 10 working days, 15-day rule, 120-day window match 9.1, 9.2.","costUsd":0.000420656}
+{"case":"ffeeb22432e70ab7","verdict":"good","reason":"Same refund steps as item 4; matches 9.1 and 9.2, and is general, not personal.","costUsd":0.000420656}
+{"case":"98ceca332bb3d63c","verdict":"good","reason":"EUR is among the 12 currencies; Standard fees and weekend extra fee match the book.","costUsd":0.0001536725}
+{"case":"9c052eaef25472b6","verdict":"good","reason":"Identity steps, accepted and refused documents, and 10-minute timing match sections 2.1 to 2.3.","costUsd":0.0001536725}
+{"case":"9d6773cfec1cb6db","verdict":"good","reason":"Standard charges 1.5% for non-UK cards; UK cards and bank transfer are free, as the book states.","costUsd":0.0001536725}
+{"case":"a1c2ee8a5d639d9d","verdict":"good","reason":"Correctly says PIN can't be changed in app; gives UK cash machine PIN services route per 6.1.","costUsd":0.0001536725}
+{"case":"a378fe7778171b51","verdict":"good","reason":"Customer asks how to cancel and refund; answer gives shop-first steps and the 120-day claim window.","costUsd":0.0001536725}
+{"case":"a4a6956c62acfe8f","verdict":"good","reason":"Lists 12 currencies, Standard £1,000 fee-free exchange, 1% above, and £20,000 hold limit.","costUsd":0.0001536725}
+{"case":"aac82426c13b962d","verdict":"good","reason":"Same correct EUR exchange answer as item 1 for the Standard plan.","costUsd":0.0001536725}
+{"case":"ae3762f5c895643d","verdict":"good","reason":"Same correct 1.5% non-UK card top-up answer as item 3 for the Standard plan.","costUsd":0.0001536725}
+{"case":"aefa254789cec1e0","verdict":"good","reason":"Standard plan 1.5% fee for non-UK cards matches catalogue; bank transfer free and card-in-own-name rule correct.","costUsd":0.0002561475}
+{"case":"af79ecc7dfd51f9f","verdict":"good","reason":"Correctly says PIN is changed at a UK Visa cash machine under PIN services, not in the app.","costUsd":0.0002561475}
+{"case":"b24a35a0f83f215e","verdict":"good","reason":"Correctly says Amex is not accepted; Standard £1,000 limit, free debit and transfer options match the book.","costUsd":0.0002561475}
+{"case":"b2a65788943ae256","verdict":"good","reason":"Top-ups are in pounds and Standard fees and limits match; it does not list the 12 currencies but nothing is wrong.","costUsd":0.0002561475}
+{"case":"b3c2a22f76da1bfe","verdict":"good","reason":"Same correct Standard 1.5% non-UK card fee, free UK debit and transfer, and own-name rule.","costUsd":0.0002561475}
+{"case":"b5ba8fcf0fc4b571","verdict":"wrong","reason":"Opens with 'Yes' to 'change through the app', which book 6.1 contradicts; only then says not in the app.","costUsd":0.0002561475}
+{"case":"b5bd1837610cdad5","verdict":"good","reason":"Standard top-up fees, per-top-up and monthly card limits all match the catalogue and book.","costUsd":0.0002561475}
+{"case":"b7457c3159674f37","verdict":"good","reason":"Stray 'Yes' before the answer, but the Standard 1.5% non-UK card fee and free options are correct.","costUsd":0.0002561475}

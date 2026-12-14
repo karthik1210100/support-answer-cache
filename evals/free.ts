@@ -18,6 +18,11 @@ import { at, checkSetup, readLines, SETS } from "./sets.ts";
 const EXACT_ONLY = 2;
 const bench = await openBench();
 
+function average(usedRecords: boolean, tape: Tape) {
+  const costs = [...tape.answers.values()].filter((a) => a.used.length > 0 === usedRecords).map((a) => a.usage.costUsd);
+  return costs.reduce((a, b) => a + b, 0) / costs.length;
+}
+
 async function measure(tape: Tape) {
   const verdict = verdictsOf(tape, await readLines<Judged>(`recorded/verdicts-${tape.set}.jsonl`));
   const floors = [];
@@ -31,6 +36,8 @@ async function measure(tape: Tape) {
       floors, exactOnly: score(tape, await replay(bench, tape, EXACT_ONLY), verdict),
       withoutRepeats: score(tape, await replay(bench, tape, FLOOR, once), verdict),
       neededRecords: [...tape.answers.values()].filter((a) => a.used.length).length,
+      /** What an answer that read records costs, as a multiple of one that did not. */
+      personalCostRatio: average(true, tape) / average(false, tape),
       leaks: { fromRecords: fromRecords.length, visible: visible.length, otherPlan: otherPlan.length },
       /** The judge on the model's own general answers, with no cache involved: the error the cache starts from. */
       direct: { judged: direct.length, bad: direct.filter((v) => v.verdict !== "good").length },

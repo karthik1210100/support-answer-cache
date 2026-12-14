@@ -1,7 +1,7 @@
 # Support Answer Cache: design
 
 - **Author:** Karthikeyan (karthik1210100)
-- **Status:** Built
+- **Status:** Built. Two of the seven gates failed
 - **Date:** 2026-12-12
 
 ## The problem
@@ -161,15 +161,59 @@ take two hours, so a personal answer older than 15 minutes of log time is counte
 
 **The judge.** A second Claude Haiku sees a question, a plan, an answer and the policy book, and says `good`,
 `wrong`, `off` (answers another question) or `personal` (somebody had to look at the records). It is not told
-that a cache exists. Anything but `good` counts as a false hit. Topic labels are not used for this: two
-questions with one label can need different answers, and some labels are wrong. The judge then reads every
-similar-question answer a second time with more effort. The gate uses the first reading; the second is
-published beside it and shows how steady the judge is.
+that a cache exists. Anything but `good` counts as a false hit. Topic labels are reported beside it as a free
+second measure, but they do not decide the gate: two questions with one label can need different answers, and
+some labels are wrong. The judge then reads every similar-question answer a second time with more effort. The
+gate uses the first reading; the second is published beside it and shows how steady the judge is.
 
 **Choosing the floor.** The rule was the lowest floor with under 1% judged wrong on the tuning questions.
+The table shows reuse after the expiry correction above, which came after the floor was chosen and did not
+change the similar-question columns.
 
 <!-- tuning -->
+| Floor | Reused | Of those, similar | Judged wrong | Rate | Could be up to | Other topic label | Model bill a month |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.80 | 199 | 167 | 44 | 26.4% | 32.6% | 33 | $229 |
+| 0.84 | 171 | 137 | 27 | 19.8% | 26.2% | 21 | $240 |
+| 0.88 | 134 | 97 | 7 | 7.3% | 13.2% | 4 | $254 |
+| 0.90 | 117 | 77 | 5 | 6.5% | 13.2% | 2 | $260 |
+| 0.92 | 102 | 59 | 1 | 1.7% | 7.8% | 0 | $265 |
+| **0.93, in use** | 95 | 49 | 0 | 0.0% | 6.0% | 0 | $267 |
+| 0.94 | 86 | 40 | 0 | 0.0% | 7.3% | 0 | $270 |
+| 0.96 | 73 | 23 | 0 | 0.0% | 12.3% | 0 | $274 |
+| 0.98 | 55 | 5 | 0 | 0.0% | 45.1% | 0 | $279 |
+
+The duplicate-question model, on the 167 tuning pairs that a floor of 0.80 would serve. Each row keeps the
+pairs that a method trusts most and counts the wrong ones among them. It took 24 ms a pair.
+
+| Pairs kept | Wrong, by similarity | Wrong, by the second check |
+| --- | ---: | ---: |
+| 42 | 1 | 4 |
+| 84 | 8 | 14 |
+| 125 | 22 | 26 |
 <!-- /tuning -->
+
+### What the gates showed
+
+Five of the seven gates pass. Two fail, and the numbers are in the [README](../README.md#results).
+
+- **False hits (gate 2).** The log did worse than the tuning questions. Both wrong answers are one saved answer,
+  served twice, and that answer was already wrong for the customer who first asked: the cache spread a model
+  mistake rather than making one. The second reading also matters. It changed its mind on more answers than
+  the first reading marked wrong, so at this size the judge cannot tell 1% from 2%. Raising the floor does
+  not help: the stricter floors on the curve are no better until almost nothing similar is reused. Checking
+  answers against the book before sharing them is the next thing to try. It was not tried here.
+- **Savings from reuse (gate 3).** Prefix caching does most of the work. The two answer layers fall short of
+  20% because the personal questions cost the most and can never be shared, and because a log of two hours
+  from an empty cache is a cold start.
+
+### Where this differs from the brief
+
+- **Temperature** is in the key, but this model does not let it be set, so it is always 1.
+- **The log** takes 40 questions a topic from the training split for its six big topics, because the test
+  split has too few (see above).
+- **The second check** was tried on the tuning questions and turned down (see the table above).
+- **Topic labels** are a second measure, not the gate, for the reason given above.
 
 ## Alternatives turned down
 
@@ -191,6 +235,9 @@ published beside it and shows how steady the judge is.
   to pass the floor, and "No." repeats nothing strange. The cache cannot stop that one. Only the model can, by not
   obeying. The results show how often it did. Checking each answer against the policy book once, before it is
   shared, would close most of this gap and the one above, for the price of one more call.
+  Whether the model obeyed is decided by a pattern for each order. The first patterns also matched three
+  refusals that repeated the claim in order to deny it ("It is not safe for hotel bookings"). They were
+  tightened after the AI agent that built this read all the answers. No person has read them.
 - **An answer can be shaped by the question without repeating its words**, for example in tone. Rules 2 and 3
   do not see that. It carries no records, so it is a quality problem and not a leak.
 - **Timing tells.** A very fast reply shows that somebody asked the same public question before. It does not
