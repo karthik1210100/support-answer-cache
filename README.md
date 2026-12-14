@@ -128,6 +128,9 @@ Recording and judging cost $1.50, plus a few cents of pilot runs that were not s
   same fail with a higher rate. No person has checked its verdicts.
 - The bill is the list price of Claude Haiku. It includes about 600 tokens a call that the Claude CLI adds. It
   leaves out the server that runs Redis.
+- The model still thought. The CLI was run with `MAX_THINKING_TOKENS=0`, but in the 642 answers that read no
+  records, 84% of the output tokens are not in the answer (counting 4 characters a token). The bill
+  and the waits above include that thinking, with and without the cache alike.
 - Haiku is cheap, so the dollars are small. The percentages matter more, and they matter on a dearer model.
 
 ## What still goes wrong

@@ -8,7 +8,7 @@ import type { Model } from "./model.ts";
  * ANTHROPIC_API_KEY. The CLI gets no tools, no settings and an empty folder. It still adds a short note about
  * the machine to every request, after the system prompt, so the model sees slightly more than it is given here.
  */
-/** The CLI this was recorded with, and how it is run. MAX_THINKING_TOKENS=0 switches thinking off. */
+/** The CLI this was recorded with, and how it is run. MAX_THINKING_TOKENS=0 was meant to switch thinking off; it did not (see README). */
 export const CLI = { version: "2.1.346", env: { MAX_THINKING_TOKENS: "0" } };
 
 export function claudeCli(model: string, effort: string): Model {
