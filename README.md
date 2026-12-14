@@ -1,6 +1,7 @@
 # Support Answer Cache
 
-A cache for an AI support assistant that cuts the bill and never hands one customer another customer's data.
+A cache for an AI support assistant that cuts the bill, built so that it never hands one customer another
+customer's data.
 
 Customers ask the same things all day in different words, and a company pays a model for every answer. The
 obvious fix is to save each answer under its question. Then two people ask "where is my card?", and the second
@@ -23,9 +24,9 @@ public text are shared, and only if they repeat nothing personal that the custom
 
 Three layers save money:
 
-1. **Same question.** Same words, same plan: the saved answer, in about a millisecond.
-2. **Similar question.** A small model on the same machine measures how alike two questions are. Above a set level,
-   and with the same numbers in both, the saved answer is used.
+1. **Same question.** Same words, same plan: the saved answer, in a few milliseconds.
+2. **Similar question.** A small model on the same machine measures how alike two questions are. Above a level chosen
+   on separate questions, and with the same numbers in both, the saved answer is used.
 3. **Prefix caching.** The long policy book comes first in every request, so the model provider charges a
    tenth for it.
 
