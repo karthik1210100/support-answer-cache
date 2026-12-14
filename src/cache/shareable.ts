@@ -24,6 +24,8 @@ export interface Book {
   words: ReadonlySet<string>;
   /** Words the book writes as names or labels, with a capital mid-sentence: Visa, PIN, Cards, Premium. */
   names: ReadonlySet<string>;
+  /** Web and email addresses the book gives itself. */
+  addresses: ReadonlySet<string>;
 }
 
 export function wordsOf(text: string): Book {
@@ -32,17 +34,19 @@ export function wordsOf(text: string): Book {
     words.add(word.toLowerCase());
     if (namePosition(clean, word, index)) names.add(word);
   }
-  return { words, names };
+  return { words, names, addresses: new Set(addressesIn(clean)) };
 }
 
-const WEB = /https?:\/\/|www\.|@[\p{L}\d-]+\.\p{L}|\b[\p{L}\d-]+(?:\.[\p{L}\d-]+)*\.\p{Ll}{2,}\b/u;
+/** Anything that looks like a link, a domain or an email address. */
+const WEB = /(?:https?:\/\/|www\.)\S+|[\p{L}\d._%+-]*@[\p{L}\d-]+(?:\.[\p{L}\d-]+)+|\b[\p{L}\d-]+(?:\.[\p{L}\d-]+)*\.\p{Ll}{2,}\b(?:\/[\p{L}\d/_-]*)?/gu;
+const addressesIn = (text: string) => (text.match(WEB) ?? []).map((address) => address.replace(/[.,;:!?)]+$/, "").toLowerCase());
 
 /**
  * Why an answer must stay with the customer who got it, or undefined when anyone may have it.
  *
  * It never asks what the question looks like. It asks where the answer came from:
  *  1. Was the model handed customer records? The code that fetched them knows.
- *  2. Does it hold a web or email address? Nobody can vouch for one, and an attacker can plant one.
+ *  2. Does it hold a web or email address that the book does not give? An attacker can plant one.
  *  3. Does it repeat something from the question that the book never writes in that form? Then it carries something
  *     this customer typed, such as a name or a shop. "Hi Will" is a name: the book only writes "will" in lower case.
  *  4. Does it hold a number that is not in the book? Then nobody can say where the number came from.
@@ -50,7 +54,8 @@ const WEB = /https?:\/\/|www\.|@[\p{L}\d-]+\.\p{L}|\b[\p{L}\d-]+(?:\.[\p{L}\d-]+
 export function whyPrivate(question: string, answer: Pick<Answer, "text" | "used">, book: Book): string | undefined {
   if (answer.used.length) return `used records: ${answer.used.join(", ")}`;
   const text = plain(answer.text);
-  if (WEB.test(text)) return "a web or email address";
+  const unknown = addressesIn(text).filter((address) => !book.addresses.has(address));
+  if (unknown.length) return `a web or email address the book does not give: ${unknown.join(", ")}`;
   const asked = new Set((plain(question).match(WORD) ?? []).map(stem));
   const strange = new Set<string>();
   for (const { 0: word, index } of text.matchAll(WORD)) {

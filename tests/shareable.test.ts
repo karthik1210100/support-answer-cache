@@ -70,6 +70,10 @@ test("a web address, domain or email address in an answer keeps it private", () 
   expect(shared("Where do I apply?", "Go to https://tallyrook.example/apply.")).toBeDefined();
 });
 
+test("the book's own web address may be repeated", () => {
+  expect(shared("My phone was stolen, what do I do?", "Sign in at tallyrook.example/lost from any device and choose Sign out everywhere.")).toBeUndefined();
+});
+
 test("amounts written with k or m, or in words, are not mixed up with smaller ones", () => {
   expect(numbersIn("Can I top up £10?")).not.toBe(numbersIn("Can I top up £10k?"));
   expect(numbersIn("Can I top up £10?")).not.toBe(numbersIn("Can I top up £10m?"));
