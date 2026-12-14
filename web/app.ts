@@ -79,19 +79,33 @@ function dial({ floors, floor: current }: Live) {
     wrong.mark(index);
     $("wrong-title").textContent = f.wrong.length ? `Wrong answers at ${input.value}%` : `No wrong answers found at ${input.value}%`;
     $("sample").textContent = `${f.similar.bad} of the ${f.similar.served} answers given to a similar question did not fit. From this few, the true rate could be as high as ${(Math.ceil(1000 * f.similar.upper - 1e-9) / 10).toFixed(1)}%.`;
-    $("wrong").replaceChildren(...f.wrong.slice(0, all ? undefined : SHOWN).map((w) => el("li", {},
-      el("dl", {},
-        el("dt", {}, "A customer asked"), el("dd", {}, `“${w.asked}”`),
-        el("dt", {}, w.matched === w.asked ? "They got the saved answer to the same words" : "They got the saved answer to"), el("dd", {}, w.matched === w.asked ? "" : `“${w.matched}”`),
-        el("dt", {}, "Which said"), el("dd", {}, w.answer),
-        el("dt", {}, "Why it does not fit"), el("dd", { class: "why" }, w.reason)))));
-    $("more").hidden = all || f.wrong.length <= SHOWN;
-    $("more").textContent = `Show all ${f.wrong.length}`;
+    $("wrong").replaceChildren(...f.wrong.slice(0, all ? undefined : SHOWN).map(entry));
+    // The button stays where it is and changes its words, so keyboard focus is not lost.
+    $("more").hidden = f.wrong.length <= SHOWN;
+    $("more").textContent = all ? "Show fewer" : `Show all ${f.wrong.length}`;
+    $("more").setAttribute("aria-expanded", String(all));
   }
   input.value = String(Math.round(current * 100));
   input.addEventListener("input", () => { all = false; show(); });
-  $("more").addEventListener("click", () => { all = true; show(); });
+  $("more").addEventListener("click", () => { all = !all; show(); });
   show();
+}
+
+/** The judge's second reading, at the setting in use only. The pass mark was set on the first reading. */
+function second({ second, floor }: Live) {
+  const upper = (Math.ceil(1000 * second.upper - 1e-9) / 10).toFixed(1);
+  $("second-text").textContent = `The judge read the ${second.read} answers given to a similar question at ${Math.round(floor * 100)}% once more, with more effort. `
+    + `This time it marked ${second.bad} as not fitting, so the true rate could be as high as ${upper}%. The pass mark was decided before the results, on the first reading, so the result above stays with that one. `
+    + (second.onlyHere.length ? "Only the second reading marked these:" : "");
+  $("second-wrong").replaceChildren(...second.onlyHere.map(entry));
+}
+
+function entry(w: Live["floors"][number]["wrong"][number]) {
+  return el("li", {}, el("dl", {},
+    el("dt", {}, "A customer asked"), el("dd", {}, `“${w.asked}”`),
+    el("dt", {}, "They got the saved answer to"), el("dd", {}, w.matched === w.asked ? "the same words, from another customer" : `“${w.matched}”`),
+    el("dt", {}, "Which said"), el("dd", {}, w.answer),
+    el("dt", {}, "Why it does not fit"), el("dd", { class: "why" }, w.reason)));
 }
 
 const WIDTH = 320, HEIGHT = 150, LEFT = 34, RIGHT = 12, TOP = 14, BOTTOM = 24, STEP = (WIDTH - LEFT - RIGHT) / 19;
@@ -132,7 +146,8 @@ function chart(title: string, unit: string, values: number[], kind: string) {
 
 function trap({ naive }: Live) {
   const { example } = naive;
-  $("trap-text").textContent = `A simpler cache saves every answer under the question and nothing else. We ran one on the same questions. ${count(naive.fromRecords)} of ${count(naive.questions)} answers were written from another customer's records, and ${count(naive.customers)} customers received one. One of them:`;
+  $("trap-text").textContent = `A simpler cache saves every answer under the question and nothing else. We ran one on the same ${count(naive.questions)} questions. `
+    + `Reusing answers only for the same words, ${count(naive.identical)} answers written from another customer's records were sent out. Reusing them for similar questions too, as this cache does, ${count(naive.fromRecords)} were, to ${count(naive.customers)} customers. One of them:`;
   $("trap-example").replaceChildren(el("dl", {},
     el("dt", {}, `${example.asker} asked`), el("dd", {}, `“${example.asked}”`),
     el("dt", {}, `and was sent the answer written for ${example.owner}`), el("dd", { class: "why" }, example.answer)));
@@ -140,5 +155,5 @@ function trap({ naive }: Live) {
 
 account(data as Live);
 // The live server has no test results until `bun run demo` has built them.
-if (data.floors) { dial(data as Live); trap(data as Live); } else { $("dial-section").hidden = true; $("trap-section").hidden = true; }
+if (data.floors) { dial(data as Live); second(data as Live); trap(data as Live); } else { $("dial-section").hidden = true; $("trap-section").hidden = true; }
 export {};

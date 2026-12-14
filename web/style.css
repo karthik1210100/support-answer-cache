@@ -55,8 +55,8 @@ figure { margin: 0; }
 figcaption { margin-bottom: .25rem; color: var(--soft); font-size: .9rem; }
 figcaption strong { color: var(--ink); }
 svg { display: block; width: 100%; height: auto; touch-action: pan-y; cursor: ew-resize; }
-svg text { fill: var(--soft); font: 11px system-ui, sans-serif; font-variant-numeric: tabular-nums; }
-svg .value { fill: var(--ink); font-size: 13px; font-weight: 700; }
+svg text { fill: var(--soft); font: 13px system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+svg .value { fill: var(--ink); font-size: 15px; font-weight: 700; }
 .grid { stroke: var(--grid); }
 .rule { stroke: var(--soft); }
 .line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
