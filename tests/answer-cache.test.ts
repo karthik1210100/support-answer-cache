@@ -24,10 +24,19 @@ const embed = async (text: string) => {
 
 const SETUP = { model: "model-a", temperature: 1, tools: ["card"], prompt: "Be kind." };
 const BOOK = "Delivery takes 5 to 7 working days. Yes, you can top up. Your card is on its way.";
-const make = (over: { setup?: object; url?: string; embed?: typeof embed; sharedTtlMs?: number; ownTtlMs?: number } = {}) =>
-  new AnswerCache(new Store(over.url ?? redis.url, 200), over.embed ?? embed, {
-    setup: over.setup ?? SETUP, book: BOOK, floor: 0.95, sharedTtlMs: over.sharedTtlMs ?? 60_000, ownTtlMs: over.ownTtlMs ?? 60_000,
+/** A cache whose `ask` also waits for the save, so that each step of a test sees the one before it. */
+function make(over: { setup?: object; url?: string; embed?: typeof embed; sharedTtlMs?: number; ownTtlMs?: number } = {}) {
+  const cache = new AnswerCache(new Store(over.url ?? redis.url, 200), over.embed ?? embed, {
+    setup: over.setup ?? SETUP, book: BOOK, floor: 0.95, sharedTtlMs: over.sharedTtlMs ?? 60_000, ownTtlMs: over.ownTtlMs ?? 60_000, lookupMs: 1_000,
   });
+  const ask = cache.ask.bind(cache);
+  cache.ask = async (question, compute) => {
+    const served = await ask(question, compute);
+    await cache.saved();
+    return served;
+  };
+  return cache;
+}
 
 const usage = { input: 1, cacheWrite: 0, cacheRead: 0, output: 1, costUsd: 0.001, ms: 900 };
 const says = (text: string, used: RecordKind[] = [], answered = true): Answer => ({ text, used, answered, usage });
@@ -74,7 +83,7 @@ test("an answer that was being written while the records changed is never served
 
 test("a crowd that asks the same new public question at the very same instant costs one model call", async () => {
   const store = { epoch: async () => "e", getOwn: async () => undefined, getShared: async () => undefined, nearest: async () => [], putShared: async () => {}, remember: async () => {} };
-  const cache = new AnswerCache(store as unknown as Store, embed, { setup: SETUP, book: BOOK, floor: 0.95, sharedTtlMs: 60_000, ownTtlMs: 60_000 });
+  const cache = new AnswerCache(store as unknown as Store, embed, { setup: SETUP, book: BOOK, floor: 0.95, sharedTtlMs: 60_000, ownTtlMs: 60_000, lookupMs: 1_000 });
   let calls = 0;
   const crowd = Array.from({ length: 10 }, (_, i) => cache.ask(by(`c${i}`, "How long does delivery take?"), async () => { calls++; await Bun.sleep(5); return says(PUBLIC); }));
   await Promise.all(crowd);

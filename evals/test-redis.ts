@@ -2,13 +2,13 @@
  * A Redis for tests and replays, started here on a free port. CI names one in THROWAWAY_REDIS_URL instead. It is not
  * called REDIS_URL, because tests empty it, and that name may point at a real one.
  */
-export async function testRedis() {
+export async function testRedis(settings: string[] = []) {
   const given = process.env.THROWAWAY_REDIS_URL;
-  if (given) return { url: given, stop: () => {} };
+  if (given && !settings.length) return { url: given, stop: () => {} };
   const holder = Bun.listen({ hostname: "127.0.0.1", port: 0, socket: { data() {} } });
   const port = holder.port;
   holder.stop(true);
-  const child = Bun.spawn(["redis-server", "--port", String(port), "--bind", "127.0.0.1", "--save", "", "--appendonly", "no"], { stdout: "pipe", stderr: "ignore" });
+  const child = Bun.spawn(["redis-server", "--port", String(port), "--bind", "127.0.0.1", "--save", "", "--appendonly", "no", ...settings], { stdout: "pipe", stderr: "ignore" });
   process.on("exit", () => child.kill()); // also after a crash
   const decoder = new TextDecoder();
   let log = "";

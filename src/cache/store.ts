@@ -75,9 +75,8 @@ export class Store {
   }
 
   async putOwn(customer: string, epoch: string, id: string, saved: Saved, ttlMs: number) {
-    const key = `${OWN}${customer}:${epoch}`;
-    await this.#send("HSET", key, id, JSON.stringify(saved));
-    await this.#send("HPEXPIRE", key, String(ttlMs), "FIELDS", "1", id);
+    // One command, so the answer and its expiry are written together or not at all (Redis 8).
+    await this.#send("HSETEX", `${OWN}${customer}:${epoch}`, "PX", String(ttlMs), "FIELDS", "1", id, JSON.stringify(saved));
   }
 
   /** Remembers where a question lies, and whether its answer needed records. Never the question itself. */

@@ -62,7 +62,7 @@ export type Bench = Awaited<ReturnType<typeof openBench>>;
 
 /** A floor above 1 switches similar questions off. */
 export const cacheFor = (bench: Bench, embed: Embed, floor: number, setup: object = SETUP) =>
-  new AnswerCache(bench.store, embed, { setup, book: SYSTEM, floor, sharedTtlMs: SHARED_TTL_MS, ownTtlMs: OWN_TTL_MS });
+  new AnswerCache(bench.store, embed, { setup, book: SYSTEM, floor, sharedTtlMs: SHARED_TTL_MS, ownTtlMs: OWN_TTL_MS, lookupMs: 60_000 });
 
 /** 400,000 questions a month is one every 6.5 seconds. */
 const MS_PER_QUESTION = (30 * 86_400_000) / 400_000;
@@ -80,6 +80,7 @@ export async function run(cache: AnswerCache, tape: Tape, log = tape.log): Promi
     const start = performance.now();
     const served = await cache.ask({ text: q.text, customer: q.customer, plan: planOf(q) }, async () => tape.answers.get(q.id)!);
     const cacheMs = performance.now() - start;
+    await cache.saved(); // the next question must see this one's answer, as it would after a few seconds live
     if (served.source === "model" && !author.has(served.text)) author.set(served.text, q.id);
     const from = served.source === "model" ? q.id : author.get(served.text) ?? -1;
     if (tooOld(served, q.id, from)) rows.push({ id: q.id, source: "model", from: q.id, cacheMs });

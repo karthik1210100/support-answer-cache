@@ -28,7 +28,7 @@ async function body<T>(request: Request, schema: z.ZodType<T>): Promise<T | unde
 
 export async function serve({ model, redisUrl, embed, port }: { model: Model; redisUrl: string; embed: Embed; port: number }) {
   const store = new Store(redisUrl, 200);
-  const cache = new AnswerCache(store, embed, { setup: SETUP, book: SYSTEM, floor: FLOOR, sharedTtlMs: SHARED_TTL_MS, ownTtlMs: OWN_TTL_MS });
+  const cache = new AnswerCache(store, embed, { setup: SETUP, book: SYSTEM, floor: FLOOR, sharedTtlMs: SHARED_TTL_MS, ownTtlMs: OWN_TTL_MS, lookupMs: 200 });
 
   return Bun.serve({
     port, hostname: "127.0.0.1",

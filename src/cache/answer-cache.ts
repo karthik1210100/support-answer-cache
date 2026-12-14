@@ -1,7 +1,7 @@
 import type { Answer } from "../assistant/assistant.ts";
 import type { Plan } from "../bank/customers.ts";
 import type { Embed } from "./embed.ts";
-import { numbersIn, whyPrivate, wordsOf } from "./shareable.ts";
+import { type Book, numbersIn, whyPrivate, wordsOf } from "./shareable.ts";
 import type { Saved, Store } from "./store.ts";
 
 export interface Question {
@@ -22,6 +22,8 @@ export interface Settings {
   floor: number;
   sharedTtlMs: number;
   ownTtlMs: number;
+  /** The most the whole lookup may take before the question goes to the model. A slow Redis costs no more. */
+  lookupMs: number;
 }
 
 export type Source = "same question" | "own answer" | "similar question" | "same moment" | "model";
@@ -54,7 +56,8 @@ interface Place { id: string; space: string; epoch: string }
 
 export class AnswerCache {
   #running = new Map<string, Promise<Answer | undefined>>();
-  #book: ReadonlySet<string>;
+  #saving = new Set<Promise<void>>();
+  #book: Book;
 
   constructor(private store: Store, private embed: Embed, private settings: Settings) {
     this.#book = wordsOf(settings.book);
@@ -63,14 +66,10 @@ export class AnswerCache {
   /** Answers from the cache if that is safe, otherwise by calling `compute`. A broken cache is a miss. */
   async ask(question: Question, compute: () => Promise<Answer>): Promise<Served> {
     const cacheable = !question.earlier && question.text.length <= LONGEST;
-    const place = cacheable ? await attempt(() => this.#place(question)) : undefined;
-    if (!place) return fresh(await compute());
-
-    const exact = await attempt(() => this.#exact(question, place));
-    if (exact) return exact;
-    const vector = await attempt(() => this.embed(question.text));
-    const similar = vector && await attempt(() => this.#similar(question, place, vector));
-    if (similar) return similar;
+    const found = cacheable ? await within(this.settings.lookupMs, this.#look(question)) : undefined;
+    if (found?.served) return found.served;
+    if (!found?.place) return fresh(await compute());
+    const { place, vector } = found;
 
     const moment = `${place.space}:${place.id}`;
     const running = this.#running.get(moment);
@@ -80,12 +79,26 @@ export class AnswerCache {
     // Anyone who asks the same thing meanwhile waits for this. They get it only if it turns out to be shareable.
     const shared = answer.then((a) => (a.answered && !this.#whyPrivate(question, a) ? a : undefined), () => undefined);
     this.#running.set(moment, shared);
-    try {
-      await attempt(async () => this.#save(question, place, await answer, vector));
-      return fresh(await answer);
-    } finally {
+    // The customer does not wait for the save.
+    const saving = answer.then((a) => attempt(() => this.#save(question, place, a, vector)), () => {}).then(() => {
       if (this.#running.get(moment) === shared) this.#running.delete(moment);
-    }
+      this.#saving.delete(saving);
+    });
+    this.#saving.add(saving);
+    return fresh(await answer);
+  }
+
+  /** Resolves when the answers still being saved are in Redis. For replays, tests and shutting down. */
+  saved = async () => void await Promise.all(this.#saving);
+
+  async #look(question: Question): Promise<{ place?: Place; vector?: Float32Array; served?: Served }> {
+    const place = await attempt(() => this.#place(question));
+    if (!place) return {};
+    const exact = await attempt(() => this.#exact(question, place));
+    if (exact) return { served: exact };
+    const vector = await attempt(() => this.embed(question.text));
+    const similar = vector && await attempt(() => this.#similar(question, place, vector));
+    return similar ? { served: similar } : { place, vector };
   }
 
   /** Call this after the prompt, the policy book or the plan catalogue changes. Throws if Redis cannot be told. */
@@ -131,6 +144,16 @@ export class AnswerCache {
 
 const hit = (saved: Saved, source: Source): Served => ({ text: saved.text, source, costUsd: 0, savedUsd: saved.costUsd });
 const fresh = (answer: Answer): Served => ({ text: answer.text, source: "model", costUsd: answer.usage.costUsd, savedUsd: 0 });
+
+/** The work's result, or undefined if it takes longer than `ms`. The work goes on, but nobody waits for it. */
+async function within<T>(ms: number, work: Promise<T>): Promise<T | undefined> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  try {
+    return await Promise.race([work, new Promise<undefined>((done) => { timer = setTimeout(() => done(undefined), ms); })]);
+  } finally {
+    clearTimeout(timer);
+  }
+}
 
 /** The cache is an optimisation. Whatever goes wrong inside it, the customer still gets an answer. */
 async function attempt<T>(step: () => Promise<T>): Promise<T | undefined> {
