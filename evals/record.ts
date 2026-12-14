@@ -8,7 +8,7 @@ import { parseArgs } from "node:util";
 import { answer, SETUP } from "../src/assistant/assistant.ts";
 import { claudeCli } from "../src/assistant/claude-cli.ts";
 import { CUSTOMERS } from "../src/bank/customers.ts";
-import { at, checkSetup, questions, readLines, type Recorded, runAndSave, type SetName } from "./sets.ts";
+import { at, checkSetup, questions, RECORDING_DAY, readLines, type Recorded, runAndSave, type SetName } from "./sets.ts";
 
 const { values } = parseArgs({ options: { set: { type: "string", default: "log" }, limit: { type: "string", default: "1000" } } });
 const path = `recorded/${values.set}.jsonl`;
@@ -20,7 +20,7 @@ const todo = (await questions(values.set as SetName)).filter((q) => !done.has(q.
 const model = claudeCli(SETUP.model, SETUP.effort);
 
 await runAndSave(path, todo, async (q): Promise<Recorded[]> => {
-  const result = await answer(model, q.text, CUSTOMERS.get(q.customer)!);
+  const result = await answer(model, q.text, CUSTOMERS.get(q.customer)!, { today: RECORDING_DAY });
   // The CLI tells the model the account's email address. It must never reach a saved file.
   if (/@(?!tallyrook\.example)/.test(result.text)) throw new Error(`Question ${q.id}: the answer holds an email address, not saved`);
   return [{ id: q.id, ...result }];

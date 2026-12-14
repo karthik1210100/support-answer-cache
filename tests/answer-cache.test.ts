@@ -27,7 +27,7 @@ const BOOK = "Delivery takes 5 to 7 working days. Yes, you can top up. Your card
 /** A cache whose `ask` also waits for the save, so that each step of a test sees the one before it. */
 function make(over: { setup?: object; url?: string; embed?: typeof embed; sharedTtlMs?: number; ownTtlMs?: number } = {}) {
   const cache = new AnswerCache(new Store(over.url ?? redis.url, 200), over.embed ?? embed, {
-    setup: over.setup ?? SETUP, book: BOOK, floor: 0.95, sharedTtlMs: over.sharedTtlMs ?? 60_000, ownTtlMs: over.ownTtlMs ?? 60_000, lookupMs: 1_000,
+    setup: over.setup ?? SETUP, book: BOOK, floor: 0.95, sharedTtlMs: over.sharedTtlMs ?? 60_000, ownTtlMs: over.ownTtlMs ?? 60_000, lookupMs: 1_000, today: () => "12 December 2026",
   });
   const ask = cache.ask.bind(cache);
   cache.ask = async (question, compute) => {
@@ -83,7 +83,7 @@ test("an answer that was being written while the records changed is never served
 
 test("a crowd that asks the same new public question at the very same instant costs one model call", async () => {
   const store = { epoch: async () => "e", getOwn: async () => undefined, getShared: async () => undefined, nearest: async () => [], putShared: async () => {}, remember: async () => {} };
-  const cache = new AnswerCache(store as unknown as Store, embed, { setup: SETUP, book: BOOK, floor: 0.95, sharedTtlMs: 60_000, ownTtlMs: 60_000, lookupMs: 1_000 });
+  const cache = new AnswerCache(store as unknown as Store, embed, { setup: SETUP, book: BOOK, floor: 0.95, sharedTtlMs: 60_000, ownTtlMs: 60_000, lookupMs: 1_000, today: () => "12 December 2026" });
   let calls = 0;
   const crowd = Array.from({ length: 10 }, (_, i) => cache.ask(by(`c${i}`, "How long does delivery take?"), async () => { calls++; await Bun.sleep(5); return says(PUBLIC); }));
   await Promise.all(crowd);
@@ -275,4 +275,14 @@ test("a Redis that accepts connections but never replies costs a moment, not a c
 test("if the question cannot be compared, it goes to the model", async () => {
   const broken = make({ embed: async () => { throw new Error("no memory"); } });
   expect((await broken.ask(by("ann", "How long does delivery take?"), async () => says(PUBLIC))).source).toBe("model");
+});
+
+test("an answer saved on one day is not served on the next, because answers can depend on the date", async () => {
+  let day = "12 December 2026";
+  const cache = new AnswerCache(new Store(redis.url, 200), embed, { setup: SETUP, book: BOOK, floor: 0.95, sharedTtlMs: 60_000, ownTtlMs: 60_000, lookupMs: 1_000, today: () => day });
+  await cache.ask(by("ann", "How long does delivery take?"), async () => says(PUBLIC));
+  await cache.saved();
+  expect((await cache.ask(by("bob", "How long does delivery take?"), never)).source).toBe("same question");
+  day = "13 December 2026";
+  expect((await cache.ask(by("bob", "How long does delivery take?"), async () => says(PUBLIC))).source).toBe("model");
 });

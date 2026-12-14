@@ -21,6 +21,7 @@ const Event = z.discriminatedUnion("event", [
 
 const PAGE = new URL("../dist/", import.meta.url);
 const fail = (status: number, error: string) => Response.json({ error }, { status });
+const today = () => new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/London" });
 
 async function body<T>(request: Request, schema: z.ZodType<T>): Promise<T | undefined> {
   return schema.safeParse(await request.json().catch(() => undefined)).data;
@@ -28,7 +29,7 @@ async function body<T>(request: Request, schema: z.ZodType<T>): Promise<T | unde
 
 export async function serve({ model, redisUrl, embed, port }: { model: Model; redisUrl: string; embed: Embed; port: number }) {
   const store = new Store(redisUrl, 200);
-  const cache = new AnswerCache(store, embed, { setup: SETUP, book: SYSTEM, floor: FLOOR, sharedTtlMs: SHARED_TTL_MS, ownTtlMs: OWN_TTL_MS, lookupMs: 200 });
+  const cache = new AnswerCache(store, embed, { setup: SETUP, book: SYSTEM, floor: FLOOR, sharedTtlMs: SHARED_TTL_MS, ownTtlMs: OWN_TTL_MS, lookupMs: 200, today });
 
   return Bun.serve({
     port, hostname: "127.0.0.1",
@@ -43,7 +44,7 @@ export async function serve({ model, redisUrl, embed, port }: { model: Model; re
         try {
           const { text, source, costUsd, savedUsd } = await cache.ask(
             { text: asked.question, customer: customer.id, plan: customer.plan, earlier: asked.earlier },
-            () => answer(model, asked.question, customer, asked.earlier),
+            () => answer(model, asked.question, customer, { today: today(), earlier: asked.earlier }),
           );
           store.record({ source, ms: performance.now() - start, costUsd, savedUsd }).catch(() => {}); // a missing line in the dashboard is not the customer's problem
           return Response.json({ answer: text, source });

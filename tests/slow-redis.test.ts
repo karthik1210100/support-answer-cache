@@ -30,7 +30,7 @@ const usage = { input: 1, cacheWrite: 0, cacheRead: 0, output: 1, costUsd: 0.001
 const model = async () => ({ text: "Fine.", used: [], answered: true, usage });
 const near = (n: number) => new Float32Array([Math.cos(n / 1000), Math.sin(n / 1000)]);
 const cache = new AnswerCache(store, async (text) => near(Number(text.split(" ").at(-1))), {
-  setup: {}, book: "Fine.", floor: 0.9, sharedTtlMs: 60_000, ownTtlMs: 60_000, lookupMs: 200,
+  setup: {}, book: "Fine.", floor: 0.9, sharedTtlMs: 60_000, ownTtlMs: 60_000, lookupMs: 200, today: () => "12 December 2026",
 });
 const timed = async (text: string) => {
   const start = performance.now();

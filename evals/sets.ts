@@ -3,6 +3,9 @@ import { type Answer, SETUP } from "../src/assistant/assistant.ts";
 import type { Logged } from "./make-sets.ts";
 
 export const SETS = ["tuning", "log"] as const;
+
+/** The day the answers were recorded. Replays keep it, as the model was told it. */
+export const RECORDING_DAY = "12 December 2026";
 export type SetName = (typeof SETS)[number];
 export type Recorded = Answer & { id: number };
 

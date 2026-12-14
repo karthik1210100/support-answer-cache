@@ -24,6 +24,8 @@ export interface Settings {
   ownTtlMs: number;
   /** The most the whole lookup may take before the question goes to the model. A slow Redis costs no more. */
   lookupMs: number;
+  /** Today's date, as the model is told it. It is in the key, so no answer outlives the day it was written. */
+  today: () => string;
 }
 
 export type Source = "same question" | "own answer" | "similar question" | "same moment" | "model";
@@ -112,7 +114,7 @@ export class AnswerCache {
   /** Read before the answer is written, so an answer that was overtaken by a change is saved where nobody looks. */
   async #place({ text, customer, plan }: Question): Promise<Place> {
     const [all, own] = await Promise.all([this.store.epoch("all"), this.store.epoch(customer)]);
-    return { id: questionId(text), space: `${all}:${hash(this.settings.setup, plan)}`, epoch: own };
+    return { id: questionId(text), space: `${all}:${hash(this.settings.setup, plan, this.settings.today())}`, epoch: own };
   }
 
   async #exact({ customer }: Question, { id, space, epoch }: Place): Promise<Served | undefined> {

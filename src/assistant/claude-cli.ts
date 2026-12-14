@@ -8,16 +8,25 @@ import type { Model } from "./model.ts";
  * ANTHROPIC_API_KEY. The CLI gets no tools, no settings and an empty folder. It still adds a short note about
  * the machine to every request, after the system prompt, so the model sees slightly more than it is given here.
  */
-export function claudeCli(model: string, effort: string, env: Record<string, string> = {}): Model {
+/** The CLI this was recorded with, and how it is run. MAX_THINKING_TOKENS=0 switches thinking off. */
+export const CLI = { version: "2.1.346", env: { MAX_THINKING_TOKENS: "0" } };
+
+export function claudeCli(model: string, effort: string): Model {
   const cwd = mkdtempSync(join(tmpdir(), "support-"));
+  let checked = false;
   return {
     async ask(system, message, schema) {
+      if (!checked) {
+        const installed = Bun.spawnSync(["claude", "--version"]).stdout.toString().trim();
+        if (!installed.startsWith(CLI.version)) throw new Error(`The Claude CLI is ${installed}, not ${CLI.version}. Set CLI.version, which also empties the cache`);
+        checked = true;
+      }
       const child = Bun.spawn([
         "claude", "-p", "--model", model, "--effort", effort, "--system-prompt", system,
         "--json-schema", JSON.stringify(schema), "--output-format", "json", "--tools", "", "--setting-sources", "",
         "--strict-mcp-config", "--disable-slash-commands", "--no-session-persistence",
       ], {
-        cwd, env: { ...process.env, MAX_THINKING_TOKENS: "0", ...env },
+        cwd, env: { ...process.env, ...CLI.env },
         stdin: new Blob([message]), stdout: "pipe", stderr: "pipe", timeout: 120_000,
       });
       const [output, errors, code] = await Promise.all([

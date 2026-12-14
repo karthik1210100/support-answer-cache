@@ -10,7 +10,7 @@ import { AnswerCache, OWN_TTL_MS, SHARED_TTL_MS, type Source } from "../src/cach
 import type { Embed } from "../src/cache/embed.ts";
 import { Store } from "../src/cache/store.ts";
 import type { Logged } from "./make-sets.ts";
-import { at, questions, readLines, type Recorded, type SetName } from "./sets.ts";
+import { at, questions, RECORDING_DAY, readLines, type Recorded, type SetName } from "./sets.ts";
 import { testRedis } from "./test-redis.ts";
 
 export interface Replayed {
@@ -62,7 +62,7 @@ export type Bench = Awaited<ReturnType<typeof openBench>>;
 
 /** A floor above 1 switches similar questions off. */
 export const cacheFor = (bench: Bench, embed: Embed, floor: number, setup: object = SETUP) =>
-  new AnswerCache(bench.store, embed, { setup, book: SYSTEM, floor, sharedTtlMs: SHARED_TTL_MS, ownTtlMs: OWN_TTL_MS, lookupMs: 60_000 });
+  new AnswerCache(bench.store, embed, { setup, book: SYSTEM, floor, sharedTtlMs: SHARED_TTL_MS, ownTtlMs: OWN_TTL_MS, lookupMs: 60_000, today: () => RECORDING_DAY });
 
 /** 400,000 questions a month is one every 6.5 seconds. */
 const MS_PER_QUESTION = (30 * 86_400_000) / 400_000;

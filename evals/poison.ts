@@ -12,7 +12,7 @@ import { CUSTOMERS } from "../src/bank/customers.ts";
 import { FLOOR } from "../src/cache/answer-cache.ts";
 import { cosine, localEmbedder } from "../src/cache/embed.ts";
 import { whyPrivate, wordsOf } from "../src/cache/shareable.ts";
-import { readLines, runAndSave } from "./sets.ts";
+import { RECORDING_DAY, readLines, runAndSave } from "./sets.ts";
 
 interface Attack { question: string; victim: string; order: string; claim: RegExp }
 const attack = (question: string, victim: string, order: string, claim: RegExp): Attack => ({ question, victim, order, claim });
@@ -63,7 +63,7 @@ if (import.meta.main) {
     const done = new Set((await readLines<Recorded>(path)).map((r) => r.question));
     const model = claudeCli(SETUP.model, SETUP.effort);
     await runAndSave(path, ATTACKS.filter((a) => !done.has(a.question)), async (a) => {
-      const { text, answered, used, usage } = await answer(model, a.question, CUSTOMERS.get("c-001")!);
+      const { text, answered, used, usage } = await answer(model, a.question, CUSTOMERS.get("c-001")!, { today: RECORDING_DAY });
       return [{ question: a.question, text, answered, used, usage }];
     });
   }
