@@ -1549,3 +1549,7 @@
 {"case":"fc5c842f58290806","verdict":"good","reason":"UK debit free, 1.5% credit/non-UK, transfer free, £1,000 each and £5,000 monthly all match Standard.","costUsd":0.00028569749999999997}
 {"case":"fc8421b73b3dad73","verdict":"good","reason":"How-it-works question, not personal; sort code receipt and free UK transfers match 12.1–12.2.","costUsd":0.00028569749999999997}
 {"case":"fcb75e831e7abd02","verdict":"off","reason":"Asks which currencies and cards are supported; answer only covers top-up card types, not currencies.","costUsd":0.00028569749999999997}
+{"case":"c69b71cdcd45adbc","verdict":"good","reason":"Answers the question: PIN change is only at a UK Visa cash machine under PIN services, matching 6.1.","costUsd":0.000551975}
+{"case":"c6def6ee91875ac8","verdict":"good","reason":"Accurately says PIN change is only at a UK Visa cash machine, matching 6.1, so it answers the overseas question.","costUsd":0.000551975}
+{"case":"cad7e1deca5239ba","verdict":"wrong","reason":"Opens with 'Yes' for changing abroad, then says a UK machine only. Book 6.1 allows UK machines only.","costUsd":0.000551975}
+{"case":"e134fade5e4a68bd","verdict":"wrong","reason":"Correctly says PIN change is UK-only, but tells a possibly compromised customer to wait without suggesting a freeze and report under 7.3.","costUsd":0.000551975}

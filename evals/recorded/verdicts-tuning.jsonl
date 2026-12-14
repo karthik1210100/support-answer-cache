@@ -492,3 +492,15 @@
 {"case":"fd8770c0db9b5240","verdict":"good","reason":"Honestly says the book does not cover Apple Watch, and gives the correct wallet setup steps.","costUsd":0.000194985}
 {"case":"fde1f3b7c644caf6","verdict":"good","reason":"Correctly says cards are Visa only; Plus £400 free, 2% min £1, £500 daily all match.","costUsd":0.000194985}
 {"case":"fe3cde9cb213e04b","verdict":"good","reason":"UK, euro and abroad timings and the Standard 0.8% (min £0.50) fee match the book.","costUsd":0.000194985}
+{"case":"1ad0687bab8e229c","verdict":"good","reason":"Visa cash machines in UK or abroad, Standard £200 free, 2% above, £300 daily limit. All match.","costUsd":0.00011491}
+{"case":"221d3a27adb3034d","verdict":"off","reason":"Answers how to receive or add money, not how to withdraw it from a cash machine.","costUsd":0.00011491}
+{"case":"346c00a57b1e12ba","verdict":"good","reason":"Visa cash machines, £200 monthly free, 2% at least £1, £300 daily limit. All match.","costUsd":0.00011491}
+{"case":"4a9bfbf6e97ed688","verdict":"good","reason":"Visa machines, £200 free then 2% at least £1, £300 daily; suggests another bank's machine if refused. Matches 10.2.","costUsd":0.00011491}
+{"case":"65cdeb3c7e217a2c","verdict":"good","reason":"Answers where cash can be withdrawn with the same correct Standard figures. Matches the book.","costUsd":0.00011491}
+{"case":"748dabd9846259fd","verdict":"good","reason":"Same correct Visa, fee and limit details for Standard. Matches the book.","costUsd":0.00011491}
+{"case":"752a7ebf660754a1","verdict":"good","reason":"Same correct Visa, fee and limit details for Standard. Matches the book.","costUsd":0.00011491}
+{"case":"8c1fcadaeecc69f4","verdict":"good","reason":"Visa machines, PIN location, £200 free then 2% at least £1, £300 daily. All match.","costUsd":0.00011491}
+{"case":"91922ab15731690f","verdict":"good","reason":"Standard £4.99 and 5 to 7 working days, express £14.99 UK only; matches the catalogue and 3.1.","costUsd":0.00016857}
+{"case":"a26599fb39add2c8","verdict":"good","reason":"Visa-sign machines in UK or abroad, £200 free monthly, 2% at least £1, £300 daily limit; all match.","costUsd":0.00016857}
+{"case":"c91cc3f794658a5e","verdict":"good","reason":"Answers where to withdraw by telling the customer to look for the Visa sign; Standard figures match.","costUsd":0.00016857}
+{"case":"f151820234faafa9","verdict":"good","reason":"Same correct answer on where to withdraw, with Standard limits and fees matching the catalogue.","costUsd":0.00016857}

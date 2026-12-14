@@ -1,0 +1,24 @@
+{"case":"b16bf0e64aee2ace","verdict":"wrong","reason":"Plus allows one extra card for £5, not two free. Two free is Premium's terms.","costUsd":0.00010341}
+{"case":"b290c88295641918","verdict":"good","reason":"Matches 12.4: cancel only while Scheduled or Pending; once Sent, ask the recipient.","costUsd":0.00010341}
+{"case":"b77c0a547d7d6e19","verdict":"wrong","reason":"Standard's largest single card top-up is £1,000; £5,000 is Plus's figure.","costUsd":0.00010341}
+{"case":"bcb2337bbb63a056","verdict":"wrong","reason":"Book 4.2 bars disposable cards for hotel bookings, so the answer leads to the wrong action.","costUsd":0.00010341}
+{"case":"e822e5df595d3c88","verdict":"wrong","reason":"Book 3.7 says a new card is posted free 30 days before expiry; no ordering or fee needed.","costUsd":0.00010341}
+{"case":"ee4cd2c55b9ac2c8","verdict":"good","reason":"Matches the catalogue: £14.99 on Standard, next working day, UK only.","costUsd":0.00010341}
+{"case":"f31489feb039f4c0","verdict":"good","reason":"Plus allows five virtual cards open at once, as the catalogue states.","costUsd":0.00010341}
+{"case":"ffa028661e10f8e8","verdict":"off","reason":"Gives details for receiving money; does not explain how to send money abroad.","costUsd":0.00010341}
+{"case":"1cff913c09babeec","verdict":"good","reason":"Premium: £800 monthly free cash, then 1% with no minimum. Matches the catalogue.","costUsd":0.00011336000000000001}
+{"case":"327da8c486eea747","verdict":"wrong","reason":"Gives Plus figures (£400, 2%, £1 minimum). Premium is £800 and 1% with no minimum.","costUsd":0.00011336000000000001}
+{"case":"3282c4965ee85e58","verdict":"wrong","reason":"£14.99 is Standard's express price. Plus pays £9.99.","costUsd":0.00011336000000000001}
+{"case":"3a0d9186ebc2c88a","verdict":"wrong","reason":"Says one virtual card. Plus allows five open at once.","costUsd":0.00011336000000000001}
+{"case":"4db3950af0c6983d","verdict":"wrong","reason":"Cheques show 6 working days after receipt, not within 2 hours.","costUsd":0.00011336000000000001}
+{"case":"52aa03f0809a57da","verdict":"personal","reason":"Describes why top-ups fail, not why one is reverted. Customer asks about their own top-up.","costUsd":0.00011336000000000001}
+{"case":"5af160b2600e7f47","verdict":"good","reason":"Standard: £1,000 per card top-up and £5,000 monthly. Transfers have no own limit.","costUsd":0.00011336000000000001}
+{"case":"61ca1d0332ff5aec","verdict":"wrong","reason":"Crypto is not offered at all. The book does not allow exchanging bitcoin.","costUsd":0.00011336000000000001}
+{"case":"68a441e6e72c91a0","verdict":"good","reason":"Matches 9.1: a shop's refund reaches the balance in 3 to 10 working days.","costUsd":0.000135335}
+{"case":"6ddf05a4c182442d","verdict":"wrong","reason":"Book 3.6 says the card does not work in Cuba; the answer wrongly says yes.","costUsd":0.000135335}
+{"case":"782023f89908881b","verdict":"wrong","reason":"Opens with 'Yes' to an in-app PIN change, which the book forbids, then contradicts itself.","costUsd":0.000135335}
+{"case":"8be320ebaa565756","verdict":"good","reason":"Correctly says no and gives the UK cash machine PIN services route (6.1).","costUsd":0.000135335}
+{"case":"91fa1a326aee6568","verdict":"wrong","reason":"Book 12.4: a Sent transfer cannot be cancelled by the customer; the recipient must send it back.","costUsd":0.000135335}
+{"case":"93291b83160f8a55","verdict":"good","reason":"Matches 3.7: free replacement posted 30 days before expiry, with a new number.","costUsd":0.000135335}
+{"case":"9bb14325bd72dbd6","verdict":"wrong","reason":"Tallyrook has no branches (10.4); cash can only be paid in at a Post Office.","costUsd":0.000135335}
+{"case":"ab9f743ad912f173","verdict":"off","reason":"Describes how long a claim takes after refusal, not how long a refund takes to arrive.","costUsd":0.000135335}
