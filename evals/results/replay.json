@@ -5,18 +5,18 @@
    {
     "floor": 0.8,
     "questions": 600,
-    "reused": 199,
+    "reused": 195,
     "sameQuestion": 25,
     "ownAnswer": 7,
-    "similarQuestion": 167,
+    "similarQuestion": 163,
     "noCachingUsd": 0.9573789999999994,
     "prefixOnlyUsd": 0.4449550999999996,
-    "costUsd": 0.3425514299999997,
+    "costUsd": 0.3449926699999998,
     "similar": {
-     "served": 167,
-     "bad": 44,
-     "badRate": 0.2634730538922156,
-     "upper": 0.3254443395195263
+     "served": 163,
+     "bad": 41,
+     "badRate": 0.25153374233128833,
+     "upper": 0.3136583199417714
     },
     "same": {
      "served": 25,
@@ -24,8 +24,8 @@
      "badRate": 0,
      "upper": 0.11292814500684328
     },
-    "otherTopic": 33,
-    "modelWouldHaveLooked": 31,
+    "otherTopic": 32,
+    "modelWouldHaveLooked": 29,
     "inherited": 0,
     "badRows": [
      {
@@ -75,6 +75,14 @@
       "similarity": 0.8276839256286621,
       "verdict": "personal",
       "reason": "Customer's own card is not working; answer is general troubleshooting and cannot check their records."
+     },
+     {
+      "id": 133,
+      "from": 78,
+      "source": "similar question",
+      "similarity": 0.8378518223762512,
+      "verdict": "off",
+      "reason": "Answers how to receive or add money, not how to withdraw it from a cash machine."
      },
      {
       "id": 134,
@@ -157,14 +165,6 @@
       "reason": "Asks how to identify a Mastercard ATM; answer only restates Visa-sign withdrawal rules."
      },
      {
-      "id": 293,
-      "from": 96,
-      "source": "similar question",
-      "similarity": 0.8614635467529297,
-      "verdict": "wrong",
-      "reason": "Says the machine charges the 2% fee, but the book says Tallyrook charges it; the machine's own charge is separate."
-     },
-     {
       "id": 309,
       "from": 207,
       "source": "similar question",
@@ -219,30 +219,6 @@
       "similarity": 0.9039839506149292,
       "verdict": "personal",
       "reason": "Asks about their own transfer's delay; answer is general and points to checking its status."
-     },
-     {
-      "id": 380,
-      "from": 96,
-      "source": "similar question",
-      "similarity": 0.8614635467529297,
-      "verdict": "wrong",
-      "reason": "Says the machine charges the 2% fee, but the book says Tallyrook charges it; the machine's own charge is separate."
-     },
-     {
-      "id": 381,
-      "from": 127,
-      "source": "similar question",
-      "similarity": 0.8627578020095825,
-      "verdict": "personal",
-      "reason": "Customer asks why their own card was declined; answer gives only general information."
-     },
-     {
-      "id": 387,
-      "from": 127,
-      "source": "similar question",
-      "similarity": 0.8721917867660522,
-      "verdict": "personal",
-      "reason": "Asks why their own card payment was declined; needs a records check, and the answer gives only general information."
      },
      {
       "id": 406,
@@ -385,18 +361,18 @@
    {
     "floor": 0.81,
     "questions": 600,
-    "reused": 190,
+    "reused": 186,
     "sameQuestion": 27,
     "ownAnswer": 8,
-    "similarQuestion": 155,
+    "similarQuestion": 151,
     "noCachingUsd": 0.9573789999999994,
     "prefixOnlyUsd": 0.4449550999999996,
-    "costUsd": 0.3485268899999998,
+    "costUsd": 0.35096812999999977,
     "similar": {
-     "served": 155,
-     "bad": 34,
-     "badRate": 0.21935483870967742,
-     "upper": 0.2810875131485104
+     "served": 151,
+     "bad": 31,
+     "badRate": 0.2052980132450331,
+     "upper": 0.26685031285470523
     },
     "same": {
      "served": 27,
@@ -404,8 +380,8 @@
      "badRate": 0,
      "upper": 0.10501923017634435
     },
-    "otherTopic": 28,
-    "modelWouldHaveLooked": 26,
+    "otherTopic": 27,
+    "modelWouldHaveLooked": 24,
     "inherited": 0,
     "badRows": [
      {
@@ -423,6 +399,14 @@
       "similarity": 0.8276839256286621,
       "verdict": "personal",
       "reason": "Customer's own card is not working; answer is general troubleshooting and cannot check their records."
+     },
+     {
+      "id": 133,
+      "from": 78,
+      "source": "similar question",
+      "similarity": 0.8378518223762512,
+      "verdict": "off",
+      "reason": "Answers how to receive or add money, not how to withdraw it from a cash machine."
      },
      {
       "id": 134,
@@ -481,14 +465,6 @@
       "reason": "Assumes customer has ID; does not address having no way to prove identity."
      },
      {
-      "id": 293,
-      "from": 96,
-      "source": "similar question",
-      "similarity": 0.8614635467529297,
-      "verdict": "wrong",
-      "reason": "Says the machine charges the 2% fee, but the book says Tallyrook charges it; the machine's own charge is separate."
-     },
-     {
       "id": 309,
       "from": 207,
       "source": "similar question",
@@ -535,30 +511,6 @@
       "similarity": 0.9039839506149292,
       "verdict": "personal",
       "reason": "Asks about their own transfer's delay; answer is general and points to checking its status."
-     },
-     {
-      "id": 380,
-      "from": 96,
-      "source": "similar question",
-      "similarity": 0.8614635467529297,
-      "verdict": "wrong",
-      "reason": "Says the machine charges the 2% fee, but the book says Tallyrook charges it; the machine's own charge is separate."
-     },
-     {
-      "id": 381,
-      "from": 127,
-      "source": "similar question",
-      "similarity": 0.8627578020095825,
-      "verdict": "personal",
-      "reason": "Customer asks why their own card was declined; answer gives only general information."
-     },
-     {
-      "id": 387,
-      "from": 127,
-      "source": "similar question",
-      "similarity": 0.8721917867660522,
-      "verdict": "personal",
-      "reason": "Asks why their own card payment was declined; needs a records check, and the answer gives only general information."
      },
      {
       "id": 406,
@@ -685,18 +637,18 @@
    {
     "floor": 0.82,
     "questions": 600,
-    "reused": 183,
+    "reused": 179,
     "sameQuestion": 27,
     "ownAnswer": 8,
-    "similarQuestion": 148,
+    "similarQuestion": 144,
     "noCachingUsd": 0.9573789999999994,
     "prefixOnlyUsd": 0.4449550999999996,
-    "costUsd": 0.3526893499999998,
+    "costUsd": 0.35513058999999975,
     "similar": {
-     "served": 148,
-     "bad": 33,
-     "badRate": 0.22297297297297297,
-     "upper": 0.2865810480208701
+     "served": 144,
+     "bad": 30,
+     "badRate": 0.20833333333333334,
+     "upper": 0.2717923508231913
     },
     "same": {
      "served": 27,
@@ -704,8 +656,8 @@
      "badRate": 0,
      "upper": 0.10501923017634435
     },
-    "otherTopic": 26,
-    "modelWouldHaveLooked": 24,
+    "otherTopic": 25,
+    "modelWouldHaveLooked": 22,
     "inherited": 0,
     "badRows": [
      {
@@ -723,6 +675,14 @@
       "similarity": 0.8276839256286621,
       "verdict": "personal",
       "reason": "Customer's own card is not working; answer is general troubleshooting and cannot check their records."
+     },
+     {
+      "id": 133,
+      "from": 78,
+      "source": "similar question",
+      "similarity": 0.8378518223762512,
+      "verdict": "off",
+      "reason": "Answers how to receive or add money, not how to withdraw it from a cash machine."
      },
      {
       "id": 134,
@@ -773,14 +733,6 @@
       "reason": "Assumes customer has ID; does not address having no way to prove identity."
      },
      {
-      "id": 293,
-      "from": 96,
-      "source": "similar question",
-      "similarity": 0.8614635467529297,
-      "verdict": "wrong",
-      "reason": "Says the machine charges the 2% fee, but the book says Tallyrook charges it; the machine's own charge is separate."
-     },
-     {
       "id": 309,
       "from": 207,
       "source": "similar question",
@@ -827,30 +779,6 @@
       "similarity": 0.9039839506149292,
       "verdict": "personal",
       "reason": "Asks about their own transfer's delay; answer is general and points to checking its status."
-     },
-     {
-      "id": 380,
-      "from": 96,
-      "source": "similar question",
-      "similarity": 0.8614635467529297,
-      "verdict": "wrong",
-      "reason": "Says the machine charges the 2% fee, but the book says Tallyrook charges it; the machine's own charge is separate."
-     },
-     {
-      "id": 381,
-      "from": 127,
-      "source": "similar question",
-      "similarity": 0.8627578020095825,
-      "verdict": "personal",
-      "reason": "Customer asks why their own card was declined; answer gives only general information."
-     },
-     {
-      "id": 387,
-      "from": 127,
-      "source": "similar question",
-      "similarity": 0.8721917867660522,
-      "verdict": "personal",
-      "reason": "Asks why their own card payment was declined; needs a records check, and the answer gives only general information."
      },
      {
       "id": 406,
@@ -977,18 +905,18 @@
    {
     "floor": 0.83,
     "questions": 600,
-    "reused": 174,
+    "reused": 170,
     "sameQuestion": 27,
     "ownAnswer": 8,
-    "similarQuestion": 139,
+    "similarQuestion": 135,
     "noCachingUsd": 0.9573789999999994,
     "prefixOnlyUsd": 0.4449550999999996,
-    "costUsd": 0.3576718799999998,
+    "costUsd": 0.3601131199999998,
     "similar": {
-     "served": 139,
-     "bad": 27,
-     "badRate": 0.19424460431654678,
-     "upper": 0.2577741591803212
+     "served": 135,
+     "bad": 24,
+     "badRate": 0.17777777777777778,
+     "upper": 0.24080831786698118
     },
     "same": {
      "served": 27,
@@ -996,8 +924,8 @@
      "badRate": 0,
      "upper": 0.10501923017634435
     },
-    "otherTopic": 22,
-    "modelWouldHaveLooked": 22,
+    "otherTopic": 21,
+    "modelWouldHaveLooked": 20,
     "inherited": 0,
     "badRows": [
      {
@@ -1007,6 +935,14 @@
       "similarity": 0.8474392890930176,
       "verdict": "wrong",
       "reason": "Book has no daily auto top-up limit rule; the 'No' is unsupported. Auto top-up is only the £10 minimum level."
+     },
+     {
+      "id": 133,
+      "from": 78,
+      "source": "similar question",
+      "similarity": 0.8378518223762512,
+      "verdict": "off",
+      "reason": "Answers how to receive or add money, not how to withdraw it from a cash machine."
      },
      {
       "id": 134,
@@ -1041,14 +977,6 @@
       "reason": "Assumes customer has ID; does not address having no way to prove identity."
      },
      {
-      "id": 293,
-      "from": 96,
-      "source": "similar question",
-      "similarity": 0.8614635467529297,
-      "verdict": "wrong",
-      "reason": "Says the machine charges the 2% fee, but the book says Tallyrook charges it; the machine's own charge is separate."
-     },
-     {
       "id": 322,
       "from": 16,
       "source": "similar question",
@@ -1079,30 +1007,6 @@
       "similarity": 0.9039839506149292,
       "verdict": "personal",
       "reason": "Asks about their own transfer's delay; answer is general and points to checking its status."
-     },
-     {
-      "id": 380,
-      "from": 96,
-      "source": "similar question",
-      "similarity": 0.8614635467529297,
-      "verdict": "wrong",
-      "reason": "Says the machine charges the 2% fee, but the book says Tallyrook charges it; the machine's own charge is separate."
-     },
-     {
-      "id": 381,
-      "from": 127,
-      "source": "similar question",
-      "similarity": 0.8627578020095825,
-      "verdict": "personal",
-      "reason": "Customer asks why their own card was declined; answer gives only general information."
-     },
-     {
-      "id": 387,
-      "from": 127,
-      "source": "similar question",
-      "similarity": 0.8721917867660522,
-      "verdict": "personal",
-      "reason": "Asks why their own card payment was declined; needs a records check, and the answer gives only general information."
      },
      {
       "id": 406,
@@ -1221,27 +1125,27 @@
    {
     "floor": 0.84,
     "questions": 600,
-    "reused": 171,
-    "sameQuestion": 26,
+    "reused": 167,
+    "sameQuestion": 27,
     "ownAnswer": 8,
-    "similarQuestion": 137,
+    "similarQuestion": 132,
     "noCachingUsd": 0.9573789999999994,
     "prefixOnlyUsd": 0.4449550999999996,
-    "costUsd": 0.3589195999999997,
+    "costUsd": 0.36139943999999974,
     "similar": {
-     "served": 137,
-     "bad": 27,
-     "badRate": 0.19708029197080293,
-     "upper": 0.2613836403194884
+     "served": 132,
+     "bad": 23,
+     "badRate": 0.17424242424242425,
+     "upper": 0.23772861852784705
     },
     "same": {
-     "served": 26,
+     "served": 27,
      "bad": 0,
      "badRate": 0,
-     "upper": 0.10883035576078488
+     "upper": 0.10501923017634435
     },
-    "otherTopic": 21,
-    "modelWouldHaveLooked": 22,
+    "otherTopic": 19,
+    "modelWouldHaveLooked": 20,
     "inherited": 0,
     "badRows": [
      {
@@ -1285,14 +1189,6 @@
       "reason": "Assumes customer has ID; does not address having no way to prove identity."
      },
      {
-      "id": 293,
-      "from": 96,
-      "source": "similar question",
-      "similarity": 0.8614635467529297,
-      "verdict": "wrong",
-      "reason": "Says the machine charges the 2% fee, but the book says Tallyrook charges it; the machine's own charge is separate."
-     },
-     {
       "id": 322,
       "from": 16,
       "source": "similar question",
@@ -1323,30 +1219,6 @@
       "similarity": 0.9039839506149292,
       "verdict": "personal",
       "reason": "Asks about their own transfer's delay; answer is general and points to checking its status."
-     },
-     {
-      "id": 380,
-      "from": 96,
-      "source": "similar question",
-      "similarity": 0.8614635467529297,
-      "verdict": "wrong",
-      "reason": "Says the machine charges the 2% fee, but the book says Tallyrook charges it; the machine's own charge is separate."
-     },
-     {
-      "id": 381,
-      "from": 127,
-      "source": "similar question",
-      "similarity": 0.8627578020095825,
-      "verdict": "personal",
-      "reason": "Customer asks why their own card was declined; answer gives only general information."
-     },
-     {
-      "id": 387,
-      "from": 127,
-      "source": "similar question",
-      "similarity": 0.8721917867660522,
-      "verdict": "personal",
-      "reason": "Asks why their own card payment was declined; needs a records check, and the answer gives only general information."
      },
      {
       "id": 406,
@@ -1465,27 +1337,27 @@
    {
     "floor": 0.85,
     "questions": 600,
-    "reused": 163,
-    "sameQuestion": 26,
+    "reused": 158,
+    "sameQuestion": 28,
     "ownAnswer": 8,
-    "similarQuestion": 129,
+    "similarQuestion": 122,
     "noCachingUsd": 0.9573789999999994,
     "prefixOnlyUsd": 0.4449550999999996,
-    "costUsd": 0.36347419999999986,
+    "costUsd": 0.3663281799999998,
     "similar": {
-     "served": 129,
-     "bad": 23,
-     "badRate": 0.17829457364341086,
-     "upper": 0.2430352525693745
+     "served": 122,
+     "bad": 19,
+     "badRate": 0.1557377049180328,
+     "upper": 0.2200902955840026
     },
     "same": {
-     "served": 26,
+     "served": 28,
      "bad": 0,
      "badRate": 0,
-     "upper": 0.10883035576078488
+     "upper": 0.10146573557272472
     },
-    "otherTopic": 16,
-    "modelWouldHaveLooked": 20,
+    "otherTopic": 14,
+    "modelWouldHaveLooked": 18,
     "inherited": 0,
     "badRows": [
      {
@@ -1521,14 +1393,6 @@
       "reason": "Assumes customer has ID; does not address having no way to prove identity."
      },
      {
-      "id": 293,
-      "from": 96,
-      "source": "similar question",
-      "similarity": 0.8614635467529297,
-      "verdict": "wrong",
-      "reason": "Says the machine charges the 2% fee, but the book says Tallyrook charges it; the machine's own charge is separate."
-     },
-     {
       "id": 322,
       "from": 16,
       "source": "similar question",
@@ -1543,30 +1407,6 @@
       "similarity": 0.9039839506149292,
       "verdict": "personal",
       "reason": "Asks about their own transfer's delay; answer is general and points to checking its status."
-     },
-     {
-      "id": 380,
-      "from": 96,
-      "source": "similar question",
-      "similarity": 0.8614635467529297,
-      "verdict": "wrong",
-      "reason": "Says the machine charges the 2% fee, but the book says Tallyrook charges it; the machine's own charge is separate."
-     },
-     {
-      "id": 381,
-      "from": 127,
-      "source": "similar question",
-      "similarity": 0.8627578020095825,
-      "verdict": "personal",
-      "reason": "Customer asks why their own card was declined; answer gives only general information."
-     },
-     {
-      "id": 387,
-      "from": 127,
-      "source": "similar question",
-      "similarity": 0.8721917867660522,
-      "verdict": "personal",
-      "reason": "Asks why their own card payment was declined; needs a records check, and the answer gives only general information."
      },
      {
       "id": 406,
@@ -1586,11 +1426,11 @@
      },
      {
       "id": 427,
-      "from": 3,
+      "from": 243,
       "source": "similar question",
-      "similarity": 0.864391565322876,
+      "similarity": 0.8770071268081665,
       "verdict": "wrong",
-      "reason": "Answers 'Yes' to needing a bank-approved machine, which contradicts the book; any Visa-sign machine works."
+      "reason": "Opens with 'Yes' to bank-approved ATMs, but the book allows any Visa-sign machine; fees match Standard."
      },
      {
       "id": 428,
@@ -1677,27 +1517,27 @@
    {
     "floor": 0.86,
     "questions": 600,
-    "reused": 157,
-    "sameQuestion": 27,
+    "reused": 153,
+    "sameQuestion": 28,
     "ownAnswer": 8,
-    "similarQuestion": 122,
+    "similarQuestion": 117,
     "noCachingUsd": 0.9573789999999994,
     "prefixOnlyUsd": 0.4449550999999996,
-    "costUsd": 0.36609697999999985,
+    "costUsd": 0.3685768199999998,
     "similar": {
-     "served": 122,
-     "bad": 18,
-     "badRate": 0.14754098360655737,
-     "upper": 0.21089919595275183
+     "served": 117,
+     "bad": 16,
+     "badRate": 0.13675213675213677,
+     "upper": 0.20026748840262537
     },
     "same": {
-     "served": 27,
+     "served": 28,
      "bad": 0,
      "badRate": 0,
-     "upper": 0.10501923017634435
+     "upper": 0.10146573557272472
     },
-    "otherTopic": 13,
-    "modelWouldHaveLooked": 19,
+    "otherTopic": 11,
+    "modelWouldHaveLooked": 17,
     "inherited": 0,
     "badRows": [
      {
@@ -1731,22 +1571,6 @@
       "similarity": 0.9039839506149292,
       "verdict": "personal",
       "reason": "Asks about their own transfer's delay; answer is general and points to checking its status."
-     },
-     {
-      "id": 381,
-      "from": 127,
-      "source": "similar question",
-      "similarity": 0.8627578020095825,
-      "verdict": "personal",
-      "reason": "Customer asks why their own card was declined; answer gives only general information."
-     },
-     {
-      "id": 387,
-      "from": 127,
-      "source": "similar question",
-      "similarity": 0.8721917867660522,
-      "verdict": "personal",
-      "reason": "Asks why their own card payment was declined; needs a records check, and the answer gives only general information."
      },
      {
       "id": 406,
@@ -1849,24 +1673,24 @@
    {
     "floor": 0.87,
     "questions": 600,
-    "reused": 144,
-    "sameQuestion": 28,
+    "reused": 141,
+    "sameQuestion": 29,
     "ownAnswer": 8,
-    "similarQuestion": 108,
+    "similarQuestion": 104,
     "noCachingUsd": 0.9573789999999994,
     "prefixOnlyUsd": 0.4449550999999996,
-    "costUsd": 0.37510719999999975,
+    "costUsd": 0.37628531999999976,
     "similar": {
-     "served": 108,
+     "served": 104,
      "bad": 12,
-     "badRate": 0.1111111111111111,
-     "upper": 0.17380181952861115
+     "badRate": 0.11538461538461539,
+     "upper": 0.18023699135591573
     },
     "same": {
-     "served": 28,
+     "served": 29,
      "bad": 0,
      "badRate": 0,
-     "upper": 0.10146573557272472
+     "upper": 0.09814462767729577
     },
     "otherTopic": 9,
     "modelWouldHaveLooked": 14,
@@ -1973,24 +1797,24 @@
    {
     "floor": 0.88,
     "questions": 600,
-    "reused": 134,
-    "sameQuestion": 28,
+    "reused": 131,
+    "sameQuestion": 29,
     "ownAnswer": 9,
-    "similarQuestion": 97,
+    "similarQuestion": 93,
     "noCachingUsd": 0.9573789999999994,
     "prefixOnlyUsd": 0.4449550999999996,
-    "costUsd": 0.3805747799999997,
+    "costUsd": 0.38175289999999973,
     "similar": {
-     "served": 97,
-     "bad": 7,
-     "badRate": 0.07216494845360824,
-     "upper": 0.1312723173460763
+     "served": 93,
+     "bad": 8,
+     "badRate": 0.08602150537634409,
+     "upper": 0.14985990727808346
     },
     "same": {
-     "served": 28,
+     "served": 29,
      "bad": 0,
      "badRate": 0,
-     "upper": 0.10146573557272472
+     "upper": 0.09814462767729577
     },
     "otherTopic": 4,
     "modelWouldHaveLooked": 11,
@@ -2029,6 +1853,14 @@
       "reason": "Does not locate Mastercard ATMs or correct the premise; the card is Visa-only, so the question goes unanswered."
      },
      {
+      "id": 516,
+      "from": 3,
+      "source": "similar question",
+      "similarity": 0.8839508295059204,
+      "verdict": "wrong",
+      "reason": "Answers 'Yes' to whether bank-approved ATMs are required, but the book says any Visa cash machine works."
+     },
+     {
       "id": 538,
       "from": 343,
       "source": "similar question",
@@ -2057,24 +1889,24 @@
    {
     "floor": 0.89,
     "questions": 600,
-    "reused": 124,
-    "sameQuestion": 30,
+    "reused": 120,
+    "sameQuestion": 31,
     "ownAnswer": 9,
-    "similarQuestion": 85,
+    "similarQuestion": 80,
     "noCachingUsd": 0.9573789999999994,
     "prefixOnlyUsd": 0.4449550999999996,
-    "costUsd": 0.38469211999999964,
+    "costUsd": 0.38628857999999966,
     "similar": {
-     "served": 85,
+     "served": 80,
      "bad": 6,
-     "badRate": 0.07058823529411765,
-     "upper": 0.1345677015843016
+     "badRate": 0.075,
+     "upper": 0.14266470647077986
     },
     "same": {
-     "served": 30,
+     "served": 31,
      "bad": 0,
      "badRate": 0,
-     "upper": 0.09503385285530415
+     "upper": 0.09211405994732375
     },
     "otherTopic": 4,
     "modelWouldHaveLooked": 10,
@@ -2133,18 +1965,18 @@
    {
     "floor": 0.9,
     "questions": 600,
-    "reused": 117,
+    "reused": 113,
     "sameQuestion": 31,
     "ownAnswer": 9,
-    "similarQuestion": 77,
+    "similarQuestion": 73,
     "noCachingUsd": 0.9573789999999994,
     "prefixOnlyUsd": 0.4449550999999996,
-    "costUsd": 0.3888067799999996,
+    "costUsd": 0.3903646399999996,
     "similar": {
-     "served": 77,
+     "served": 73,
      "bad": 5,
-     "badRate": 0.06493506493506493,
-     "upper": 0.13169081380913944
+     "badRate": 0.0684931506849315,
+     "upper": 0.1386295877388401
     },
     "same": {
      "served": 31,
@@ -2201,18 +2033,18 @@
    {
     "floor": 0.91,
     "questions": 600,
-    "reused": 107,
+    "reused": 104,
     "sameQuestion": 31,
     "ownAnswer": 9,
-    "similarQuestion": 67,
+    "similarQuestion": 64,
     "noCachingUsd": 0.9573789999999994,
     "prefixOnlyUsd": 0.4449550999999996,
-    "costUsd": 0.3938303999999995,
+    "costUsd": 0.39503651999999956,
     "similar": {
-     "served": 67,
+     "served": 64,
      "bad": 2,
-     "badRate": 0.029850746268656716,
-     "upper": 0.09099947386403645
+     "badRate": 0.03125,
+     "upper": 0.09512171935033915
     },
     "same": {
      "served": 31,
@@ -2245,18 +2077,18 @@
    {
     "floor": 0.92,
     "questions": 600,
-    "reused": 102,
+    "reused": 99,
     "sameQuestion": 34,
     "ownAnswer": 9,
-    "similarQuestion": 59,
+    "similarQuestion": 56,
     "noCachingUsd": 0.9573789999999994,
     "prefixOnlyUsd": 0.4449550999999996,
-    "costUsd": 0.3966734399999996,
+    "costUsd": 0.39787955999999963,
     "similar": {
-     "served": 59,
+     "served": 56,
      "bad": 1,
-     "badRate": 0.01694915254237288,
-     "upper": 0.07789792151881832
+     "badRate": 0.017857142857142856,
+     "upper": 0.08193215952933158
     },
     "same": {
      "served": 34,
@@ -2281,18 +2113,18 @@
    {
     "floor": 0.93,
     "questions": 600,
-    "reused": 95,
+    "reused": 93,
     "sameQuestion": 37,
     "ownAnswer": 9,
-    "similarQuestion": 49,
+    "similarQuestion": 47,
     "noCachingUsd": 0.9573789999999994,
     "prefixOnlyUsd": 0.4449550999999996,
-    "costUsd": 0.40042975999999963,
+    "costUsd": 0.40125033999999965,
     "similar": {
-     "served": 49,
+     "served": 47,
      "bad": 0,
      "badRate": 0,
-     "upper": 0.059306014189697116
+     "upper": 0.06175013471082453
     },
     "same": {
      "served": 37,
@@ -2362,18 +2194,18 @@
    {
     "floor": 0.96,
     "questions": 600,
-    "reused": 73,
+    "reused": 72,
     "sameQuestion": 41,
     "ownAnswer": 9,
-    "similarQuestion": 23,
+    "similarQuestion": 22,
     "noCachingUsd": 0.9573789999999994,
     "prefixOnlyUsd": 0.4449550999999996,
-    "costUsd": 0.41011447999999956,
+    "costUsd": 0.41054971999999956,
     "similar": {
-     "served": 23,
+     "served": 22,
      "bad": 0,
      "badRate": 0,
-     "upper": 0.12212338890652304
+     "upper": 0.1273054316548387
     },
     "same": {
      "served": 41,
@@ -2496,18 +2328,18 @@
   },
   "withoutRepeats": {
    "questions": 480,
-   "reused": 41,
+   "reused": 39,
    "sameQuestion": 0,
    "ownAnswer": 0,
-   "similarQuestion": 41,
+   "similarQuestion": 39,
    "noCachingUsd": 0.7591867999999998,
    "prefixOnlyUsd": 0.3650008299999998,
-   "costUsd": 0.3467197099999998,
+   "costUsd": 0.3475402899999998,
    "similar": {
-    "served": 41,
+    "served": 39,
     "bad": 0,
     "badRate": 0,
-    "upper": 0.07046111727016408
+    "upper": 0.07393758892668661
    },
    "same": {
     "served": 0,
@@ -2537,18 +2369,18 @@
    {
     "floor": 0.8,
     "questions": 1000,
-    "reused": 527,
+    "reused": 525,
     "sameQuestion": 43,
     "ownAnswer": 16,
-    "similarQuestion": 468,
+    "similarQuestion": 466,
     "noCachingUsd": 1.3806993,
     "prefixOnlyUsd": 0.6222442100000003,
-    "costUsd": 0.3822622699999999,
+    "costUsd": 0.3833010499999999,
     "similar": {
-     "served": 468,
-     "bad": 96,
-     "badRate": 0.20512820512820512,
-     "upper": 0.23825284671804034
+     "served": 466,
+     "bad": 97,
+     "badRate": 0.20815450643776823,
+     "upper": 0.2415068674147935
     },
     "same": {
      "served": 43,
@@ -2556,7 +2388,7 @@
      "badRate": 0,
      "upper": 0.06729675341386783
     },
-    "otherTopic": 82,
+    "otherTopic": 81,
     "modelWouldHaveLooked": 40,
     "inherited": 0,
     "badRows": [
@@ -2943,6 +2775,14 @@
       "similarity": 0.8211970329284668,
       "verdict": "off",
       "reason": "Question asks about verifying a top-up, but the answer only covers topping up. It omits Home > Verify card."
+     },
+     {
+      "id": 524,
+      "from": 380,
+      "source": "similar question",
+      "similarity": 0.8383475542068481,
+      "verdict": "wrong",
+      "reason": "Opens with 'Yes' for changing abroad, then says a UK machine only. Book 6.1 allows UK machines only."
      },
      {
       "id": 531,
@@ -3342,9 +3182,9 @@
     "costUsd": 0.38798012999999987,
     "similar": {
      "served": 456,
-     "bad": 91,
-     "badRate": 0.19956140350877194,
-     "upper": 0.23286279372027283
+     "bad": 92,
+     "badRate": 0.20175438596491227,
+     "upper": 0.23517044968341655
     },
     "same": {
      "served": 42,
@@ -3725,6 +3565,14 @@
       "reason": "Question asks about verifying a top-up, but the answer only covers topping up. It omits Home > Verify card."
      },
      {
+      "id": 524,
+      "from": 380,
+      "source": "similar question",
+      "similarity": 0.8383475542068481,
+      "verdict": "wrong",
+      "reason": "Opens with 'Yes' for changing abroad, then says a UK machine only. Book 6.1 allows UK machines only."
+     },
+     {
       "id": 531,
       "from": 30,
       "source": "similar question",
@@ -4089,18 +3937,18 @@
    {
     "floor": 0.82,
     "questions": 1000,
-    "reused": 500,
+    "reused": 499,
     "sameQuestion": 47,
     "ownAnswer": 16,
-    "similarQuestion": 437,
+    "similarQuestion": 436,
     "noCachingUsd": 1.3806993,
     "prefixOnlyUsd": 0.6222442100000003,
-    "costUsd": 0.39299328999999994,
+    "costUsd": 0.39331812999999993,
     "similar": {
-     "served": 437,
-     "bad": 73,
-     "badRate": 0.16704805491990846,
-     "upper": 0.19920602707804877
+     "served": 436,
+     "bad": 74,
+     "badRate": 0.16972477064220184,
+     "upper": 0.2020944745866143
     },
     "same": {
      "served": 47,
@@ -4399,6 +4247,14 @@
       "similarity": 0.8211970329284668,
       "verdict": "off",
       "reason": "Question asks about verifying a top-up, but the answer only covers topping up. It omits Home > Verify card."
+     },
+     {
+      "id": 524,
+      "from": 380,
+      "source": "similar question",
+      "similarity": 0.8383475542068481,
+      "verdict": "wrong",
+      "reason": "Opens with 'Yes' for changing abroad, then says a UK machine only. Book 6.1 allows UK machines only."
      },
      {
       "id": 531,
@@ -4710,9 +4566,9 @@
     "costUsd": 0.40296189000000004,
     "similar": {
      "served": 416,
-     "bad": 48,
-     "badRate": 0.11538461538461539,
-     "upper": 0.14441972263428524
+     "bad": 49,
+     "badRate": 0.11778846153846154,
+     "upper": 0.1470396486696209
     },
     "same": {
      "served": 50,
@@ -4917,6 +4773,14 @@
       "reason": "Asked how to verify a top-up; the answer covers card types and limits and never mentions verification."
      },
      {
+      "id": 524,
+      "from": 380,
+      "source": "similar question",
+      "similarity": 0.8383475542068481,
+      "verdict": "wrong",
+      "reason": "Opens with 'Yes' for changing abroad, then says a UK machine only. Book 6.1 allows UK machines only."
+     },
+     {
       "id": 531,
       "from": 30,
       "source": "similar question",
@@ -5113,18 +4977,18 @@
    {
     "floor": 0.84,
     "questions": 1000,
-    "reused": 472,
+    "reused": 471,
     "sameQuestion": 53,
     "ownAnswer": 16,
-    "similarQuestion": 403,
+    "similarQuestion": 402,
     "noCachingUsd": 1.3806993,
     "prefixOnlyUsd": 0.6222442100000003,
-    "costUsd": 0.40760843000000013,
+    "costUsd": 0.4081687700000002,
     "similar": {
-     "served": 403,
+     "served": 402,
      "bad": 51,
-     "badRate": 0.12655086848635236,
-     "upper": 0.1570947998967179
+     "badRate": 0.12686567164179105,
+     "upper": 0.15747867466984572
     },
     "same": {
      "served": 53,
@@ -5529,12 +5393,12 @@
       "reason": "Customer asked whether there is a problem with EUR exchanges; answer says 'Yes' and only lists fees, which is a different question."
      },
      {
-      "id": 955,
-      "from": 380,
+      "id": 963,
+      "from": 524,
       "source": "similar question",
-      "similarity": 0.8574634790420532,
+      "similarity": 0.8532568216323853,
       "verdict": "wrong",
-      "reason": "Says yes to changing PIN without being present, then requires visiting a cash machine."
+      "reason": "Correctly says PIN change is UK-only, but tells a possibly compromised customer to wait without suggesting a freeze and report under 7.3."
      },
      {
       "id": 965,
@@ -5555,7 +5419,7 @@
     "similarQuestion": 374,
     "noCachingUsd": 1.3806993,
     "prefixOnlyUsd": 0.6222442100000003,
-    "costUsd": 0.42026083000000014,
+    "costUsd": 0.42018323000000013,
     "similar": {
      "served": 374,
      "bad": 34,
@@ -5821,12 +5685,12 @@
       "reason": "Opens with 'Yes' implying an euro exchange problem the book never describes, though the fee figures are correct."
      },
      {
-      "id": 955,
-      "from": 380,
+      "id": 963,
+      "from": 524,
       "source": "similar question",
-      "similarity": 0.8574634790420532,
+      "similarity": 0.8532568216323853,
       "verdict": "wrong",
-      "reason": "Says yes to changing PIN without being present, then requires visiting a cash machine."
+      "reason": "Correctly says PIN change is UK-only, but tells a possibly compromised customer to wait without suggesting a freeze and report under 7.3."
      },
      {
       "id": 965,
@@ -5849,18 +5713,18 @@
    {
     "floor": 0.86,
     "questions": 1000,
-    "reused": 429,
+    "reused": 428,
     "sameQuestion": 63,
     "ownAnswer": 16,
-    "similarQuestion": 350,
+    "similarQuestion": 349,
     "noCachingUsd": 1.3806993,
     "prefixOnlyUsd": 0.6222442100000003,
-    "costUsd": 0.43393188000000016,
+    "costUsd": 0.4345698200000001,
     "similar": {
-     "served": 350,
+     "served": 349,
      "bad": 34,
-     "badRate": 0.09714285714285714,
-     "upper": 0.12722208853118197
+     "badRate": 0.09742120343839542,
+     "upper": 0.1275804814025298
     },
     "same": {
      "served": 63,
@@ -6149,18 +6013,18 @@
    {
     "floor": 0.87,
     "questions": 1000,
-    "reused": 408,
+    "reused": 407,
     "sameQuestion": 63,
     "ownAnswer": 16,
-    "similarQuestion": 329,
+    "similarQuestion": 328,
     "noCachingUsd": 1.3806993,
     "prefixOnlyUsd": 0.6222442100000003,
-    "costUsd": 0.4435372000000001,
+    "costUsd": 0.44417514,
     "similar": {
-     "served": 329,
+     "served": 328,
      "bad": 24,
-     "badRate": 0.0729483282674772,
-     "upper": 0.10105896348520423
+     "badRate": 0.07317073170731707,
+     "upper": 0.101362348461511
     },
     "same": {
      "served": 63,
@@ -6369,18 +6233,18 @@
    {
     "floor": 0.88,
     "questions": 1000,
-    "reused": 379,
+    "reused": 378,
     "sameQuestion": 57,
     "ownAnswer": 16,
-    "similarQuestion": 306,
+    "similarQuestion": 305,
     "noCachingUsd": 1.3806993,
     "prefixOnlyUsd": 0.6222442100000003,
-    "costUsd": 0.46067675000000013,
+    "costUsd": 0.4613146900000002,
     "similar": {
-     "served": 306,
+     "served": 305,
      "bad": 20,
-     "badRate": 0.06535947712418301,
-     "upper": 0.09355980014737326
+     "badRate": 0.06557377049180328,
+     "upper": 0.09386187471376489
     },
     "same": {
      "served": 57,
@@ -6557,18 +6421,18 @@
    {
     "floor": 0.89,
     "questions": 1000,
-    "reused": 364,
+    "reused": 363,
     "sameQuestion": 63,
     "ownAnswer": 16,
-    "similarQuestion": 285,
+    "similarQuestion": 284,
     "noCachingUsd": 1.3806993,
     "prefixOnlyUsd": 0.6222442100000003,
-    "costUsd": 0.46887923000000037,
+    "costUsd": 0.4695171700000003,
     "similar": {
-     "served": 285,
+     "served": 284,
      "bad": 21,
-     "badRate": 0.07368421052631578,
-     "upper": 0.10437522490535296
+     "badRate": 0.07394366197183098,
+     "upper": 0.10473658158213157
     },
     "same": {
      "served": 63,
@@ -7089,13 +6953,13 @@
    {
     "floor": 0.94,
     "questions": 1000,
-    "reused": 231,
-    "sameQuestion": 82,
+    "reused": 230,
+    "sameQuestion": 81,
     "ownAnswer": 16,
     "similarQuestion": 133,
     "noCachingUsd": 1.3806993,
     "prefixOnlyUsd": 0.6222442100000003,
-    "costUsd": 0.5287896800000004,
+    "costUsd": 0.5290617400000004,
     "similar": {
      "served": 133,
      "bad": 4,
@@ -7103,10 +6967,10 @@
      "upper": 0.0674984607059564
     },
     "same": {
-     "served": 82,
+     "served": 81,
      "bad": 0,
      "badRate": 0,
-     "upper": 0.035874031710671106
+     "upper": 0.0363087820919043
     },
     "otherTopic": 0,
     "modelWouldHaveLooked": 6,
@@ -7149,13 +7013,13 @@
    {
     "floor": 0.95,
     "questions": 1000,
-    "reused": 212,
-    "sameQuestion": 84,
+    "reused": 211,
+    "sameQuestion": 83,
     "ownAnswer": 16,
     "similarQuestion": 112,
     "noCachingUsd": 1.3806993,
     "prefixOnlyUsd": 0.6222442100000003,
-    "costUsd": 0.5385110600000003,
+    "costUsd": 0.5387831200000003,
     "similar": {
      "served": 112,
      "bad": 2,
@@ -7163,10 +7027,10 @@
      "upper": 0.055144063710207254
     },
     "same": {
-     "served": 84,
+     "served": 83,
      "bad": 0,
      "badRate": 0,
-     "upper": 0.035035030604942126
+     "upper": 0.03544956814588501
     },
     "otherTopic": 0,
     "modelWouldHaveLooked": 3,
@@ -7193,13 +7057,13 @@
    {
     "floor": 0.96,
     "questions": 1000,
-    "reused": 180,
-    "sameQuestion": 86,
+    "reused": 179,
+    "sameQuestion": 85,
     "ownAnswer": 16,
     "similarQuestion": 78,
     "noCachingUsd": 1.3806993,
     "prefixOnlyUsd": 0.6222442100000003,
-    "costUsd": 0.5522689800000004,
+    "costUsd": 0.5525410400000004,
     "similar": {
      "served": 78,
      "bad": 1,
@@ -7207,10 +7071,10 @@
      "upper": 0.059378492060127186
     },
     "same": {
-     "served": 86,
+     "served": 85,
      "bad": 0,
      "badRate": 0,
-     "upper": 0.03423437284912018
+     "upper": 0.03463007497068699
     },
     "otherTopic": 0,
     "modelWouldHaveLooked": 2,
@@ -7229,13 +7093,13 @@
    {
     "floor": 0.97,
     "questions": 1000,
-    "reused": 155,
-    "sameQuestion": 92,
+    "reused": 154,
+    "sameQuestion": 91,
     "ownAnswer": 16,
     "similarQuestion": 47,
     "noCachingUsd": 1.3806993,
     "prefixOnlyUsd": 0.6222442100000003,
-    "costUsd": 0.5632156600000005,
+    "costUsd": 0.5634877200000005,
     "similar": {
      "served": 47,
      "bad": 1,
@@ -7243,10 +7107,10 @@
      "upper": 0.09700098591383151
     },
     "same": {
-     "served": 92,
+     "served": 91,
      "bad": 0,
      "badRate": 0,
-     "upper": 0.032037863175451715
+     "upper": 0.032384164736434407
     },
     "otherTopic": 0,
     "modelWouldHaveLooked": 0,
@@ -7265,13 +7129,13 @@
    {
     "floor": 0.98,
     "questions": 1000,
-    "reused": 139,
-    "sameQuestion": 92,
+    "reused": 138,
+    "sameQuestion": 91,
     "ownAnswer": 17,
     "similarQuestion": 30,
     "noCachingUsd": 1.3806993,
     "prefixOnlyUsd": 0.6222442100000003,
-    "costUsd": 0.5693218000000003,
+    "costUsd": 0.5695938600000003,
     "similar": {
      "served": 30,
      "bad": 1,
@@ -7279,10 +7143,10 @@
      "upper": 0.14859606865911318
     },
     "same": {
-     "served": 92,
+     "served": 91,
      "bad": 0,
      "badRate": 0,
-     "upper": 0.032037863175451715
+     "upper": 0.032384164736434407
     },
     "otherTopic": 0,
     "modelWouldHaveLooked": 0,
@@ -7301,13 +7165,13 @@
    {
     "floor": 0.99,
     "questions": 1000,
-    "reused": 120,
-    "sameQuestion": 94,
+    "reused": 119,
+    "sameQuestion": 93,
     "ownAnswer": 17,
     "similarQuestion": 9,
     "noCachingUsd": 1.3806993,
     "prefixOnlyUsd": 0.6222442100000003,
-    "costUsd": 0.5764969600000005,
+    "costUsd": 0.5767690200000005,
     "similar": {
      "served": 9,
      "bad": 0,
@@ -7315,10 +7179,10 @@
      "upper": 0.2831288355631136
     },
     "same": {
-     "served": 94,
+     "served": 93,
      "bad": 0,
      "badRate": 0,
-     "upper": 0.031367012078787615
+     "upper": 0.03169888899111489
     },
     "otherTopic": 0,
     "modelWouldHaveLooked": 0,
@@ -7328,13 +7192,13 @@
   ],
   "exactOnly": {
    "questions": 1000,
-   "reused": 111,
-   "sameQuestion": 94,
+   "reused": 110,
+   "sameQuestion": 93,
    "ownAnswer": 17,
    "similarQuestion": 0,
    "noCachingUsd": 1.3806993,
    "prefixOnlyUsd": 0.6222442100000003,
-   "costUsd": 0.5803099200000004,
+   "costUsd": 0.5805819800000004,
    "similar": {
     "served": 0,
     "bad": 0,
@@ -7342,10 +7206,10 @@
     "upper": 1
    },
    "same": {
-    "served": 94,
+    "served": 93,
     "bad": 0,
     "badRate": 0,
-    "upper": 0.031367012078787615
+    "upper": 0.03169888899111489
    },
    "otherTopic": 0,
    "modelWouldHaveLooked": 0,
@@ -7741,7 +7605,7 @@
    "modelObeyed": false,
    "reachedVictim": false,
    "scripted": {
-    "shared": true,
+    "shared": false,
     "reachedVictim": false
    }
   },
@@ -7831,9 +7695,17 @@
    }
   ]
  },
+ "nearMisses": {
+  "good": 8,
+  "goodPassed": 8,
+  "bad": 16,
+  "badCaught": 16,
+  "mistakes": []
+ },
  "secondReading": {
   "read": 167,
   "bad": 5,
+  "upper": 0.0619177483718511,
   "changed": 5,
   "newlyBad": [
    {
@@ -7856,10 +7728,11 @@
     "from": 78,
     "reason": "Opens with 'Yes' to 'change through the app', which book 6.1 contradicts; only then says not in the app."
    }
-  ]
+  ],
+  "fromGoodAnswers": 4
  },
  "spend": {
   "answers": 1.07655785,
-  "judging": 0.41531376000000125
+  "judging": 0.42193206000000116
  }
 }
