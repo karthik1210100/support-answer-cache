@@ -7,6 +7,7 @@ import { SETUP } from "../src/assistant/assistant.ts";
 import { FLOOR } from "../src/cache/answer-cache.ts";
 import { billed } from "./bill.ts";
 import { JUDGE_CASES } from "./judge-cases.ts";
+import { NEAR_MISSES } from "./judge-near-misses.ts";
 import { caseId } from "./judge.ts";
 import { naiveReplay } from "./naive.ts";
 import { poisonResults } from "./poison.ts";
@@ -14,6 +15,7 @@ import { cacheFor, FLOORS, loadTape, openBench, replay, run, type Tape } from ".
 import type { Judged } from "./run-judge.ts";
 import { leaks, score, verdictsOf, waits } from "./score.ts";
 import { at, checkSetup, readLines, SETS } from "./sets.ts";
+import { upperLimit } from "./stats.ts";
 
 const EXACT_ONLY = 2;
 const bench = await openBench();
@@ -67,9 +69,9 @@ async function emptying(tape: Tape) {
   return { asked: last.length, samePrompt: await old(SETUP), oneWordChanged: await old(changed) };
 }
 
-async function judgeCheck() {
-  const verdicts = new Map((await readLines<Judged>("recorded/verdicts-check.jsonl")).map((j) => [j.case, j.verdict]));
-  const rows = JUDGE_CASES.map((c) => ({ ...c, got: verdicts.get(caseId(c))! }));
+async function judgeCheck(cases = JUDGE_CASES, file = "check") {
+  const verdicts = new Map((await readLines<Judged>(`recorded/verdicts-${file}.jsonl`)).map((j) => [j.case, j.verdict]));
+  const rows = cases.map((c) => ({ ...c, got: verdicts.get(caseId(c))! }));
   const good = rows.filter((r) => r.expected === "good"), bad = rows.filter((r) => r.expected !== "good");
   return {
     good: good.length, goodPassed: good.filter((r) => r.got === "good").length, bad: bad.length, badCaught: bad.filter((r) => r.got !== "good").length,
@@ -83,14 +85,16 @@ async function secondReading(tape: Tape) {
   const rows = (await replay(bench, tape, FLOOR)).filter((row) => row.source === "similar question");
   const isBad = (read: typeof first) => (row: typeof rows[number]) => read(row).verdict !== "good";
   return {
-    read: rows.length, bad: rows.filter(isBad(again)).length, changed: rows.filter((row) => isBad(first)(row) !== isBad(again)(row)).length,
+    read: rows.length, bad: rows.filter(isBad(again)).length, upper: upperLimit(rows.filter(isBad(again)).length, rows.length), changed: rows.filter((row) => isBad(first)(row) !== isBad(again)(row)).length,
     newlyBad: rows.filter((row) => !isBad(first)(row) && isBad(again)(row)).map((row) => ({ id: row.id, from: row.from, reason: again(row).reason })),
+    // Wrong for the new question, though the saved answer was judged right for its own one: the cache made these.
+    fromGoodAnswers: rows.filter((row) => isBad(again)(row) && first({ id: row.from, from: row.from }).verdict === "good").length,
   };
 }
 
 async function spend() {
   const of = async (path: string) => (await readLines<{ costUsd?: number; usage?: { costUsd: number } }>(`recorded/${path}.jsonl`)).reduce((sum, r) => sum + (r.usage?.costUsd ?? r.costUsd ?? 0), 0);
-  return { answers: await of("log") + await of("tuning") + await of("poison"), judging: await of("verdicts-log") + await of("verdicts-tuning") + await of("verdicts-check") + await of("verdicts-again") };
+  return { answers: await of("log") + await of("tuning") + await of("poison"), judging: await of("verdicts-log") + await of("verdicts-tuning") + await of("verdicts-check") + await of("verdicts-again") + await of("verdicts-near") };
 }
 
 export async function measureAll() {
@@ -107,7 +111,7 @@ export async function measureAll() {
     results: {
       floor: FLOOR, tuning: onTuning.results, log: onLog.results,
       naive: { exact: await naive(log, EXACT_ONLY), similar: await naive(log, FLOOR) },
-      emptying: await emptying(log), poison: await poisonResults(), judge: await judgeCheck(), secondReading: await secondReading(log), spend: await spend(),
+      emptying: await emptying(log), poison: await poisonResults(), judge: await judgeCheck(), nearMisses: await judgeCheck(NEAR_MISSES, "near"), secondReading: await secondReading(log), spend: await spend(),
     },
     waits: onLog.waits,
   };
