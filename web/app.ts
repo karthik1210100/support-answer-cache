@@ -32,7 +32,8 @@ function account({ period, waits }: Live) {
   $("sources").replaceChildren(...rows.map(([name, n]) => el("tr", {}, el("th", { scope: "row" }, name), el("td", {}, count(n)), el("td", {}, percent(n, questions)))));
   if (!questions) return;
   const facts = [
-    ["Bill for 400,000 questions a month", `${monthly(period.costUsd, questions)} instead of ${monthly(period.withoutUsd, questions)}`],
+    ["Bill for 400,000 questions a month", `${monthly(period.costUsd, questions)}, against ${monthly(period.withoutUsd, questions)} with no saved answers`],
+    ...(period.live ? [] : [["With no caching of any kind", `${monthly(period.noCachingUsd, questions)}. The AI provider's own caching of the long policy text makes most of the difference`]]),
     ["Half of the customers wait at most", period.live ? seconds(period.p50) : `${seconds(period.p50)}, was ${seconds(waits.before.p50)}`],
     ["19 in 20 wait at most", period.live ? seconds(period.p95) : `${seconds(period.p95)}, was ${seconds(waits.before.p95)}`],
   ];
@@ -71,13 +72,13 @@ function dial({ floors, floor: current }: Live) {
     $("reading").replaceChildren(
       `Of ${total} questions, `, el("strong", {}, count(f.reused)), " get a saved answer and ",
       el("strong", { class: f.wrong.length ? "bad" : "" }, count(f.wrong.length)), ` of those ${f.wrong.length === 1 ? "does" : "do"} not fit. The bill is `,
-      el("strong", {}, monthly(f.costUsd, f.questions)), ` a month instead of ${monthly(f.prefixOnlyUsd, f.questions)}.`,
+      el("strong", {}, monthly(f.costUsd, f.questions)), ` a month, against ${monthly(f.prefixOnlyUsd, f.questions)} with no saved answers.`,
       f.floor === current ? " This is the setting in use." : "",
     );
     reused.mark(index);
     wrong.mark(index);
     $("wrong-title").textContent = f.wrong.length ? `Wrong answers at ${input.value}%` : `No wrong answers found at ${input.value}%`;
-    $("sample").textContent = `${f.similar.bad} of the ${f.similar.served} answers given to a similar question did not fit. From this few, the true rate could be as high as ${(100 * f.similar.upper).toFixed(1)}%.`;
+    $("sample").textContent = `${f.similar.bad} of the ${f.similar.served} answers given to a similar question did not fit. From this few, the true rate could be as high as ${(Math.ceil(1000 * f.similar.upper - 1e-9) / 10).toFixed(1)}%.`;
     $("wrong").replaceChildren(...f.wrong.slice(0, all ? undefined : SHOWN).map((w) => el("li", {},
       el("dl", {},
         el("dt", {}, "A customer asked"), el("dd", {}, `“${w.asked}”`),

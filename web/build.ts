@@ -21,7 +21,7 @@ function pageData() {
   return {
     floor: results.floor, floors, waits,
     period: {
-      live: false, questions: chosen.questions, reused: chosen.reused, costUsd: chosen.costUsd, withoutUsd: chosen.prefixOnlyUsd,
+      live: false, questions: chosen.questions, reused: chosen.reused, costUsd: chosen.costUsd, withoutUsd: chosen.prefixOnlyUsd, noCachingUsd: chosen.noCachingUsd,
       bySource: { "same question": chosen.sameQuestion, "own answer": chosen.ownAnswer, "similar question": chosen.similarQuestion, "same moment": 0, model: chosen.questions - chosen.reused },
       p50: waits.after.p50, p95: waits.after.p95,
     },
