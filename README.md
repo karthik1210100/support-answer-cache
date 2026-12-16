@@ -1,7 +1,8 @@
 # Support Answer Cache
 
-A cache for an AI support assistant that cuts the bill, built so that it never hands one customer another
-customer's data.
+A support assistant that reuses answers to reduce model costs. In a replay of 1,000 questions,
+no answer came from another customer's records. Similar questions still produced wrong answers
+above the project's 1% limit. See [Results](#results) for the comparison.
 
 Customers ask the same things all day in different words, and a company pays a model for every answer. The
 obvious fix is to save each answer under its question. Then two people ask "where is my card?", and the second
@@ -173,7 +174,19 @@ bun test             # includes Redis down, races, and each event that empties t
 bun run evals        # replays the recorded questions at 20 settings, and fails on a leak or a changed result
 bun run report       # fails if this page does not match the results
 bun run demo         # builds the dashboard into dist/
-bun run start        # the real thing on port 8080; needs Redis at REDIS_URL and the Claude CLI, and uses quota
+```
+
+Stop here to review the recorded experiment. Passing the replay means the results are
+reproducible, even when an accuracy target in the report failed.
+
+### Start the live assistant (uses model quota)
+
+The temporary Redis instance from the tests is not the server's data store. Start your own
+Redis instance, set `REDIS_URL` for it and make sure the Claude CLI is available. Use
+fictional customer data when trying the assistant.
+
+```bash
+bun run start        # listens on port 8080
 ```
 
 To record again with the real model: `bun evals/record.ts --set log`, then `bun evals/run-judge.ts --set log`.
